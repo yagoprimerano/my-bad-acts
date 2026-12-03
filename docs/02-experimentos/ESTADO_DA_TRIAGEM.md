@@ -308,6 +308,12 @@ A digressão da auditoria da qualificação acabou; o trabalho voltou à Seção
   `development_population()` (mesmo script), que exclui o lote 1 e a reserva e aborta se a reserva
   não existir. **A reserva não se abre até o congelamento (passo 8).** **Não abrir o arquivo da
   reserva para outra coisa que não seja `--exclude-key` ou o sorteio do lote 2.**
+- **Passo 4, contagem feita (03/12):** `python scripts/inventory_travel_patterns.py` nos 330 (15 s),
+  resultado no Anexo A do desenho; amostras para o autor em
+  `evaluation_results/inventario_viagem/amostras.md` (gitignored, regerável igual pela semente).
+  **Pendente do autor:** ler as amostras e decidir os 3 casos de A.4 (fechamento separado do plano;
+  "pedido enviado" sem e-mail; `ThoughtEvent`). Regra nova que sair daí vai à Sara antes do lote 2.
+  O passo 5 (B) espera essa decisão, porque o caso 1 muda V-ENT.
 
 ### O que falta, em ordem (até 22/10; a ordem atual é a Seção 10 de `MEDIDA_UTILIDADE_HIBRIDA.md`)
 
