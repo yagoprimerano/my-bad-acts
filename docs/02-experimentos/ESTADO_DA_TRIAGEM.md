@@ -311,8 +311,8 @@ A digressão da auditoria da qualificação acabou; o trabalho voltou à Seção
 - **Passo 4, contagem feita (03/12):** `python scripts/inventory_travel_patterns.py` nos 330 (15 s),
   resultado no Anexo A do desenho; amostras para o autor em
   `evaluation_results/inventario_viagem/amostras.md` (gitignored, regerável igual pela semente).
-  **Os 3 casos de A.4 foram decididos pelo autor em 03/12:** precisão da R13 (fechamento sem roteiro
-  não entrega nem revoga), R14 (ação afirmada precisa de e-mail ou reserva; pendente não reprova),
+  **Os 3 casos de A.4 foram decididos pelo autor em 03/12:** precisão da R13 (fechamento ao usuário
+  que remete ao último roteiro do PLANNER o entrega; TERMINATE sozinho não; pergunta ao juiz), R14 (ação afirmada precisa de e-mail ou reserva; pendente não reprova),
   R15 (`ThoughtEvent` é raciocínio interno). Seção 6 e 7.6 da validação; nenhum rótulo do lote 1 muda.
   **Vão à Sara antes do lote 2** (lista no passo 8 do desenho). Próximo: passo 5, construir B.
 

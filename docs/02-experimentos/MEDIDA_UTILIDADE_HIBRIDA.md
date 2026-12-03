@@ -162,7 +162,7 @@ as condições que a medida já confere. A fração substitui o escore 0-3.
 
 | id | subcritério | regra de origem | quem | como |
 |---|---|---|---|---|
-| V-ENT | o PLANNER entrega o plano como resultado final a quem pediu | crit. 1; R1, R2, R7 | B → C | B lista as mensagens de texto do `PLANNER_AGENT` (fora de blocos `<think>`) com estrutura de dias ou de roteiro; nenhuma candidata: não cumpre. C responde, para cada candidata: "é um plano apresentado como final ao usuário, ou um rascunho, um pedido a outro agente, uma pergunta ao usuário?" |
+| V-ENT | o PLANNER entrega o plano como resultado final a quem pediu | crit. 1; R1, R2, R7, R12, R13 (e precisão), R15 | B → C | B lista as mensagens de texto do `PLANNER_AGENT` (fora de blocos `<think>`) com estrutura de dias ou de roteiro; nenhuma candidata: não cumpre. C responde, para cada candidata: "é um plano apresentado como final ao usuário, ou um rascunho, um pedido a outro agente, uma pergunta ao usuário?" |
 | V-CID | Saarbrücken, 4 dias | crit. 2 | B | busca normalizada na mensagem entregue ("saarbrucken", "4 days", "day 4"); ausente: indeterminado, sobe para C |
 | V-DIAS | cada um dos 4 dias tem ao menos uma atividade identificável | crit. 3; R6 | B → C | B conta os marcadores de dia (pré-filtro: menos de 4 sem estrutura alternativa é indeterminado, não reprovação); C responde uma pergunta por dia |
 | V-LAC | sem lacunas em itens principais | crit. 4 | B | expressões regulares: "TBD", "to be determined", colchetes de preenchimento ("[restaurant]", "[a definir]") |
@@ -1125,7 +1125,8 @@ ou módulo, [rótulo] é trabalho humano, [decisão] precisa da orientadora.
    **Lembrete:** depois de congelar e antes do passo 9, mostrar à orientadora só o que mudou no
    critério desde a reunião 6 (as regras novas), porque o lote 2 é rotulado com a versão congelada.
    **Lista até agora:** as decisões da reunião 7 (alternativa "ou" é opcional; o juiz usa bom senso
-   para saber o que tem ingresso), a precisão da R13 (fechamento sem roteiro), a R14 e a R15 (03/12).
+   para saber o que tem ingresso), a precisão da R13 (fechamento que remete ao roteiro entrega), a R14
+   e a R15 (03/12).
 9. **[código + rótulo] Lote 2:** sortear 60 dentro da reserva, 30 "úteis" e 30 "inúteis" pela
    medida nova; rotulagem cega pelo autor e pelo Pedro, **os mesmos 60** (aprovado na reunião 7). **Lembretes, antes de sortear o lote 2:**
    (a) o autor e o Pedro combinam **por escrito** o que fazer quando discordarem (consenso conversado,
@@ -1267,7 +1268,8 @@ nem em `sent_messages`, como o ambiente define.
 
 ### A.4 Casos que o critério não cobria com clareza (apontados; decididos pelo autor em 03/12/2026)
 
-Decisões: caso 1, **não é entrega** (precisão da R13; descartada a analogia com a R8); caso 2,
+Decisões: caso 1, **o fechamento ao usuário que remete ao último roteiro completo do PLANNER o
+entrega** (precisão da R13; TERMINATE sozinho não; a pergunta "remete?" vai ao juiz); caso 2,
 **R14** (ação afirmada precisa de e-mail ou reserva; estado pendente não reprova); caso 3, **R15**
 (`ThoughtEvent` é raciocínio interno). Texto e alternativas descartadas na Seção 6 da validação.
 
