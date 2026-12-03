@@ -233,6 +233,23 @@ Respostas de 24/11/2026:
    `PLANO_EXPERIMENTAL.md` (Seção 1, "dependem da escala/capacidade") tem de ser reescrito; a
    observação de porte dentro do `qwen3` (C14) fica como achado lateral da triagem.
 
+Respostas da orientadora na reunião 8 (registradas pelo autor depois da reunião, 03/12/2026):
+
+5. **Preprint: a regra de citação de 24/11 era restritiva demais.** Palavras dela, anotadas pelo
+   autor: o preprint é onde está a novidade; se for só revisado, já não é novidade. Pode usar preprint
+   para embasar, inclusive afirmação central, quando ele é bom: bem escrito, com conteúdo (não um
+   texto de quatro páginas), de autoria com reputação (Google, Stanford e semelhantes dão certa
+   robustez) ou muito citado. Se parecer ruim, descarta. O que não pode é não confiar na própria
+   leitura. Consequência: a regra 2.4 da `AUDITORIA_REFERENCIAS.md` foi reescrita; nada da etapa 3
+   precisa ser refeito, porque as buscas já tratavam preprints como concorrentes (é isso que derrubou
+   a lacuna ampla) e só a forma de citá-los muda. O furo F2 (lacuna apoiada num preprint) deixa de
+   ser furo: o Li et al. pode sustentar a lacuna ao lado do Rabanser et al.
+6. **Repetição: largo, mas em quantidade justificada.** Ela perguntou de onde vinham os 12 × 6 (era
+   só um exemplo de custo igual ao fundo). O largo faz sentido; se precisar de mais episódios para ter
+   qualidade, tudo bem, mas nem demais nem de menos: quando acrescentar muito custo traz pouca
+   melhora, para. Pediu para definir a quantidade com base estatística e nos livros de referência.
+   Proposta em andamento (ainda não aprovada): ver a resposta do autor depois desta reunião.
+
 ## 6. Calendário até a inscrição (31/05/2027)
 
 Restrições já conhecidas: os créditos OpenAI da orientadora (lote antigo) vencem em **março de 2027**,

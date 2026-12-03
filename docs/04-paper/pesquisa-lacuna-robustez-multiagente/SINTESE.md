@@ -135,8 +135,9 @@ nosso quadrante (o canário do Khan). Não é contribuição nossa apontar o con
 - Rabanser et al. (ICML 2026), de novo conferido: lista como aberto "extending these metrics to
   multi-agent systems" (p. 23) e "prompt injection affects consistency" (p. 24).
 
-Todos menos o Rabanser são preprints ou relatórios. Pela regra de citação (`AUDITORIA_REFERENCIAS.md`
-2.4), a motivação revisada é o Rabanser; os outros entram como trabalho recente.
+Todos menos o Rabanser são preprints ou relatórios. Pela regra de citação revista na reunião 8
+(`AUDITORIA_REFERENCIAS.md` 2.4), os bons podem sustentar a motivação ao lado do Rabanser, ditos como
+preprint; o Li et al. e o Pathade et al. são os candidatos naturais.
 
 ---
 

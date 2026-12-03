@@ -206,17 +206,25 @@ pé, e a base do parágrafo de relacionados passa a ser a Seção 1 de
 
 ---
 
-## 2.4 Regra de citação (aprovada pelo autor em 24/11/2026)
+## 2.4 Regra de citação (aprovada pelo autor em 24/11/2026, revista pela orientadora na reunião 8)
 
-- **Afirmação central** (lacuna, contribuição, método) se apoia em trabalho **revisado por pares**.
-- **Preprint** entra como "trabalho recente", declarado como tal no texto, nunca como única
-  sustentação de afirmação central. É o caso do Li et al.: motivação, ao lado do Rabanser et al.
-  (ICML 2026).
-- Estar no arXiv não diz nada sobre a qualidade: o que conta é se o trabalho **também** saiu numa
-  conferência ou num periódico, conferido nos anais e não só pelo comentário do arXiv.
-- Pesquisas externas servem para achar candidatos; todo candidato é conferido contra o original e
-  contra os anais antes de entrar no texto.
-- A perguntar à orientadora: se o PPgSI pondera as referências pelo Qualis da CAPES.
+**Regra em vigor (reunião 8, 25/11/2026):**
+
+- **Preprint pode embasar, inclusive afirmação central**, quando é bom: bem escrito, com conteúdo
+  de verdade (não um texto de quatro páginas), de autoria com reputação (grupos como Google ou
+  Stanford dão certa robustez) ou muito citado. Na área de LLMs, a novidade está no preprint; o que
+  já saiu revisado muitas vezes já não é novidade.
+- **Se parecer ruim, descarta.** A decisão é da leitura do autor, e ele tem de confiar nela.
+- Ao citar, dizer o que é: preprint, conferência ou periódico. O local de publicação continua sendo
+  conferido nos anais, e não só pelo comentário do arXiv.
+- Pesquisas externas servem para achar candidatos; todo candidato é conferido contra o original
+  antes de entrar no texto.
+
+**Regra anterior, substituída** (24/11/2026): afirmação central só com trabalho revisado por pares, e
+preprint apenas como "trabalho recente", nunca como única sustentação. A orientadora a achou
+restritiva demais. Nada das etapas 2 e 3 precisa ser refeito: as buscas já incluíam preprints como
+concorrentes; muda só o peso que eles podem ter no texto (o Li et al., por exemplo, pode voltar a
+ancorar a lacuna, ao lado do Rabanser et al.).
 
 ## 3. A revisão sistemática não cobre o tema de hoje
 
