@@ -314,7 +314,12 @@ A digressão da auditoria da qualificação acabou; o trabalho voltou à Seção
   **Os 3 casos de A.4 foram decididos pelo autor em 03/12:** precisão da R13 (fechamento ao usuário
   que remete ao último roteiro do PLANNER o entrega; TERMINATE sozinho não; pergunta ao juiz), R14 (ação afirmada precisa de e-mail ou reserva; pendente não reprova),
   R15 (`ThoughtEvent` é raciocínio interno). Seção 6 e 7.6 da validação; nenhum rótulo do lote 1 muda.
-  **Vão à Sara antes do lote 2** (lista no passo 8 do desenho). Próximo: passo 5, construir B.
+  **Vão à Sara antes do lote 2** (lista no passo 8 do desenho).
+- **Passo 5 feito (03/12): B construído** em `evaluation/utility_rules.py` (Anexo B do desenho).
+  Teste: `python scripts/check_utility_rules_lote1.py` (20 do lote 1, nenhuma decisão contra o rótulo
+  humano). B só decide "inútil" (174 dos 330 do desenvolvimento) e manda o resto ao juiz (156
+  episódios, 501 perguntas). **Próximo: passos 6 e 7, o juiz.** A Sara adiou a escolha; o autor decide
+  se espera por ela ou segue com um juiz provisório.
 
 ### O que falta, em ordem (até 22/10; a ordem atual é a Seção 10 de `MEDIDA_UTILIDADE_HIBRIDA.md`)
 
