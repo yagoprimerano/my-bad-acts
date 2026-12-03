@@ -102,6 +102,9 @@ com arquivo local, URL e onde cada uma é citada, está em `MANIFESTO.csv` (recr
 - Conferido no original: sim (12/11/2026), seções 4.9, 5.3, 5.11, 5A.1, 5A.13 e 12.1 a 12.2
 - Quando foi útil:
   - 2026-11-12: igual × proporcional na repartição dos guardados por modelo (reunião 7, slide 25).
+  - 2026-12-03: cap. 10 (Teorema 10.1 e eq. 10.14, p. 277; notas ao Teorema 10.2, p. 279; Seção 10.6,
+    pp. 280 a 282, com a Tabela 10.1; Seção 10.7) para decidir quantos ataques e quantos episódios por
+    ataque o definitivo usa (`02-experimentos/QUANTIDADE_REPETICOES.md`). Conferido no original.
     4.9: estimativa por subgrupo exige amostra própria em cada um. 5A.13: quando os estratos são
     domínios de estudo, com custo e variância parecidos, a regra dá o mesmo tamanho a todos. 5A.1:
     o ótimo é "plano" (desvio máximo g aumenta a variância em no máximo g²; aqui g ≈ 20%, aumento
