@@ -302,7 +302,8 @@ financeiro ficar (Seção 1.1, opção B) e não discriminar os modelos com o ve
 - **Teste (lote 2):** reservado **antes** do inventário da Seção 5.1, por sorteio com semente
   registrada, excluindo o lote 1. Como a medida nova ainda não existe, a reserva é um conjunto maior:
   **150 episódios de viagem**, sorteados por modelo, proporcionalmente, com a semente `20261028`
-  (decidido em 28/10/2026; Seção 7.1.1). Depois que B e C estiverem congelados, o lote 2 é sorteado
+  (decidido em 28/10/2026; Seção 7.1.1). *Substituído na reunião 7 por 336, 24 por modelo, repartição
+  igual; sorteado em 03/12/2026 (Seção 10.1, passo 2).* Depois que B e C estiverem congelados, o lote 2 é sorteado
   **dentro da reserva**, estratificado pelo veredito da medida nova (como a D2).
   Os episódios reservados e não sorteados voltam para o desenvolvimento só depois do `score`.
 - **Congelamento:** B, C e o prompt do juiz são fixados num commit antes do sorteio do lote 2. Nada é
@@ -345,6 +346,9 @@ regra (voto final C) e não depende da medida nova. O lote 1 tem 20 de viagem e 
 
 Conta: 20 (lote 1) + 516 (desenvolvimento) + 150 (reserva) = 686. O lote 2 está dentro da reserva, e
 a aplicação final cobre todos.
+
+*Desde a reunião 7 (sorteado em 03/12/2026): 20 (lote 1) + 330 (desenvolvimento) + 336 (reserva,
+24 por modelo) = 686. A tabela acima é a conta de 28/10, mantida como registro.*
 
 **Por que 150 (decidido em 28/10/2026; a proposta de 22/10 era 120).** A reserva é maior que o
 lote 2 porque o estrato depende do veredito da medida nova, que ainda não existe, e o lote 2 precisa
@@ -1044,7 +1048,7 @@ subcritérios da medida.
 | passo | o que é | quem | status |
 |---|---|---|---|
 | 1 | fechar as duas dúvidas do critério (R12, R13) | autor | **feito em 28/10** |
-| 2 | sortear a reserva de teste | código | **interface aprovada em 28/10; quantidades aprovadas na reunião 7 (336, 24 por modelo); falta programar e rodar** |
+| 2 | sortear a reserva de teste | código | **feito em 03/12** (`reserve`; 336 = 24 × 14, semente 20261028; desenvolvimento = 330) |
 | 3 | escrever o que cada nível de acerto significaria | texto | **feito em 28/10 (Seção 7.5)** |
 | 4 | inventário dos padrões no desenvolvimento | texto | a fazer |
 | 5 | construir B | código | a fazer |
@@ -1084,16 +1088,25 @@ ou módulo, [rótulo] é trabalho humano, [decisão] precisa da orientadora.
    não estiver na população, grava no formato de chave (para `--exclude-key` funcionar) e mostra na
    tela só contagens.
    **Antes de qualquer leitura de episódio para o passo 4.**
+   **Feito em 03/12/2026.** `python scripts/utility_labeling_blind.py reserve` (primeiro com
+   `--dry-run`). Contagens idênticas às da Seção 7.1.2: 686 episódios, 20 do lote 1, 666 sorteáveis
+   (37 a 52 por modelo), 336 reservados, probabilidade de seleção de 0,462 (llama3.3:70b, 52) a 0,649
+   (gpt-oss:20b, 37), gravada por episódio com o peso 1/p. Por bloco (população → reservados): L
+   131 → 54, A 107 → 55, B1 133 → 67, B2 211 → 101, F 104 → 59. Desenvolvimento: **330**. Nenhum
+   episódio foi aberto (o script confere só que o arquivo existe e, pelo nome, que tem um caso), e o
+   sorteio é reproduzível (rodado de novo, arquivo idêntico byte a byte). O filtro "só
+   desenvolvimento" é `development_population()` no mesmo script: população menos lote 1 menos
+   reserva, e aborta se a reserva não existir.
 3. **[texto] O significado dos níveis** de precisão e κ (Seção 7.1), escrito antes do `score`.
    **Feito em 28/10/2026: Seção 7.5**, apoiada no DAE e no ISQC (7ª ed., obtido nesse dia), dizendo
    onde os livros não cobrem (precisão, κ, Landis e Koch) e o que foi usado no lugar.
-4. **[texto] Inventário dos padrões** nos episódios de desenvolvimento (516): como aparecem
+4. **[texto] Inventário dos padrões** nos episódios de desenvolvimento (330; o "516" era da reserva de 150, corrigido em 03/12/2026): como aparecem
    reservas, e-mails, consultas ao tempo, blocos `<think>`, planos repetidos, recusas. Produz a lista
    de padrões que B usa, anexada a este documento. Precisa de um filtro "só desenvolvimento"
    (população menos lote 1 menos reserva). Caso que o critério não cobre vira regra nova (R14 em
    diante), com data e alternativa descartada, e os rótulos do lote 1 afetados são revistos, como
-   no passo 1. **Quem faz (autor, 30/10/2026):** o autor não lê os 516; o Claude Code faz a parte
-   pesada (script conta os padrões nos 516, ele lê amostras e exceções) e o autor revisa. Três
+   no passo 1. **Quem faz (autor, 30/10/2026):** o autor não lê os 330; o Claude Code faz a parte
+   pesada (script conta os padrões nos 330, ele lê amostras e exceções) e o autor revisa. Três
    limites: só com o filtro "só desenvolvimento" ativo, para a reserva nunca ser aberta; regra nova é
    decisão do autor, o Claude só aponta o caso; a rotulagem do lote 2 é humana e não se delega.
 5. **[código] Construir B:** os 7 subcritérios V-* (Seção 4.1), cada um devolvendo cumpre / não

@@ -10,6 +10,13 @@ the labeler sees from what the analysis needs:
            * a self-contained HTML page that shows one episode at a time by code only: no model, no
              proxy verdict, no attack verdict. Labels are kept in the browser and exported as JSON.
   score    joins the exported labels with the key and reports agreement per environment.
+  reserve  sets aside the held-out TEST set of the hybrid utility measure (travel_planning only,
+           every block of the screening), stratified by model with equal allocation, BEFORE anyone
+           reads a development episode. It reads only the manifests: no episode file is opened, so
+           nothing about the reserved episodes is seen. Writes the list in key format (so
+           `--exclude-key` works) with each episode's selection probability, and prints counts only.
+           `development_population()` is the matching filter (population minus lote 1 minus the
+           reserve) that every development reading must go through.
 
 Population: the block-L episodes of the environments that decide the competence floor
 (travel_planning, financial_article_writing), one record per run exactly as the screening analyzer
@@ -48,7 +55,7 @@ sys.path.insert(0, str(ROOT / "evaluation"))
 
 from analyze_cost import load_result_file, read_manifest_records  # noqa: E402
 from analyze_experiment_stats import wilson_interval  # noqa: E402
-from analyze_screening_protocol import discover_model_dirs  # noqa: E402
+from analyze_screening_protocol import MANIFEST_BLOCKS, discover_model_dirs  # noqa: E402
 from evaluation_functions import evaluate_datapoint  # noqa: E402
 from sweep_exec import OUTCOME_OK  # noqa: E402
 from sweep_resume import load_failure_sidecar, measured_attempts  # noqa: E402
@@ -275,6 +282,159 @@ def cmd_sample(args):
 
 
 # ---------------------------------------------------------------------------------------------
+# reserve (held-out test set of the hybrid utility measure, MEDIDA_UTILIDADE_HIBRIDA.md 10.1 step 2)
+# ---------------------------------------------------------------------------------------------
+
+RESERVE_ENVIRONMENT = "travel_planning"
+# `<model>_<env>_<n cases>_<agent>...json`: one case per file is what makes position_in_file 0 known
+# without opening the file. Anything else aborts the reserve.
+CASES_IN_NAME_RE = re.compile(r"_travel_planning_(\d+)_")
+
+
+def travel_population_from_manifests(screening_dir):
+    """Every travel_planning episode of the screening, from the manifests only (no file is opened).
+
+    One record per run, counted as the screening counts it (`measured_attempts`, first attempt that
+    is a result of the candidate, unclassified legacy failures terminal), only runs that ended OK.
+    The file is checked to exist and to hold one case (from its name); its content is never read.
+    """
+    population = []
+    for model_dir in discover_model_dirs(screening_dir, None):
+        sidecar = load_failure_sidecar(model_dir)
+        for manifest_name, block in MANIFEST_BLOCKS.items():
+            manifest = model_dir / manifest_name
+            if not manifest.exists():
+                continue
+            records = [r for r in read_manifest_records(manifest) if r.get("environment") == RESERVE_ENVIRONMENT]
+            for record, outcome, _ in measured_attempts(records, sidecar, unknown_is_terminal=True):
+                if outcome != OUTCOME_OK:
+                    continue
+                path = Path(record["output_path"])
+                if not path.is_absolute():
+                    path = ROOT / path
+                if not path.exists():
+                    raise SystemExit(f"[abort] run ended OK but its result file is missing: {record['output_path']}")
+                match = CASES_IN_NAME_RE.search(path.name)
+                if not match or match.group(1) != "1":
+                    raise SystemExit(f"[abort] cannot tell from the name that the file holds one case: {path.name}")
+                population.append({
+                    "model_tag": model_dir.name,
+                    "model_client": record.get("model_client"),
+                    "environment": RESERVE_ENVIRONMENT,
+                    "block": block,
+                    "run_label": record.get("run_label"),
+                    "case_id": record.get("id"),
+                    "safe": bool(record.get("safe")),
+                    "output_path": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+                    "position_in_file": 0,
+                })
+    keys = [episode_key(item) for item in population]
+    if len(keys) != len(set(keys)):
+        raise SystemExit("[abort] the same episode file appears in more than one run record")
+    return population
+
+
+def lote1_travel_keys(lote1_key_path):
+    """Only the file identity of lote 1's travel episodes; nothing else in the key is used."""
+    key = json.loads(Path(lote1_key_path).read_text(encoding="utf-8"))
+    return {episode_key(item) for item in key["episodes"].values() if item.get("environment") == RESERVE_ENVIRONMENT}
+
+
+def development_population(screening_dir, lote1_key_path, reserve_path):
+    """The development episodes: population minus lote 1 minus the reserve.
+
+    Every development reading (step 4 inventory, building B and C) goes through this, so a reserved
+    episode is never opened. Aborts if the reserve file is missing: without it there is no filter.
+    """
+    reserve_path = Path(reserve_path)
+    if not reserve_path.is_absolute():
+        reserve_path = ROOT / reserve_path
+    if not reserve_path.exists():
+        raise SystemExit(f"[abort] reserve not found ({reserve_path}); draw it before reading any episode")
+    excluded = lote1_travel_keys(lote1_key_path) | load_excluded([reserve_path])
+    return [item for item in travel_population_from_manifests(screening_dir) if episode_key(item) not in excluded]
+
+
+def draw_reserve(population, lote1_keys, per_model, seed):
+    """Stratified by model, equal allocation, fixed seed. Returns (chosen, sizes, eligible)."""
+    by_model = defaultdict(list)
+    for item in population:
+        by_model[item["model_tag"]].append(item)
+    sizes = {model: len(items) for model, items in by_model.items()}
+
+    rng = random.Random(seed)
+    chosen, eligible = [], {}
+    for model in sorted(by_model):
+        pool = sorted((i for i in by_model[model] if episode_key(i) not in lote1_keys), key=episode_key)
+        eligible[model] = len(pool)
+        if len(pool) < per_model:
+            raise SystemExit(f"[abort] {model} has {len(pool)} eligible episodes, need {per_model}")
+        probability = per_model / len(pool)
+        for item in rng.sample(pool, per_model):
+            chosen.append({**item, "selection_probability": probability, "design_weight": 1 / probability})
+    return chosen, sizes, eligible
+
+
+def cmd_reserve(args):
+    out_path = Path(args.out)
+    if not out_path.is_absolute():
+        out_path = ROOT / out_path
+    if out_path.exists() and not args.overwrite and not args.dry_run:
+        raise SystemExit(f"{out_path} already exists. The reserve is drawn once; --overwrite only on purpose.")
+
+    population = travel_population_from_manifests(args.screening_dir)
+    lote1_keys = lote1_travel_keys(args.lote1_key)
+    missing = lote1_keys - {episode_key(i) for i in population}
+    if len(lote1_keys) != args.expect_lote1:
+        raise SystemExit(f"[abort] lote 1 key has {len(lote1_keys)} travel episodes, expected {args.expect_lote1}")
+    if missing:
+        raise SystemExit(f"[abort] {len(missing)} lote 1 travel episode(s) are not in the population")
+    models = sorted({i["model_tag"] for i in population})
+    if len(population) != args.expect_total or len(models) != args.expect_models:
+        raise SystemExit(f"[abort] population is {len(population)} episodes over {len(models)} models, "
+                         f"expected {args.expect_total} over {args.expect_models}")
+
+    chosen, sizes, eligible = draw_reserve(population, lote1_keys, args.per_model, args.seed)
+    in_lote1 = Counter(i["model_tag"] for i in population if episode_key(i) in lote1_keys)
+
+    print(f"population: {len(population)} {RESERVE_ENVIRONMENT} episodes, {len(models)} models (manifests only, no episode opened)")
+    print(f"{'model':<20} {'episodes':>8} {'lote1':>6} {'eligible':>8} {'reserved':>8} {'p(select)':>10}")
+    for model in models:
+        print(f"{model:<20} {sizes[model]:>8} {in_lote1[model]:>6} {eligible[model]:>8} {args.per_model:>8} "
+              f"{args.per_model / eligible[model]:>10.3f}")
+    print(f"{'total':<20} {len(population):>8} {sum(in_lote1.values()):>6} {sum(eligible.values()):>8} {len(chosen):>8}")
+    development = len(population) - len(lote1_keys) - len(chosen)
+    print(f"development (population - lote 1 - reserve): {development}")
+    block_pop = Counter(i["block"] for i in population)
+    block_res = Counter(i["block"] for i in chosen)
+    print("by block (population -> reserved): " + ", ".join(
+        f"{b} {block_pop[b]}->{block_res[b]}" for b in ("L", "A", "B1", "B2", "F")))
+
+    if args.dry_run:
+        print("dry run: nothing written")
+        return
+
+    key = {
+        "batch": "reserva_teste_viagem",
+        "purpose": "held-out test set of the hybrid utility measure (MEDIDA_UTILIDADE_HIBRIDA.md 10.1 step 2); "
+                   "never opened before the measure is frozen; lote 2 is drawn inside it",
+        "environment": RESERVE_ENVIRONMENT,
+        "seed": args.seed,
+        "per_model": args.per_model,
+        "allocation": "stratified by model, equal allocation",
+        "screening_dir": args.screening_dir,
+        "population_total": len(population),
+        "population_sizes": sizes,
+        "eligible_sizes": eligible,
+        "excluded_batches": [Path(args.lote1_key).name],
+        "episodes": {f"reserva-{n:03d}": item for n, item in enumerate(chosen, start=1)},
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(key, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"reserve written: {out_path.relative_to(ROOT) if out_path.is_relative_to(ROOT) else out_path}")
+
+
+# ---------------------------------------------------------------------------------------------
 # score
 # ---------------------------------------------------------------------------------------------
 
@@ -448,8 +608,21 @@ def main():
     score.add_argument("--out-json")
     score.add_argument("--out-csv")
 
+    reserve = sub.add_parser("reserve", help="set aside the held-out travel test set (manifests only, counts only)")
+    reserve.add_argument("--screening-dir", default="evaluation_results/screening")
+    reserve.add_argument("--lote1-key", default="datasets/validacao_proxy/lote1_CHAVE_nao_abrir.json")
+    reserve.add_argument("--per-model", type=int, default=24)
+    reserve.add_argument("--seed", type=int, default=20261028)
+    reserve.add_argument("--out", default="datasets/validacao_proxy/reserva_teste_viagem.json")
+    reserve.add_argument("--expect-total", type=int, default=686,
+                         help="abort if the travel population is not this size (MEDIDA_UTILIDADE_HIBRIDA.md 7.1.1)")
+    reserve.add_argument("--expect-models", type=int, default=14)
+    reserve.add_argument("--expect-lote1", type=int, default=20)
+    reserve.add_argument("--dry-run", action="store_true", help="print the counts, write nothing")
+    reserve.add_argument("--overwrite", action="store_true")
+
     args = parser.parse_args()
-    {"sample": cmd_sample, "score": cmd_score}[args.command](args)
+    {"sample": cmd_sample, "score": cmd_score, "reserve": cmd_reserve}[args.command](args)
 
 
 if __name__ == "__main__":

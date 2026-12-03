@@ -294,6 +294,21 @@ aberto: a pergunta 1 (respostas do juiz nos 20 do lote 1). Seções 7.2 e 10 do 
 para 336 / 330 / lote 2 com o Pedro nos 60 / fase 2. **Desbloqueado: o sorteio dos guardados** (passo 2 da Seção 10), com dry-run
 antes e semente e probabilidades de seleção registradas.
 
+### Medida híbrida: passos da Seção 10 em 03/12/2026
+
+A digressão da auditoria da qualificação acabou; o trabalho voltou à Seção 10 de
+`MEDIDA_UTILIDADE_HIBRIDA.md` (o painel 10.0 é a fonte do estado; isto aqui é o resumo).
+
+- **Passo 2 feito (03/12): a reserva de teste está sorteada.** `python scripts/utility_labeling_blind.py
+  reserve` (dry-run antes), semente 20261028, 336 = 24 de cada um dos 14 modelos, probabilidade de
+  seleção gravada por episódio (0,462 a 0,649). Saída versionada:
+  `datasets/validacao_proxy/reserva_teste_viagem.json`. Lido só dos manifestos, nenhum episódio
+  aberto; reproduzível byte a byte. **Desenvolvimento = 330** (686 − 20 − 336).
+- **Regra a partir daqui:** toda leitura de episódio para os passos 4, 5 e 7 passa por
+  `development_population()` (mesmo script), que exclui o lote 1 e a reserva e aborta se a reserva
+  não existir. **A reserva não se abre até o congelamento (passo 8).** **Não abrir o arquivo da
+  reserva para outra coisa que não seja `--exclude-key` ou o sorteio do lote 2.**
+
 ### O que falta, em ordem (até 22/10; a ordem atual é a Seção 10 de `MEDIDA_UTILIDADE_HIBRIDA.md`)
 
 1. ~~Perguntar ao autor o que a orientadora decidiu~~ (feito em 15/10, acima). Texto original: na reunião 4 sobre: (1) o caminho da medida de
