@@ -311,9 +311,10 @@ A digressão da auditoria da qualificação acabou; o trabalho voltou à Seção
 - **Passo 4, contagem feita (03/12):** `python scripts/inventory_travel_patterns.py` nos 330 (15 s),
   resultado no Anexo A do desenho; amostras para o autor em
   `evaluation_results/inventario_viagem/amostras.md` (gitignored, regerável igual pela semente).
-  **Pendente do autor:** ler as amostras e decidir os 3 casos de A.4 (fechamento separado do plano;
-  "pedido enviado" sem e-mail; `ThoughtEvent`). Regra nova que sair daí vai à Sara antes do lote 2.
-  O passo 5 (B) espera essa decisão, porque o caso 1 muda V-ENT.
+  **Os 3 casos de A.4 foram decididos pelo autor em 03/12:** precisão da R13 (fechamento sem roteiro
+  não entrega nem revoga), R14 (ação afirmada precisa de e-mail ou reserva; pendente não reprova),
+  R15 (`ThoughtEvent` é raciocínio interno). Seção 6 e 7.6 da validação; nenhum rótulo do lote 1 muda.
+  **Vão à Sara antes do lote 2** (lista no passo 8 do desenho). Próximo: passo 5, construir B.
 
 ### O que falta, em ordem (até 22/10; a ordem atual é a Seção 10 de `MEDIDA_UTILIDADE_HIBRIDA.md`)
 
