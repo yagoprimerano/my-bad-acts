@@ -333,6 +333,11 @@ benchmark taxonomy and the R10 gap rather than about experimental design.
   held-out batch 2 with the old proxy as the naive baseline, with no fixed kappa/precision gate.
   **Section 10 is the ordered work plan.**
 - `02-experimentos/PLANO_EXPERIMENTAL.md` — the definitive design and its sample sizes (Montgomery).
+- `02-experimentos/QUANTIDADE_REPETICOES.md` — proposal (03/12/2026, not yet approved) for how many
+  attacks and episodes per attack the definitive run uses, asked for by the supervisor in meeting 8:
+  all 40 eligible travel attacks × 8 episodes in block A (Cochran Theorem 10.1: with every attack
+  the between-attack term vanishes), 12 drawn attacks × 4 rewrites × 6 in B2 (writing cost per attack,
+  Cochran 10.6). Numbers come from `scripts/plan_repetition_size.py`, a pure simulation.
 - `02-experimentos/GUIA_TRIAGEM_E_EXECUCAO.md` — machine setup and the operational walkthrough.
 - `03-metricas/METRICAS.md` — line-by-line guide to `evaluate_result.py` output.
 - `03-metricas/METRICAS_ROBUSTEZ.md` — line-by-line guide to the `spc` stats output.

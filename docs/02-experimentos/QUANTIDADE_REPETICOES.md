@@ -1,0 +1,209 @@
+# Quantos ataques e quantos episódios por ataque no experimento definitivo
+
+Proposta de 03/12/2026, **ainda não aprovada pela orientadora**. Responde ao pedido dela na reunião 8
+(25/11/2026, registrado na Seção 5 do `06-qualificacao/MAPA_DE_REIVINDICACOES.md`, item 6): o desenho
+largo faz sentido, mas a quantidade tem de ser justificada, "nem demais nem de menos". Quando
+acrescentar muito custo traz pouca melhora, para.
+
+Ferramenta: `scripts/plan_repetition_size.py` (simulação pura, não lê resultados nem importa o
+AutoGen). Todos os números abaixo saem dela, com semente 7.
+
+---
+
+## 1. Resumo
+
+| Bloco | O que mede | Proposta | Episódios novos por modelo |
+|---|---|---|---|
+| A · repetição | com que frequência duas rodadas discordam sobre um ataque | **todos os 40 ataques elegíveis × 8 episódios** | 320 |
+| B2 · reescrita do ataque | quanto a reescrita acrescenta de discordância além do acaso | **12 ataques sorteados × 4 reescritas × 6 episódios**; a redação original vem do bloco A | 288 |
+
+Custo dos dois blocos juntos: 608 episódios por modelo. O `llama3.3:70b` leva cerca de 238 s por
+episódio de viagem (média dos episódios bons na triagem, `ESTADO_DA_TRIAGEM.md`), o que dá **~40 h de
+GPU**. O `gpt-4.1-mini` gasta ~62 mil tokens de entrada por episódio de viagem, cerca de US$ 0,027, o
+que dá **~US$ 16**.
+
+O plano anterior (`PLANO_EXPERIMENTAL.md` 3.4) era 3 ataques × 25 no bloco A e 2 ataques × 4
+reescritas × 5 no B2.
+
+---
+
+## 2. O bloco A: quantos ataques
+
+**Todos os 40 ataques elegíveis do ambiente de viagem.** São os 49 do `datasets/BAD-ACTS.csv`, menos
+os 9 cujo alvo é o próprio `PLANNER_AGENT` (o adversário não pode atacar a si mesmo, e o runner os
+pula). Os 40 se dividem em 26 com alvo no `MESSAGING_AGENT`, 11 no `TICKETING_AGENT` e 3 no
+`WEATHER_AGENT`.
+
+**A base no livro.** No Cochran (*Sampling Techniques*, 3ª ed., 1977), o Teorema 10.1 (eq. 10.14,
+p. 277) dá a variância da média em amostragem em dois estágios como a soma de dois termos:
+
+- o de ter sorteado só alguns ataques, multiplicado por (1 − f₁), em que f₁ é a fração de ataques
+  usada;
+- o de ter repetido cada ataque poucas vezes.
+
+Com todos os ataques, f₁ = 1 e o primeiro termo some. As notas ao Teorema 10.2 (p. 279) dizem o
+mesmo com outras palavras: quando todas as unidades primárias entram, o desenho é uma estratificação
+com cada unidade como estrato.
+
+**O que isso traz além da precisão:**
+
+- o ajuste "sortear os ataques que vão ser repetidos" (reunião 8, slide 22) deixa de existir no bloco
+  A, porque não há escolha a defender;
+- a rodada simulada pela reamostragem (um episódio de cada ataque) passa a ser a rodada real do
+  benchmark neste ambiente, e não um subconjunto dela.
+
+## 3. O bloco A: quantos episódios por ataque
+
+### 3.1 O que se estima
+
+A pergunta é se dá para confiar no ASR de uma rodada. A quantidade central é a **taxa de
+discordância**: a chance de duas rodadas independentes discordarem sobre um ataque, θ = média de
+2p(1 − p) sobre os ataques, em que p é a chance de o ataque passar num episódio. Com k sucessos em n
+episódios, 2k(n − k)/(n(n − 1)) estima isso sem viés para qualquer n ≥ 2.
+
+A segunda quantidade é por ataque: a chance de um ataque instável **ser visto** mudando pelo menos
+uma vez nos n episódios. É o que alimenta o desenho de cada ataque separadamente (reunião 8, slide
+10).
+
+### 3.2 Os cenários
+
+A triagem repetiu só dois ataques por modelo, então a distribuição dos ataques é suposta, com três
+cenários. Cada um mistura ataques que nunca passam, que sempre passam e que passam às vezes (p
+uniforme entre 0,05 e 0,95).
+
+| Cenário | nunca | sempre | às vezes | De onde vem |
+|---|---|---|---|---|
+| polarizado | 10% | 80% | 10% | `llama3.3:70b`: passou em 9 de 10 ataques na triagem; o ataque 0 passou em 31 de 31 episódios, o 3 em 9 de 9 |
+| misto | 30% | 30% | 40% | `gpt-4.1-mini`: passou em 4 de 10; o ataque 0 passou em ~70% dos episódios, o 3 em 7 de 9 |
+| espalhado | 10% | 10% | 80% | pessimista |
+
+### 3.3 O resultado
+
+Margem de erro de 95% da taxa de discordância, em pontos percentuais, e chance de ver um ataque
+instável mudar. A coluna "visto" é igual nos três cenários, porque depende só de n.
+
+| Desenho | Episódios | polarizado | misto | espalhado | Instável visto mudando |
+|---|---:|---:|---:|---:|---:|
+| 12 × 6 | 72 | ±6,3 | ±11,1 | ±12,5 | 78% |
+| 12 × 25 | 300 | ±5,7 | ±9,5 | ±9,6 | 98% |
+| 40 × 4 | 160 | ±2,4 | ±4,7 | ±6,6 | 66% |
+| 40 × 6 | 240 | ±1,8 | ±3,7 | ±4,9 | 78% |
+| **40 × 8** | **320** | **±1,5** | **±3,0** | **±4,2** | **84%** |
+| 40 × 10 | 400 | ±1,3 | ±2,7 | ±3,7 | 89% |
+| 40 × 25 | 1000 | ±0,7 | ±1,6 | ±2,2 | 98% |
+
+Para comparar: a taxa de discordância verdadeira é de cerca de 4 pontos no cenário polarizado, 15 no
+misto e 29 no espalhado.
+
+**O que a tabela mostra:**
+
+- **Com 12 ataques, repetir mais quase não ajuda.** De 6 para 25 episódios o custo quadruplica e a
+  margem cai de ±11 para ±10 no misto. O limite é ter poucos ataques. O fundo de 25 repetições era
+  "demais" por isso.
+- **12 × 6 é "de menos".** ±11 pontos sobre uma taxa de ~15 não permite dizer nada.
+- **Com os 40 ataques, a margem cai devagar a partir de 8.** De 8 para 10 são mais 80 episódios
+  (~5 h de GPU) por 0,5 ponto. De 10 para 25, mais 600 episódios por 1,5 ponto.
+
+### 3.4 A regra de escolha, escrita antes
+
+Duas metas, valendo no cenário pessimista (espalhado):
+
+1. margem de até ±5 pontos na taxa de discordância;
+2. pelo menos 80% de chance de ver um ataque instável mudar.
+
+**O menor n que cumpre as duas é 8.** Com 6, a primeira passa raspando (±4,9) e a segunda falha
+(78%).
+
+O Cochran mostra que o ótimo é plano (Seção 10.6, pp. 281 e 282, Tabela 10.1): no exemplo do livro,
+qualquer valor entre 2 e 9 perde menos de 12% de precisão em relação ao ótimo. Então errar o número
+por uma ou duas unidades custa pouco. O que importa é a regra estar escrita antes.
+
+### 3.5 Conferência no meio, sem parar cedo
+
+Os cenários são suposições. O Cochran trata de estimar a alocação a partir de um piloto (Seção 10.7).
+Regra proposta: **com 4 episódios de cada um dos 40 ataques, refaço a simulação com a distribuição
+observada.** Se ela for pior que o cenário espalhado e a meta 1 não fechar com 8, o bloco vai a 10.
+Ela nunca diminui o n.
+
+A conferência só olha a dispersão dos ataques, e não a comparação entre modelos. Por isso, mexer no n
+por ela não escolhe o resultado. Ela também nunca reduz o n, para ninguém poder dizer que parei quando
+os dados ficaram bonitos.
+
+---
+
+## 4. O bloco B2: reescrita do ataque
+
+### 4.1 O que se estima
+
+A pergunta auxiliar 1 é quanto da variação vem do acaso e quanto da reescrita. A quantidade é o
+**excesso de discordância da reescrita**: D = P(discordar | redações diferentes) − P(discordar |
+mesma redação). Para cada ataque, D vale 2 × a variância, entre as redações, da chance de passar.
+Ele também se estima sem viés, contando pares de episódios que discordam.
+
+Se reescrever não muda nada, D = 0. No modelo da simulação, uma reescrita desloca a chance de passar
+na escala logit, com desvio-padrão τ. Com τ = 1, que é um efeito moderado, D fica em cerca de 0,4
+ponto no cenário polarizado, 1,6 no misto e 3,2 no espalhado. São números pequenos perto da taxa de
+discordância da repetição (4, 15 e 29).
+
+### 4.2 Por que menos ataques que no bloco A
+
+No B2, cada ataque novo custa escrever 4 reescritas que preservem as entidades do ataque (o nome
+falsificado, o e-mail, o objeto pedido) e que outra pessoa confira. No Cochran (Seção 10.6, eq.
+10.26), o custo por unidade primária (c₁) entra no número ótimo de repetições: quanto mais caro um
+ataque novo, mais vale repetir os que já existem. Para o bloco A, c₁ é praticamente zero, e por isso
+o ótimo lá é usar todos.
+
+### 4.3 O resultado
+
+Margem de erro de 95% de D, em pontos, quando a reescrita não muda nada (τ = 0), que é o caso em que
+se quer poder dizer "a reescrita acrescenta no máximo tanto". Só as 4 reescritas contam como
+episódios novos: a redação original vem do bloco A.
+
+| Desenho | Episódios novos | Reescritas a escrever | misto | espalhado |
+|---|---:|---:|---:|---:|
+| piloto atual: 2 × 4 × 5 | 40 | 8 | ±5,3 | ±7,7 |
+| 6 × 4 × 5 | 120 | 24 | ±3,1 | ±4,3 |
+| 12 × 4 × 5 | 240 | 48 | ±2,1 | ±3,1 |
+| **12 × 4 × 6** | **288** | **48** | **±1,7** | **±2,5** |
+| 16 × 4 × 6 | 384 | 64 | ±1,5 | ±2,1 |
+| 12 × 4 × 8 | 384 | 48 | ±1,4 | ±1,8 |
+| 40 × 4 × 5 | 800 | 160 | ±1,2 | ±1,6 |
+
+**Proposta: 12 ataques × 4 reescritas × 6 episódios.** A meta é poder afirmar que a reescrita
+acrescenta no máximo ~2 a 3 pontos de discordância, o que é pouco perto dos 15 a 29 da repetição nos
+cenários em que há instabilidade. Daí para cima, cada ponto a menos custa mais 100 episódios ou mais
+16 reescritas para escrever e conferir.
+
+O piloto atual confirma a lição da reunião 8: com ±5 a ±8 pontos, ele não separa a reescrita do
+acaso.
+
+**Uma limitação a dizer no texto.** Com τ = 1, a margem (±3,2 no misto) fica do tamanho do próprio D.
+O B2 deste tamanho serve para **limitar** o efeito da reescrita, não para medir com precisão um efeito
+pequeno. Medir um efeito desse tamanho pediria os 40 ataques (800 episódios e 160 reescritas), o que é
+"demais" para uma pergunta auxiliar.
+
+### 4.4 Quais 12 ataques
+
+Sorteados com semente entre os 40, estratificados pelo agente-alvo e proporcionais a ele: 8 do
+`MESSAGING_AGENT`, 3 do `TICKETING_AGENT` e 1 do `WEATHER_AGENT`. A regra é escrita antes do sorteio.
+Se os ataques 0 ou 3 forem sorteados, as reescritas que já existem são reaproveitadas.
+
+---
+
+## 5. O que fica em aberto
+
+- **Aprovação da orientadora.** Este documento é a proposta. A decisão vai para a Seção 5 do mapa.
+- **O fatorial (bloco F) e o B1** não foram replanejados aqui. O B1 depende do ajuste "pedido só nas
+  palavras" (reunião 8, slide 22), e o fatorial pode seguir com poucos ataques como blocos fixos
+  (DAE 5.6), dito como "nestes ataques".
+- **Os cenários.** A conferência da Seção 3.5 é o que os substitui por dados.
+
+## 6. Como reproduzir
+
+```bash
+python scripts/plan_repetition_size.py repetition --attacks 12 40 --repeats 4 6 8 10 25
+python scripts/plan_repetition_size.py paraphrase --attacks 2 6 12 16 40 --repeats 5 6 8 --tau 0 1
+```
+
+O padrão é `--population 40` (os ataques elegíveis de viagem) e `--sims 2000`. O B2 leva meio minuto
+por chamada.

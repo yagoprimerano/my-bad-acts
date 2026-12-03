@@ -248,7 +248,8 @@ Respostas da orientadora na reunião 8 (registradas pelo autor depois da reuniã
    só um exemplo de custo igual ao fundo). O largo faz sentido; se precisar de mais episódios para ter
    qualidade, tudo bem, mas nem demais nem de menos: quando acrescentar muito custo traz pouca
    melhora, para. Pediu para definir a quantidade com base estatística e nos livros de referência.
-   Proposta em andamento (ainda não aprovada): ver a resposta do autor depois desta reunião.
+   Proposta (03/12/2026, a aprovar): `02-experimentos/QUANTIDADE_REPETICOES.md`, com todos os 40
+   ataques de viagem × 8 episódios no bloco A e 12 ataques × 4 reescritas × 6 no B2.
 
 ## 6. Calendário até a inscrição (31/05/2027)
 
