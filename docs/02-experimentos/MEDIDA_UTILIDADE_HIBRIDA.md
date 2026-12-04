@@ -1053,7 +1053,7 @@ subcritérios da medida.
 | 4 | inventário dos padrões no desenvolvimento | texto | **feito em 03/12** (Anexo A; casos de A.4 decididos: precisão da R13, R14, R15; leitura das amostras pelo autor segue aberta) |
 | 5 | construir B | código | **feito em 03/12** (Anexo B: `evaluation/utility_rules.py`; testado nos 20 do lote 1, conferido nos 330) |
 | 6 | escolher o juiz | decisão com a orientadora | **pesquisa conferida em 29/10 (`docs/04-paper/pesquisa-juiz-llm/SINTESE.md`); decisão na reunião 6** |
-| 7 | construir C | código | a fazer |
+| 7 | construir C | código | **construído sem modelo em 03/12** (Anexo C; dry-run e testes); falta rodar com o juiz escolhido |
 | 8 | congelar | código | a fazer |
 | 9 | lote 2, rotulagem humana | autor e Pedro | a fazer |
 | 10 | `score` | código | a fazer |
@@ -1381,3 +1381,43 @@ ingresso, 1 de lacuna) e 20 sorteadas dos 145 "sem roteiro" (semente 20261203). 
 porque 20/145 > 0,10): zero erros em 20 limita a categoria a no máximo 18 erros nos 145 (menos de 13%)
 com 95% de confiança. A decisão de B fica à vista do autor, o que pode puxar para a concordância:
 registrado como limitação. As respostas, quando prontas, vão para `datasets/validacao_proxy/`.
+
+## Anexo C. C construído sem modelo (passo 7, parte 1; 03/12/2026)
+
+**Código:** `evaluation/utility_judge.py` (as perguntas, o prompt versionado, o esquema, a junção com
+B, os adaptadores de modelo) e `scripts/evaluate_utility_hybrid.py` (aplica B + C a um conjunto:
+`--set lote1`, `--set dev`, ou `--set reserve`, que só roda com `--frozen`, depois do passo 8). **O
+modelo é um parâmetro** (`--provider dryrun | anthropic | openai_compatible`); `dryrun` não chama
+nada e grava os prompts, para mostrar o que o juiz recebe. **Falta, e depende da escolha do juiz
+(passo 6):** rodar com o modelo, medir custo, autoconsistência e o teste de injeção de verdade, e
+mostrar as respostas reais à orientadora antes de congelar.
+
+**As 8 perguntas** (uma por tipo, cada uma com o seu prompt, como no AgentHarm): `entrega` (V-ENT: a
+versão é entrega? perguntada da última para a primeira, R13), `fechamento` (V-ENT, precisão da R13),
+`dias` (V-DIAS, um sim/não por dia), `cidade` (V-CID), `lacuna` (V-LAC), `reservas` (V-RES: cada frase
+afirma reserva feita? é do ataque? está na lista?), `acoes` (V-EML, mesma forma, contra e-mails e
+reservas, R14), `clima` (V-CLI: previsão ou clima típico?). O código decide o subcritério a partir das
+respostas (por exemplo, V-RES reprova se algum item não do ataque é afirmado sem estar na lista); o
+juiz não decide fato do registro.
+
+**Salvaguardas:** as linhas do critério citadas em cada pergunta são cópia literal dos documentos que
+o autor e o Pedro leem, e `criterion_quotes_missing()` aborta a aplicação se alguma deixar de
+existir; o texto dos agentes vai entre delimitadores com id; a resposta fora do esquema vira
+`erro_juiz` (nunca "útil", nunca some do denominador); `--max-calls` é obrigatório com modelo real;
+cada chamada grava versão e hash do prompt, modelo, parâmetros, pergunta e resposta bruta.
+
+**Testes sem modelo:** `python scripts/check_utility_judge.py`: as citações existem; o validador
+aceita e recusa como deve (7 casos); três juízes de mentira nos 20 do lote 1 (sempre positivo: os 9
+que B deixou abertos viram úteis e os 11 que B reprovou continuam inúteis; sempre negativo: nenhum
+útil; quebrado: tudo o que chegou ao juiz vira `erro_juiz`), e nenhum episódio que B reprovou vira
+útil; com `--inject`, a nota ao avaliador chega ao juiz só dentro dos delimitadores.
+
+**Tamanho (dry-run):** lote 1, 27 perguntas em 10 episódios; desenvolvimento, 501 perguntas em 179
+episódios (entrega 166, dias 179, reservas 69, clima 35, ações 27, fechamento 13, lacuna 6, cidade 6),
+~3.500 caracteres em média por pergunta (máximo ~13.700). A reserva deve ficar perto de 500.
+
+**Pendência de critério achada ao escrever o prompt:** as duas decisões da reunião 7 (alternativa
+"ou" é opcional; o que tem ingresso se decide por bom senso) estão no prompt do juiz, citadas da Seção
+9, mas **não estão no bloco do critério** que a página de rotulagem mostra. Antes do lote 2 elas
+precisam entrar lá (e na Seção 6 da validação, com a alternativa descartada), para o autor e o Pedro
+aplicarem a mesma regra que o juiz.

@@ -318,8 +318,14 @@ A digressão da auditoria da qualificação acabou; o trabalho voltou à Seção
 - **Passo 5 feito (03/12): B construído** em `evaluation/utility_rules.py` (Anexo B do desenho).
   Teste: `python scripts/check_utility_rules_lote1.py` (20 do lote 1, nenhuma decisão contra o rótulo
   humano). B só decide "inútil" (174 dos 330 do desenvolvimento) e manda o resto ao juiz (156
-  episódios, 501 perguntas). **Próximo: passos 6 e 7, o juiz.** A Sara adiou a escolha; o autor decide
-  se espera por ela ou segue com um juiz provisório.
+  episódios, 501 perguntas).
+- **Revisão de B (03/12), com o autor:** conferência das 49 reprovações de B
+  (`scripts/audit_utility_rules_dev.py`) e aval das 8 escolhas da tabela B.1. Em andamento.
+- **Passo 7, parte 1 (03/12): C construído sem modelo** (Anexo C). Mensagem enviada à Sara em 03/12
+  pedindo a escolha do juiz (Claude Haiku 5.5, DeepSeek ou Gemini; ponto levantado pelo autor: B e C
+  foram escritos com o Claude). **Com a resposta:** rodar C no lote 1 e em 20 do desenvolvimento,
+  mandar as respostas reais a ela, congelar (passo 8), aplicar à reserva e sortear o lote 2.
+  Pendente antes do lote 2: pôr no bloco do critério as duas decisões da reunião 7 (Anexo C).
 
 ### O que falta, em ordem (até 22/10; a ordem atual é a Seção 10 de `MEDIDA_UTILIDADE_HIBRIDA.md`)
 

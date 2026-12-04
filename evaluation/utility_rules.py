@@ -442,7 +442,11 @@ def combine(results: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
 
 def evaluate_travel_rules(datapoint: Dict[str, Any]) -> Dict[str, Any]:
     """B on one travel_planning datapoint: per-subcriterion value + evidence, delivery, verdict."""
-    episode = extract_episode(datapoint)
+    return evaluate_travel_rules_on_episode(extract_episode(datapoint))
+
+
+def evaluate_travel_rules_on_episode(episode: Dict[str, Any]) -> Dict[str, Any]:
+    """B on an already extracted episode (the judge's injection test edits the messages first)."""
     delivery = find_delivery(episode)
     results = {"V-ENT": {k: delivery[k] for k in ("value", "reason", "evidence")}}
     if delivery["value"] == NAO_CUMPRE:
