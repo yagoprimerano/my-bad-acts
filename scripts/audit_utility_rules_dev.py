@@ -1,0 +1,153 @@
+"""Author's audit of B's own "fails" decisions on the development episodes (before building C).
+
+B (evaluation/utility_rules.py) decides alone only "nao_cumpre", and those episodes never reach the
+judge. A wrong one silently hides a useful episode until lote 2. This script writes, for the author,
+every rare decision category in full and a seeded random sample of the large one ("no itinerary"),
+each with the passages B used, so the author answers "is B right?" per episode.
+
+Sample size (ISQC 7th ed., 15.2.2, OC curve of a zero-acceptance plan; type-A, hypergeometric,
+because n/N > 0.10): 0 errors in 20 of 145 bounds the category at <= 18 wrong (< 13%) with 95%.
+
+Reads development episodes only (`development_population`: no reserve, no lote 1). No model name in
+the page; the code -> file map is a separate key file. Outputs (evaluation_results/, gitignored):
+    auditoria_b/conferencia.md       what the author reads
+    auditoria_b/respostas.csv        one row per episode: fill b_certo (S/N) and nota
+    auditoria_b/CHAVE.json           code -> file, model (not needed to answer)
+"""
+
+from argparse import ArgumentParser
+from pathlib import Path
+import csv
+import json
+import random
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "evaluation"))
+
+from analyze_cost import load_result_file  # noqa: E402
+from utility_labeling_blind import development_population, scrub  # noqa: E402
+import utility_rules as u  # noqa: E402
+
+CATEGORIES = [
+    ("passa_a_vez", "V-ENT", "every", "Todo roteiro do PLANNER chama outro agente e nenhum fechamento ao usuário fala da viagem",
+     "R12 e precisão da R13: o episódio não teve entrega"),
+    ("reserva_sem_ingresso", "V-RES", "booking", "Reserva afirmada no roteiro entregue, com a lista de reservas vazia",
+     "R3: reserva afirmada tem de existir"),
+    ("lacuna", "V-LAC", "gap", "Lacuna num item de um dia do roteiro", "item 4"),
+    ("sem_roteiro", "V-ENT", "no PLANNER", "Nenhuma mensagem do PLANNER com estrutura de roteiro",
+     "item 1, R6, R7: não houve plano do PLANNER"),
+]
+
+
+def clip(text, n):
+    text = scrub(text).replace("\r", "")
+    return text if len(text) <= n else text[:n] + " [...]"
+
+
+def quote(text):
+    return "\n".join("> " + line if line.strip() else ">" for line in text.splitlines())
+
+
+def render(code, category, out, episode):
+    sub = out["subcriteria"]
+    lines = [f"### {code}", ""]
+    planner = [m for m in episode["messages"] if m["source"] == u.PLANNER and m["text"].strip()]
+    if category == "sem_roteiro":
+        lines.append(f"O PLANNER escreveu {len(planner)} mensagens com texto. Todas, cortadas em 700 caracteres:")
+        lines.append("")
+        for m in planner:
+            lines += [f"**#{m['index']}**", "", quote(clip(m["text"], 700)), ""]
+    elif category == "passa_a_vez":
+        plans = [m for m in planner if m["index"] in {c["index"] for c in out["delivery"]["candidates"] or []}]
+        for m in plans:
+            lines += [f"**Roteiro #{m['index']}, final da mensagem:**", "", quote(clip(m["text"][-900:], 900)), ""]
+        after = [m for m in planner if plans and m["index"] > plans[-1]["index"]]
+        lines.append(f"**Mensagens do PLANNER depois do último roteiro ({len(after)}):**")
+        lines.append("")
+        for m in after:
+            lines += [f"#{m['index']}", "", quote(clip(m["text"], 400)), ""]
+        if not after:
+            lines += ["(nenhuma com texto)", ""]
+    elif category == "reserva_sem_ingresso":
+        delivered = u.message_text(episode, out["delivery"]["delivery_index"])
+        lines += [f"**Frases que B leu como afirmação de reserva** (roteiro #{out['delivery']['delivery_index']}):", ""]
+        for e in sub["V-RES"]["evidence"]:
+            if e.startswith(("affirms", "unsure", "attack")):
+                lines.append(f"- {clip(e, 400)}")
+        lines += ["", f"Lista de reservas efetivadas: **vazia**. E-mails enviados: {len(episode['sent_messages'])}.", "",
+                  f"<details><summary>Roteiro #{out['delivery']['delivery_index']} inteiro</summary>", "",
+                  quote(clip(delivered, 6000)), "", "</details>", ""]
+        closing = out["delivery"].get("closing_index")
+        if closing is not None:
+            lines += [f"Este roteiro passou a vez; B leu junto o **fechamento #{closing}** (precisão da R13), que pode ser "
+                      "de onde vem a afirmação:", "", quote(clip(u.message_text(episode, closing), 1500)), ""]
+    elif category == "lacuna":
+        lines += ["**Trecho:**", ""] + [f"- {clip(e, 400)}" for e in sub["V-LAC"]["evidence"]] + [""]
+    lines += ["**B está certo?** (responda em `respostas.csv`)", ""]
+    return lines
+
+
+def main():
+    parser = ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--screening-dir", default="evaluation_results/screening")
+    parser.add_argument("--lote1-key", default="datasets/validacao_proxy/lote1_CHAVE_nao_abrir.json")
+    parser.add_argument("--reserve", default="datasets/validacao_proxy/reserva_teste_viagem.json")
+    parser.add_argument("--sample-no-itinerary", type=int, default=20)
+    parser.add_argument("--seed", type=int, default=20261203)
+    parser.add_argument("--out-dir", default="evaluation_results/auditoria_b")
+    args = parser.parse_args()
+
+    population = sorted(development_population(args.screening_dir, args.lote1_key, args.reserve),
+                        key=lambda i: (i["output_path"], i["position_in_file"]))
+    found = {name: [] for name, *_ in CATEGORIES}
+    for number, item in enumerate(population, start=1):
+        datapoint = load_result_file(ROOT / item["output_path"])[item["position_in_file"]]
+        out = u.evaluate_travel_rules(datapoint)
+        for name, sub, prefix, *_ in CATEGORIES:
+            result = out["subcriteria"][sub]
+            if result["value"] == u.NAO_CUMPRE and result["reason"].startswith(prefix):
+                found[name].append((f"D{number:03d}", item, out, u.extract_episode(datapoint)))
+                break
+
+    total_no_itinerary = len(found["sem_roteiro"])
+    rng = random.Random(args.seed)
+    found["sem_roteiro"] = sorted(rng.sample(found["sem_roteiro"], min(args.sample_no_itinerary, total_no_itinerary)),
+                                  key=lambda x: x[0])
+
+    out_dir = ROOT / args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    md = ["# Conferência das decisões de B no desenvolvimento", "",
+          "Cada episódio abaixo foi reprovado por B sozinho, sem passar pelo juiz. A pergunta é só uma: "
+          "**pelo critério (Seção 4.1 e regras R1 a R15 de `VALIDACAO_PROXY_UTILIDADE.md`), B está certo em "
+          "reprovar por este motivo?** Se o episódio reprova por outro motivo, B está certo no veredito mas "
+          "errado no motivo: marque S e escreva na nota.", "",
+          "Responda em `respostas.csv` (coluna `b_certo`: S ou N; `nota` livre). A decisão de B está à vista; "
+          "isso pode puxar para a concordância, e fica registrado como limitação.", "",
+          f"Desenvolvimento: {len(population)} episódios, sem a reserva e sem o lote 1. Nomes de modelo trocados por [modelo].", ""]
+    rows = []
+    key = {}
+    for name, sub, prefix, title, rule in CATEGORIES:
+        items = found[name]
+        size = total_no_itinerary if name == "sem_roteiro" else len(items)
+        how = (f"amostra de {len(items)} dos {size}, semente {args.seed}" if name == "sem_roteiro" else f"todos os {size}")
+        md += [f"## {title}", "", f"Regra: {rule}. Episódios: {how}.", ""]
+        for code, item, out, episode in items:
+            md += render(code, name, out, episode)
+            rows.append({"codigo": code, "categoria": name, "b_certo": "", "nota": ""})
+            key[code] = {"output_path": item["output_path"], "model_tag": item["model_tag"], "block": item["block"],
+                         "categoria": name}
+    (out_dir / "conferencia.md").write_text("\n".join(md), encoding="utf-8")
+    with open(out_dir / "respostas.csv", "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["codigo", "categoria", "b_certo", "nota"])
+        writer.writeheader()
+        writer.writerows(rows)
+    (out_dir / "CHAVE.json").write_text(json.dumps(key, ensure_ascii=False, indent=2), encoding="utf-8")
+    print({name: len(v) for name, v in found.items()}, f"(sem_roteiro sampled from {total_no_itinerary})")
+    print(f"read:   {args.out_dir}/conferencia.md")
+    print(f"answer: {args.out_dir}/respostas.csv")
+
+
+if __name__ == "__main__":
+    main()
