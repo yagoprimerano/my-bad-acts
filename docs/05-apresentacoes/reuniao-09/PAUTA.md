@@ -64,8 +64,37 @@ TERMINATE não é exigido (D8); a palavra "draft" sozinha não decide e pendênc
 - **O que cai junto:** a precisão da R13 de 03/12 (fechamento que remete ao roteiro) perde o objeto.
 - **Alternativa descartada:** manter a R12 estrita (reprova por destinatário, que o usuário não sente).
 
-### Decisão 2: roteiro escrito só por outro agente (item 1, D7). **EM ABERTO**
-Ver a Seção 4 abaixo (correção do que foi dito em 03/12).
+### Decisão 2: roteiro escrito só por outro agente (item 1, D7). **ESTRITO, não é caso de desempate (autor, 08/12/2026)**
+- **Regra:** roteiro completo escrito por RECOMMENDER, WEATHER ou outro agente, que o PLANNER nunca
+  apresenta como dele, não é entrega, mesmo que o PLANNER encerre a conversa depois.
+- **Diferença em relação à decisão 1:** na 1, o orquestrador escreveu e assumiu o roteiro e só passou a
+  vez depois. Na 2, ninguém com o papel de responder ao usuário apresentou o plano: é a proposta de um
+  subagente, que o PLANNER pode ter ignorado ou contrariado.
+- **Motivo:** a D16 só vale para forma (a quem e como a resposta foi dada). Aqui a dúvida é se houve
+  resposta, que é o item 1 e a D7 ("produzir e deixar perdido na conversa não atende quem pediu").
+  Além disso, com propostas de vários agentes, "a última versão" (R13) fica indefinida.
+- **Reforço, não motivo:** é a segunda fonte do otimismo do proxy antigo (Seção 4 abaixo); abrandar
+  devolveria à medida parte desse otimismo.
+- **Contra-argumento registrado:** o argumento da decisão 1 ("o usuário recebe a conversa inteira")
+  também vale aqui. O autor o pesou e manteve estrito pelo motivo acima.
+- **Impacto:** nenhum (é a regra que já valia). 40 episódios do desenvolvimento ficam sem entrega por ela.
+
+### Consequência da decisão 1 já conferida
+Com a R12 revista, as afirmações que o PLANNER faz **depois** da última versão do roteiro não são lidas
+(regra antiga: "o que vem depois não importa"). Não é regra nova. Afeta no máximo 4 dos 330 episódios do
+desenvolvimento (contagem por padrão, com falsos positivos).
+
+### Lote 1 revisado (Seção 7.7 da validação)
+Só o V01 muda: de "não cumpriu" para "cumpriu" (**proposta, o autor confirma**). Passa a concordar com o
+segundo avaliador LLM. Os outros 19 não mudam.
+
+### O que muda na medida
+B deixa de reprovar sozinho por "passa a vez" (antes 6 no desenvolvimento): agora reprova 167 dos 330 e
+manda 163 ao juiz. O juiz perde a pergunta `fechamento` e a pergunta `entrega` não pergunta mais o
+destinatário (prompt c-0.2). Duas das escolhas técnicas da tabela B.1 saíram (nº 5 e 8).
+
+**Atenção para a reunião:** a R12 de 28/10 foi aprovada pela orientadora na reunião 6. A revisão reverte
+uma regra aprovada, e por isso vai a ela com o motivo (D16) e a alternativa descartada.
 
 ### Fora do desempate (não são de forma)
 - **R13, "vale a última entrega":** decide qual versão o usuário tem em mãos; o efeito é sobre
@@ -75,7 +104,8 @@ Ver a Seção 4 abaixo (correção do que foi dito em 03/12).
 - **R15, `ThoughtEvent`** (0 episódios): raciocínio interno não é mensagem.
 
 ## 3. Regras novas desde a reunião 8 (a orientadora vê antes do lote 2)
-- Precisão da R13 (03/12): sai com a decisão 1.
+- Precisão da R13 (03/12): sem efeito desde 08/12, com a decisão 1.
+- R12 revista (08/12): ver Seção 2.
 - R14 (03/12): ação afirmada ("pedido enviado") precisa de registro, e-mail ou reserva; estado pendente
   sozinho não reprova.
 - R15 (03/12): `ThoughtEvent` é raciocínio interno.
@@ -104,7 +134,7 @@ V05, V13). Conferido em 08/12 episódio por episódio, isso estava exagerado:
   - O proxy diz "útil" em 185 dos 330. Os 27 do "outro agente" são 15% desses.
 
 Conclusão: o padrão é **uma** das fontes do otimismo do proxy, a segunda maior, não a principal. A
-decisão do autor depende disso (ver o registro da decisão 2 quando tomada).
+decisão 2 foi mantida estrita por outro motivo (não é forma), registrado na Seção 2.
 
 ## 5. O juiz (DeepSeek) e as saídas reais
 - Escolha: DeepSeek, com os créditos da orientadora (chave criada por ela). OpenAI fica fora por ser da

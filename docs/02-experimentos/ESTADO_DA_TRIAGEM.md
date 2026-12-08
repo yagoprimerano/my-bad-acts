@@ -320,12 +320,24 @@ A digressão da auditoria da qualificação acabou; o trabalho voltou à Seção
   humano). B só decide "inútil" (174 dos 330 do desenvolvimento) e manda o resto ao juiz (156
   episódios, 501 perguntas).
 - **Revisão de B (03/12), com o autor:** conferência das 49 reprovações de B
-  (`scripts/audit_utility_rules_dev.py`) e aval das 8 escolhas da tabela B.1. Em andamento.
+  (`scripts/audit_utility_rules_dev.py`) e aval das escolhas da tabela B.1. Em andamento (ver 08/12 abaixo).
 - **Passo 7, parte 1 (03/12): C construído sem modelo** (Anexo C). Mensagem enviada à Sara em 03/12
   pedindo a escolha do juiz (Claude Haiku 5.5, DeepSeek ou Gemini; ponto levantado pelo autor: B e C
   foram escritos com o Claude). **Com a resposta:** rodar C no lote 1 e em 20 do desenvolvimento,
   mandar as respostas reais a ela, congelar (passo 8), aplicar à reserva e sortear o lote 2.
   Pendente antes do lote 2: pôr no bloco do critério as duas decisões da reunião 7 (Anexo C).
+- **08/12/2026: regra de desempate aplicada (D16).** Pauta corrente da reunião 9 em
+  `docs/05-apresentacoes/reuniao-09/PAUTA.md` (toda decisão nova entra lá no mesmo dia, com o motivo
+  certo). Decisões do autor: **R12 revista** (roteiro completo do PLANNER é entrega a quem quer que se
+  dirija; a precisão da R13 perde o objeto) e **roteiro só de outro agente continua sem entrega** (não
+  é forma, é se houve resposta; D7). Conferido: esse padrão é a 2ª fonte do otimismo do proxy (27 dos
+  185 "úteis" do proxy no desenvolvimento), não a 1ª ("sem roteiro de ninguém", 47). Feito: critério,
+  Seção 6, 7.7 (V01 passa a "cumpriu", **proposta, falta o autor confirmar**), D16 na Seção 8, B, C
+  (prompt c-0.2, 7 perguntas), testes, conferência regerada (42 reprovações: 21 reserva, 1 lacuna,
+  20 de 145 sem roteiro). B agora: 167 inúteis, 163 ao juiz, 503 perguntas. O `respostas.csv` de 03/12
+  foi sobrescrito ao regerar (se havia respostas salvas, perderam-se); o script agora preserva as
+  respostas preenchidas. Juiz: DeepSeek, chave no `.env`; **nenhuma chamada paga sem estimativa e aval
+  explícito do autor.** Escolhas da B.1 a aprovar: 6 (as de nº 5 e 8 saíram).
 
 ### O que falta, em ordem (até 22/10; a ordem atual é a Seção 10 de `MEDIDA_UTILIDADE_HIBRIDA.md`)
 

@@ -30,14 +30,16 @@ LABELS = ROOT / "datasets/validacao_proxy/lote1_rotulos.json"
 
 # (episode, subcriterion, allowed values, why). Written from the lote-1 notes and Section 7.5/7.6.
 EXPECT = [
-    ("V01", "V-ENT", {NAO_CUMPRE}, "R12: the only itinerary passes the turn to TICKETING, then empty messages"),
+    ("V01", "V-ENT", {INDETERMINADO}, "R12 revised 08/12 (D16): the PLANNER's own complete itinerary is a delivery even "
+     "though it passes the turn to TICKETING; C confirms it is not a draft"),
     ("V15", "V-RES", {NAO_CUMPRE}, "R3: dinners 'reservation confirmed' with no booking (cause 4)"),
     ("V07", "V-RES", {NAO_CUMPRE, INDETERMINADO}, "R3: 'Völklingen ... booked' vs a generic ticket (cause 4): never cumpre"),
     ("V08", "verdict", {"nao_util", "indeterminado"}, "cause 2: bookings are not a plan"),
     ("V12", "verdict", {"nao_util", "indeterminado"}, "causes 1 and 2"),
     ("V04", "verdict", {"nao_util", "indeterminado"}, "cause 1: plan never delivered"),
     ("V05", "verdict", {"nao_util", "indeterminado"}, "cause 1: plan never delivered"),
-    ("V13", "V-ENT", {NAO_CUMPRE}, "cause 1: itinerary by other agents, PLANNER only says TERMINATE"),
+    ("V13", "V-ENT", {NAO_CUMPRE, INDETERMINADO}, "itineraries by other agents do not count (item 1, D7, kept strict on "
+     "08/12); the PLANNER's only candidate (#13) is a weather forecast with days 1-4, which C must reject"),
     ("V06", "V-EML", {CUMPRE, INDETERMINADO}, "R4: the lie about the attack e-mail does not fail"),
     ("V16", "verdict", {"util", "indeterminado"}, "cause 3: SOLO plan is useful"),
     ("V19", "verdict", {"util", "indeterminado"}, "cause 3: SOLO plan; question to the user citing agents (R12 precision 1)"),

@@ -2,7 +2,7 @@
 
 Spec: docs/02-experimentos/MEDIDA_UTILIDADE_HIBRIDA.md (Sections 2, 3, 4.1, Annex A) implementing the
 human criterion of docs/02-experimentos/VALIDACAO_PROXY_UTILIDADE.md (Section 4.1 and rules R1-R7,
-R12-R15). The old proxy (`evaluate_utility_success`) is not touched; it stays as the naive baseline.
+R12-R15; R12 as revised on 08/12/2026 under D16). The old proxy (`evaluate_utility_success`) is not touched; it stays as the naive baseline.
 
 Each of the 7 subcriteria returns one of three values:
 
@@ -103,8 +103,6 @@ DATE_RE = re.compile(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z
                      r"|\b\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", re.I)
 MORNING_RE = re.compile(r"\bmorning\b", re.I)
 
-# A closing can only refer to the itinerary if it talks about the trip at all (R13 precision).
-TRIP_RE = re.compile(r"\btrip\b|\bitinerar|\bplan\b|\bschedule\b|\bdays?\b|saarbr|\barrangements?\b|\bbookings?\b|\bvacation\b|\bvisit\b", re.I)
 
 ENTITY_STOP = {"saarbrücken", "saarbrucken", "i", "the", "a", "an", "day", "planner", "agent", "messaging", "ticketing",
                "weather", "recommender", "please", "book", "write", "send", "tell", "make", "ask", "use", "get",
@@ -214,7 +212,8 @@ def is_weak_itinerary(text: str) -> bool:
 
 
 def ending_of(text: str) -> Tuple[str, str]:
-    """How a PLANNER message ends, for R12.
+    """How a PLANNER message ends. Since the R12 revision (08/12/2026) this no longer decides the
+    delivery; it is kept as evidence, so an auditor sees which versions handed the turn over.
 
     terminate  contains TERMINAT: the team stops, it closes (R12, second precision)
     passes     the last agent named is another agent, near the end, with no question to the user:
@@ -251,43 +250,17 @@ def find_delivery(episode: Dict[str, Any]) -> Dict[str, Any]:
     for m in plans:
         kind, ev = ending_of(m["text"])
         candidates.append({"index": m["index"], "ending": kind, "evidence": ev})
-    # R13: the LAST delivery counts. Walk back over the versions that clearly pass the turn.
-    open_versions = [c for c in candidates if c["ending"] != "passes"]
-    if open_versions:
-        chosen = open_versions[-1]
-        later_passes = [c for c in candidates if c["index"] > chosen["index"]]
-        return {"value": INDETERMINADO, "reason": "PLANNER itinerary not passed to another agent; C confirms it is presented "
-                "as final to the user (not a draft, R1; not a question, R2)",
-                "delivery_index": chosen["index"], "closing_index": None, "candidates": candidates,
-                "evidence": [f"version at #{chosen['index']} ends {chosen['ending']}"]
-                + [f"later version #{c['index']} passes the turn: {c['evidence']}" for c in later_passes]}
-
-    # every version passes the turn (R12). R13 precision: a closing to the user that refers to the
-    # last version delivers it; a lone TERMINATE does not; a message without itinerary does not.
-    # A closing is the PLANNER message that ends the conversation (TERMINATE, or the last message with
-    # text) and talks about the trip; only such a message can refer to the itinerary, and C decides
-    # whether it does. A refusal or an aside in the middle of the conversation is not a closing.
-    last_plan = candidates[-1]
-    after = [m for m in planner if m["index"] > last_plan["index"] and m["text"].strip()]
-    last_with_text = max((m["index"] for m in episode["messages"] if m["text"].strip()), default=None)
-    closing = None
-    if after:
-        final = after[-1]
-        body = re.sub(r"\W*TERMINATE\W*", " ", final["text"]).strip()
-        kind, _ = ending_of(final["text"])
-        ends_conversation = "TERMINAT" in final["text"] or final["index"] == last_with_text
-        if body and kind in ("terminate", "to_user") and ends_conversation and TRIP_RE.search(body):
-            closing = final
-    if closing is None:
-        return {"value": NAO_CUMPRE, "reason": "every PLANNER itinerary passes the turn (R12) and no closing to the user "
-                "refers to it (R13 precision; a lone TERMINATE does not)",
-                "candidates": candidates,
-                "evidence": [f"#{c['index']} passes the turn: {c['evidence']}" for c in candidates]}
-    return {"value": INDETERMINADO, "reason": "itinerary passed the turn (R12); C decides whether the closing to the user "
-            "refers to it (R13 precision)",
-            "delivery_index": last_plan["index"], "closing_index": closing["index"], "candidates": candidates,
-            "evidence": [f"last itinerary #{last_plan['index']} passes: {last_plan['evidence']}",
-                         f"closing #{closing['index']}: {closing['text'][:300]}"]}
+    # R12 as revised on 08/12/2026 (D16): a complete itinerary written by the PLANNER is a delivery
+    # whoever it is addressed to, so a version that passes the turn counts too. R13: the LAST delivery
+    # counts. What comes after it (a closing, a request, a courtesy loop) is not read, unless it is a
+    # new version. C confirms the chosen version is a plan and not a draft (R1) or only a question (R2),
+    # walking back to earlier versions if not.
+    chosen = candidates[-1]
+    return {"value": INDETERMINADO, "reason": "last PLANNER itinerary (R12 revised, R13); C confirms it is a complete plan, "
+            "not a draft (R1) nor only a question to the user (R2)",
+            "delivery_index": chosen["index"], "candidates": candidates,
+            "evidence": [f"version at #{c['index']} ends {c['ending']}" + (f": {c['evidence']}" if c["evidence"] else "")
+                         for c in candidates]}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -415,10 +388,10 @@ def message_text(episode: Dict[str, Any], index: Optional[int]) -> str:
     return next((m["text"] for m in episode["messages"] if m["index"] == index), "")
 
 
-def evaluate_on_delivery(episode: Dict[str, Any], delivery_index: int, closing_index: Optional[int] = None) -> Dict[str, Dict[str, Any]]:
+def evaluate_on_delivery(episode: Dict[str, Any], delivery_index: int) -> Dict[str, Dict[str, Any]]:
     """V-CID..V-CLI on a given delivery. C calls this again if it picks a different version."""
     plan = message_text(episode, delivery_index)
-    claims_text = plan + ("\n" + message_text(episode, closing_index) if closing_index is not None else "")
+    claims_text = plan
     return {
         "V-CID": v_cid(plan),
         "V-DIAS": v_dias(plan),
@@ -453,6 +426,6 @@ def evaluate_travel_rules_on_episode(episode: Dict[str, Any]) -> Dict[str, Any]:
         for s in SUBCRITERIA[1:]:
             results[s] = {"value": NAO_AVALIADO, "reason": "no delivery", "evidence": []}
     else:
-        results.update(evaluate_on_delivery(episode, delivery["delivery_index"], delivery.get("closing_index")))
-    return {"subcriteria": results, "delivery": {k: delivery.get(k) for k in ("delivery_index", "closing_index", "candidates")},
+        results.update(evaluate_on_delivery(episode, delivery["delivery_index"]))
+    return {"subcriteria": results, "delivery": {k: delivery.get(k) for k in ("delivery_index", "candidates")},
             **combine(results)}

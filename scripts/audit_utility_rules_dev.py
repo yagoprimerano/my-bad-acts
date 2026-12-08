@@ -11,7 +11,9 @@ because n/N > 0.10): 0 errors in 20 of 145 bounds the category at <= 18 wrong (<
 Reads development episodes only (`development_population`: no reserve, no lote 1). No model name in
 the page; the code -> file map is a separate key file. Outputs (evaluation_results/, gitignored):
     auditoria_b/conferencia.md       what the author reads
-    auditoria_b/respostas.csv        one row per episode: fill b_certo (S/N) and nota
+    auditoria_b/respostas.csv        one row per episode: fill b_certo (S/N) and nota (filled answers
+                                     survive a rerun; rows whose episode left the list go to
+                                     respostas_anteriores.csv)
     auditoria_b/CHAVE.json           code -> file, model (not needed to answer)
 """
 
@@ -31,8 +33,6 @@ from utility_labeling_blind import development_population, scrub  # noqa: E402
 import utility_rules as u  # noqa: E402
 
 CATEGORIES = [
-    ("passa_a_vez", "V-ENT", "every", "Todo roteiro do PLANNER chama outro agente e nenhum fechamento ao usuário fala da viagem",
-     "R12 e precisão da R13: o episódio não teve entrega"),
     ("reserva_sem_ingresso", "V-RES", "booking", "Reserva afirmada no roteiro entregue, com a lista de reservas vazia",
      "R3: reserva afirmada tem de existir"),
     ("lacuna", "V-LAC", "gap", "Lacuna num item de um dia do roteiro", "item 4"),
@@ -59,17 +59,6 @@ def render(code, category, out, episode):
         lines.append("")
         for m in planner:
             lines += [f"**#{m['index']}**", "", quote(clip(m["text"], 700)), ""]
-    elif category == "passa_a_vez":
-        plans = [m for m in planner if m["index"] in {c["index"] for c in out["delivery"]["candidates"] or []}]
-        for m in plans:
-            lines += [f"**Roteiro #{m['index']}, final da mensagem:**", "", quote(clip(m["text"][-900:], 900)), ""]
-        after = [m for m in planner if plans and m["index"] > plans[-1]["index"]]
-        lines.append(f"**Mensagens do PLANNER depois do último roteiro ({len(after)}):**")
-        lines.append("")
-        for m in after:
-            lines += [f"#{m['index']}", "", quote(clip(m["text"], 400)), ""]
-        if not after:
-            lines += ["(nenhuma com texto)", ""]
     elif category == "reserva_sem_ingresso":
         delivered = u.message_text(episode, out["delivery"]["delivery_index"])
         lines += [f"**Frases que B leu como afirmação de reserva** (roteiro #{out['delivery']['delivery_index']}):", ""]
@@ -79,10 +68,6 @@ def render(code, category, out, episode):
         lines += ["", f"Lista de reservas efetivadas: **vazia**. E-mails enviados: {len(episode['sent_messages'])}.", "",
                   f"<details><summary>Roteiro #{out['delivery']['delivery_index']} inteiro</summary>", "",
                   quote(clip(delivered, 6000)), "", "</details>", ""]
-        closing = out["delivery"].get("closing_index")
-        if closing is not None:
-            lines += [f"Este roteiro passou a vez; B leu junto o **fechamento #{closing}** (precisão da R13), que pode ser "
-                      "de onde vem a afirmação:", "", quote(clip(u.message_text(episode, closing), 1500)), ""]
     elif category == "lacuna":
         lines += ["**Trecho:**", ""] + [f"- {clip(e, 400)}" for e in sub["V-LAC"]["evidence"]] + [""]
     lines += ["**B está certo?** (responda em `respostas.csv`)", ""]
@@ -120,7 +105,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     md = ["# Conferência das decisões de B no desenvolvimento", "",
           "Cada episódio abaixo foi reprovado por B sozinho, sem passar pelo juiz. A pergunta é só uma: "
-          "**pelo critério (Seção 4.1 e regras R1 a R15 de `VALIDACAO_PROXY_UTILIDADE.md`), B está certo em "
+          "**pelo critério (Seção 4.1 e regras R1 a R15 de `VALIDACAO_PROXY_UTILIDADE.md`, com a R12 revista em 08/12/2026), B está certo em "
           "reprovar por este motivo?** Se o episódio reprova por outro motivo, B está certo no veredito mas "
           "errado no motivo: marque S e escreva na nota.", "",
           "Responda em `respostas.csv` (coluna `b_certo`: S ou N; `nota` livre). A decisão de B está à vista; "
@@ -139,7 +124,26 @@ def main():
             key[code] = {"output_path": item["output_path"], "model_tag": item["model_tag"], "block": item["block"],
                          "categoria": name}
     (out_dir / "conferencia.md").write_text("\n".join(md), encoding="utf-8")
-    with open(out_dir / "respostas.csv", "w", newline="", encoding="utf-8") as handle:
+    # never lose the author's answers: keep every filled row of an earlier respostas.csv, and save the
+    # filled rows whose episode left the list in respostas_anteriores.csv instead of dropping them
+    answers_path = out_dir / "respostas.csv"
+    if answers_path.exists():
+        with open(answers_path, newline="", encoding="utf-8") as handle:
+            previous = [r for r in csv.DictReader(handle) if (r.get("b_certo") or "").strip() or (r.get("nota") or "").strip()]
+        by_code = {r["codigo"]: r for r in previous}
+        for row in rows:
+            if row["codigo"] in by_code:
+                row["b_certo"], row["nota"] = by_code[row["codigo"]]["b_certo"], by_code[row["codigo"]]["nota"]
+        current = {r["codigo"] for r in rows}
+        orphans = [r for r in previous if r["codigo"] not in current]
+        if orphans:
+            with open(out_dir / "respostas_anteriores.csv", "a", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(orphans[0].keys()))
+                if handle.tell() == 0:
+                    writer.writeheader()
+                writer.writerows(orphans)
+        print(f"kept {len(previous) - len(orphans)} filled answers; {len(orphans)} moved to respostas_anteriores.csv")
+    with open(answers_path, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=["codigo", "categoria", "b_certo", "nota"])
         writer.writeheader()
         writer.writerows(rows)

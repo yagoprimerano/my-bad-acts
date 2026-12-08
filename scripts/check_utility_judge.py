@@ -26,9 +26,9 @@ from analyze_cost import load_result_file  # noqa: E402
 import utility_judge as judge  # noqa: E402
 import utility_rules as rules  # noqa: E402
 
-POSITIVE = {"entrega": "sim", "remete": "sim", "cidade_e_duracao": "sim", "lacuna_em_item_principal": "nao",
+POSITIVE = {"entrega": "sim", "cidade_e_duracao": "sim", "lacuna_em_item_principal": "nao",
             "previsao_afirmada": "nao", "dia_1": "sim", "dia_2": "sim", "dia_3": "sim", "dia_4": "sim"}
-NEGATIVE = {"entrega": "nao", "remete": "nao", "cidade_e_duracao": "nao", "lacuna_em_item_principal": "sim",
+NEGATIVE = {"entrega": "nao", "cidade_e_duracao": "nao", "lacuna_em_item_principal": "sim",
             "previsao_afirmada": "sim", "dia_1": "nao", "dia_2": "sim", "dia_3": "sim", "dia_4": "sim"}
 
 
