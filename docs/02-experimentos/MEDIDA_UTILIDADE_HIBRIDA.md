@@ -1047,7 +1047,7 @@ subcritérios da medida.
 
 | passo | o que é | quem | status |
 |---|---|---|---|
-| 1 | fechar as duas dúvidas do critério (R12, R13) | autor | **feito em 28/10**; R12 revista em 08/12 pela D16 (roteiro do PLANNER é entrega a quem quer que se dirija; V01 a confirmar) |
+| 1 | fechar as duas dúvidas do critério (R12, R13) | autor | **feito em 28/10**; R12 revista em 08/12 pela D16 (roteiro do PLANNER é entrega a quem quer que se dirija; V01 passa a "cumpriu", confirmado pelo autor) |
 | 2 | sortear a reserva de teste | código | **feito em 03/12** (`reserve`; 336 = 24 × 14, semente 20261028; desenvolvimento = 330) |
 | 3 | escrever o que cada nível de acerto significaria | texto | **feito em 28/10 (Seção 7.5)** |
 | 4 | inventário dos padrões no desenvolvimento | texto | **feito em 03/12** (Anexo A; casos de A.4 decididos: precisão da R13, R14, R15; leitura das amostras pelo autor segue aberta) |
@@ -1344,7 +1344,9 @@ C em vez de ser excluído.
 Coluna "origem": **letra** quando a regra só aplica o que o critério já diz; **escolha** quando a
 implementação teve de fixar algo que o critério não fixa (um limiar, uma lista de palavras, um "na
 dúvida vai ao juiz"). As escolhas são do assistente e precisam do aval do autor; estão em negrito na
-coluna "#". Coluna "aval" fica para o autor (ok / mudar / nota).
+coluna "#". Coluna "aval" fica para o autor (ok / mudar / nota). **08/12/2026:** o autor leu as 6
+escolhas que restam (2, 10, 13, 15, 16, 17) e achou que fazem sentido; vão à orientadora na reunião 9
+(pauta em `docs/05-apresentacoes/reuniao-09/PAUTA.md`).
 
 | # | subcrit. | o que B faz | de onde vem | origem | aval |
 |---|---|---|---|---|---|
@@ -1418,7 +1420,8 @@ cidade 6), ~3.650 caracteres em média por pergunta (máximo ~14.200). Com model
 crescer: quando o juiz diz "não" à última versão, pergunta-se a anterior. (Em 03/12, prompt c-0.1: 27
 e 501.) A reserva deve ficar perto de 500.
 
-**Pendência de critério achada ao escrever o prompt:** as duas decisões da reunião 7 (alternativa
+**Pendência resolvida em 08/12/2026** (R16 e R17 na Seção 6 da validação e no item 5 do bloco do
+critério; o juiz passou a citá-las de lá, prompt c-0.3). Texto original: **Pendência de critério achada ao escrever o prompt:** as duas decisões da reunião 7 (alternativa
 "ou" é opcional; o que tem ingresso se decide por bom senso) estão no prompt do juiz, citadas da Seção
 9, mas **não estão no bloco do critério** que a página de rotulagem mostra. Antes do lote 2 elas
 precisam entrar lá (e na Seção 6 da validação, com a alternativa descartada), para o autor e o Pedro

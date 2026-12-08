@@ -332,12 +332,14 @@ A digressão da auditoria da qualificação acabou; o trabalho voltou à Seção
   dirija; a precisão da R13 perde o objeto) e **roteiro só de outro agente continua sem entrega** (não
   é forma, é se houve resposta; D7). Conferido: esse padrão é a 2ª fonte do otimismo do proxy (27 dos
   185 "úteis" do proxy no desenvolvimento), não a 1ª ("sem roteiro de ninguém", 47). Feito: critério,
-  Seção 6, 7.7 (V01 passa a "cumpriu", **proposta, falta o autor confirmar**), D16 na Seção 8, B, C
+  Seção 6, 7.7 (V01 passa a "cumpriu", confirmado pelo autor), D16 na Seção 8, B, C
   (prompt c-0.2, 7 perguntas), testes, conferência regerada (42 reprovações: 21 reserva, 1 lacuna,
   20 de 145 sem roteiro). B agora: 167 inúteis, 163 ao juiz, 503 perguntas. O `respostas.csv` de 03/12
   foi sobrescrito ao regerar (se havia respostas salvas, perderam-se); o script agora preserva as
   respostas preenchidas. Juiz: DeepSeek, chave no `.env`; **nenhuma chamada paga sem estimativa e aval
-  explícito do autor.** Escolhas da B.1 a aprovar: 6 (as de nº 5 e 8 saíram).
+  explícito do autor.** Escolhas da B.1: 6 (as de nº 5 e 8 saíram); o autor achou que fazem sentido e
+  elas vão à Sara na reunião 9. R16 e R17 (decisões dela na reunião 7) escritas no critério (prompt
+  c-0.3). Falta do autor: conferir os 42 casos do `respostas.csv`.
 
 ### O que falta, em ordem (até 22/10; a ordem atual é a Seção 10 de `MEDIDA_UTILIDADE_HIBRIDA.md`)
 
