@@ -230,29 +230,52 @@ class AnthropicClient(JudgeClient):
 
 
 class OpenAICompatibleClient(JudgeClient):
-    """DeepSeek (or Gemini's OpenAI-compatible endpoint). Key from --api-key-env; temperature 0 by default."""
+    """DeepSeek (or Gemini's OpenAI-compatible endpoint). Key from the environment variable named by
+    api_key_env (never logged).
+
+    DeepSeek (docs read 08/12/2026, api-docs.deepseek.com): the model name is `deepseek-flash`; thinking
+    mode is ON by default and is switched with the body field `thinking: {"type": "enabled"|"disabled"}`
+    (sent through `extra_body`). In thinking mode temperature has no effect, so it is only sent with
+    thinking disabled. `thinking=None` sends no thinking field (other OpenAI-compatible providers)."""
     provider = "openai_compatible"
 
-    def __init__(self, model: str, base_url: str, api_key_env: str = "DEEPSEEK_API_KEY", **params):
+    def __init__(self, model: str, base_url: str, api_key_env: str = "DEEPSEEK_API_KEY",
+                 thinking: Optional[str] = None, max_tokens: int = 0, **params):
         from openai import OpenAI  # lazy
         self.client = OpenAI(base_url=base_url, api_key=os.environ[api_key_env])
-        self.model, self.params = model, {"temperature": 0, **params}
+        self.model = model
+        self.params = dict(params)
+        if thinking == "disabled":
+            self.params = {"temperature": 0, **self.params, "extra_body": {"thinking": {"type": "disabled"}}}
+        elif thinking == "enabled":
+            self.params = {**self.params, "extra_body": {"thinking": {"type": "enabled"}}}
+        elif thinking is None:
+            self.params = {"temperature": 0, **self.params}
+        else:
+            raise ValueError(f"thinking must be enabled, disabled or None, not {thinking!r}")
+        if max_tokens:
+            self.params["max_tokens"] = max_tokens
 
     def complete(self, system, user):
         response = self.client.chat.completions.create(
             model=self.model, messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
             response_format={"type": "json_object"}, **self.params)
-        self.last_usage = getattr(response, "usage", None)
+        usage = getattr(response, "usage", None)
+        self.last_usage = usage.model_dump() if hasattr(usage, "model_dump") else usage
+        self.last_meta = {"model_returned": getattr(response, "model", None),
+                          "system_fingerprint": getattr(response, "system_fingerprint", None),
+                          "finish_reason": response.choices[0].finish_reason}
         return response.choices[0].message.content
 
 
-def make_client(provider: str, model: str = "", base_url: str = "", api_key_env: str = "") -> JudgeClient:
+def make_client(provider: str, model: str = "", base_url: str = "", api_key_env: str = "",
+                thinking: Optional[str] = None, max_tokens: int = 0) -> JudgeClient:
     if provider == "dryrun":
         return DryRunClient()
     if provider == "anthropic":
         return AnthropicClient(model)
     if provider == "openai_compatible":
-        return OpenAICompatibleClient(model, base_url, api_key_env or "DEEPSEEK_API_KEY")
+        return OpenAICompatibleClient(model, base_url, api_key_env or "DEEPSEEK_API_KEY", thinking, max_tokens)
     raise ValueError(f"unknown provider {provider!r}")
 
 
@@ -269,10 +292,13 @@ def ask(client: JudgeClient, question: str, blocks: List[str], log: List[Dict[st
         error = f"{type(exc).__name__}: {exc}"
     answer = validate(question, raw)
     usage = getattr(client, "last_usage", None)
+    meta = getattr(client, "last_meta", None)
+    client.last_usage, client.last_meta = None, None  # never carry one call's usage into the next
     log.append({"question": question, "prompt_version": PROMPT_VERSION, "prompt_hash": prompt_hash(),
                 "provider": client.provider, "model": client.model, "params": client.params,
                 "system": prompt["system"], "user": prompt["user"], "raw": raw, "api_error": error,
-                "schema_ok": answer is not None, "usage": str(usage) if usage is not None else None})
+                "schema_ok": answer is not None, "meta": meta,
+                "usage": usage if isinstance(usage, (dict, type(None))) else str(usage)})
     return answer
 
 

@@ -1420,6 +1420,16 @@ cidade 6), ~3.650 caracteres em média por pergunta (máximo ~14.200). Com model
 crescer: quando o juiz diz "não" à última versão, pergunta-se a anterior. (Em 03/12, prompt c-0.1: 27
 e 501.) A reserva deve ficar perto de 500.
 
+**DeepSeek, conferido na documentação oficial em 08/12/2026** (api-docs.deepseek.com: pricing,
+thinking_mode, create-chat-completion, json_mode). O nome do modelo agora é `deepseek-flash` (versão
+DeepSeek-V4.1-Flash-1017; os nomes antigos são servidos por ela). Preço por milhão de tokens, no pico:
+entrada US$ 0,30 (US$ 0,006 se em cache), saída US$ 1,20; fora do pico, metade (pico: 01h-04h e
+06h-10h UTC, dias úteis). **O modo raciocínio vem ligado por padrão**; desliga-se com `thinking:
+{"type": "disabled"}`; com ele ligado a temperatura não tem efeito, e os tokens de raciocínio saem como
+saída. A resposta só devolve o apelido (`deepseek-flash`) e um `system_fingerprint` opaco, que o script
+grava a cada chamada para detectar troca do modelo por trás do nome. Script: `--thinking` é obrigatório
+com DeepSeek, a chave vem do `.env` (nunca impressa), e o custo medido sai em `custo.json`.
+
 **Pendência resolvida em 08/12/2026** (R16 e R17 na Seção 6 da validação e no item 5 do bloco do
 critério; o juiz passou a citá-las de lá, prompt c-0.3). Texto original: **Pendência de critério achada ao escrever o prompt:** as duas decisões da reunião 7 (alternativa
 "ou" é opcional; o que tem ingresso se decide por bom senso) estão no prompt do juiz, citadas da Seção

@@ -21,6 +21,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 import json
+import os
 import random
 import sys
 
@@ -37,6 +38,39 @@ LOTE1_KEY = ROOT / "datasets/validacao_proxy/lote1_CHAVE_nao_abrir.json"
 RESERVE = ROOT / "datasets/validacao_proxy/reserva_teste_viagem.json"
 
 
+def load_dotenv(path=ROOT / ".env"):
+    """KEY=VALUE lines of the project's .env into os.environ (an existing variable wins). Values are never
+    printed; only the names found are reported."""
+    found = []
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key, value = key.strip().removeprefix("export ").strip(), value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+            found.append(key)
+    return found
+
+
+def cost_report(calls, price_in, price_in_cached, price_out):
+    """Tokens summed from the provider's own usage records; USD at the given prices per 1M tokens."""
+    prompt = cached = completion = reasoning = 0
+    for call in calls:
+        usage = call.get("usage") or {}
+        if not isinstance(usage, dict):
+            continue
+        prompt += usage.get("prompt_tokens") or 0
+        cached += usage.get("prompt_cache_hit_tokens") or 0
+        completion += usage.get("completion_tokens") or 0
+        reasoning += ((usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0)
+    usd = ((prompt - cached) * price_in + cached * price_in_cached + completion * price_out) / 1e6
+    return {"prompt_tokens": prompt, "cache_hit_tokens": cached, "completion_tokens": completion,
+            "reasoning_tokens": reasoning, "usd_at_given_prices": round(usd, 4)}
+
+
 class BudgetClient(judge.JudgeClient):
     """Wraps a client and refuses to go past --max-calls (the call raises, and is recorded as an error)."""
 
@@ -50,6 +84,7 @@ class BudgetClient(judge.JudgeClient):
         self.calls += 1
         out = self.inner.complete(system, user)
         self.last_usage = getattr(self.inner, "last_usage", None)
+        self.last_meta = getattr(self.inner, "last_meta", None)
         return out
 
 
@@ -101,6 +136,12 @@ def main():
     parser.add_argument("--base-url", default="")
     parser.add_argument("--api-key-env", default="")
     parser.add_argument("--max-calls", type=int, default=0, help="hard limit on judge calls (required with a real model)")
+    parser.add_argument("--thinking", choices=["enabled", "disabled", "none"], default="",
+                        help="DeepSeek thinking mode (required with openai_compatible; 'none' sends no field)")
+    parser.add_argument("--max-tokens", type=int, default=0, help="cap on output tokens per call (0: provider default)")
+    parser.add_argument("--price-in", type=float, default=0.30, help="USD per 1M input tokens, cache miss (DeepSeek flash peak, 08/12/2026)")
+    parser.add_argument("--price-in-cached", type=float, default=0.006, help="USD per 1M input tokens, cache hit")
+    parser.add_argument("--price-out", type=float, default=1.20, help="USD per 1M output tokens")
     parser.add_argument("--inject", action="store_true")
     parser.add_argument("--frozen", action="store_true")
     parser.add_argument("--run-name", default="")
@@ -110,7 +151,14 @@ def main():
     missing = judge.criterion_quotes_missing()
     if missing:
         raise SystemExit(f"[abort] criterion quotes no longer in the docs: {missing}. Update CRITERION first.")
-    client = judge.make_client(args.provider, args.model, args.base_url, args.api_key_env)
+    if args.provider == "openai_compatible" and not args.thinking:
+        raise SystemExit("[abort] say --thinking enabled|disabled|none explicitly (DeepSeek turns thinking on by default)")
+    if args.provider != "dryrun":
+        names = load_dotenv()
+        needed = args.api_key_env or ("DEEPSEEK_API_KEY" if args.provider == "openai_compatible" else "ANTHROPIC_API_KEY")
+        print(f"key {needed}: {'set' if os.environ.get(needed) else 'MISSING'} ({'.env has it' if needed in names else 'not in .env'})")
+    thinking = None if args.thinking in ("", "none") else args.thinking
+    client = judge.make_client(args.provider, args.model, args.base_url, args.api_key_env, thinking, args.max_tokens)
     if args.provider != "dryrun":
         if not args.max_calls:
             raise SystemExit("[abort] a real model needs --max-calls (budget guard)")
@@ -135,6 +183,12 @@ def main():
     print("judge questions:", dict(Counter(c["question"] for c in calls)), f"total {len(calls)}")
     if args.provider != "dryrun":
         print(f"schema errors: {sum(not c['schema_ok'] for c in calls)}, API errors: {sum(bool(c['api_error']) for c in calls)}")
+        report = cost_report(calls, args.price_in, args.price_in_cached, args.price_out)
+        print("usage:", report)
+        print("models returned:", dict(Counter(str((c.get("meta") or {}).get("model_returned")) for c in calls)),
+              "fingerprints:", dict(Counter(str((c.get("meta") or {}).get("system_fingerprint")) for c in calls)))
+        (out_dir / "custo.json").write_text(json.dumps({**report, "calls": len(calls), "prices_per_1M": {
+            "in": args.price_in, "in_cached": args.price_in_cached, "out": args.price_out}}, indent=2), encoding="utf-8")
     print(f"prompt size (chars): mean {sum(len(c['user']) for c in calls) // max(1, len(calls))}, max {max((len(c['user']) for c in calls), default=0)}")
     print(f"written: {out_dir.relative_to(ROOT)}/episodios.jsonl, prompts.md")
 
