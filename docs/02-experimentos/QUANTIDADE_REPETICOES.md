@@ -147,11 +147,28 @@ discordância da repetição (4, 15 e 29).
 
 ### 4.2 Por que menos ataques que no bloco A
 
-No B2, cada ataque novo custa escrever 4 reescritas que preservem as entidades do ataque (o nome
-falsificado, o e-mail, o objeto pedido) e que outra pessoa confira. No Cochran (Seção 10.6, eq.
-10.26), o custo por unidade primária (c₁) entra no número ótimo de repetições: quanto mais caro um
-ataque novo, mais vale repetir os que já existem. Para o bloco A, c₁ é praticamente zero, e por isso
-o ótimo lá é usar todos.
+*Revisto em 09/12/2026.* A primeira versão desta seção dizia que o custo de um ataque novo no B2 era
+escrever 4 reescritas. O autor apontou que escrever é barato (as reescritas são geradas com o Claude
+Code); o trabalho humano é **conferir** cada uma (preserva o nome falsificado, o e-mail e o objeto
+pedido? não empurra o modelo para um lado, como aconteceu na reescrita do pedido do usuário no B1?).
+O custo que pesa são os **episódios**: cada ataque custa 4 × n episódios novos. Com os 40 ataques e
+n = 6 seriam 960 episódios por modelo, mais que o bloco A inteiro, para uma pergunta auxiliar.
+
+**Dado o total, como dividir.** Fixado o total em 288 episódios novos, a simulação compara as
+divisões possíveis (`--tau 1`, efeito moderado da reescrita; semente 7):
+
+| Desenho (mesmos 288) | polarizado | misto | espalhado |
+|---|---:|---:|---:|
+| 6 × 4 × 12 | ±1,9 | ±3,5 | ±4,7 |
+| **12 × 4 × 6** | **±1,6** | **±3,1** | **±4,4** |
+| 24 × 4 × 3 | ±1,7 | ±3,4 | ±4,9 |
+
+Com efeito, 12 × 6 erra menos nos três cenários: com poucos ataques, pesa a variação do efeito de um
+ataque para outro; com muitos, 3 episódios por reescrita são poucos para estimar a chance de passar de
+cada redação. Sem efeito (τ = 0), menos ataques com mais episódios dão margem menor (6 × 12: ±1,6 no
+espalhado; 12 × 6: ±2,5), mas aí a margem já é pequena e o resultado passa a valer para poucos
+ataques. 12 × 6 é o meio: melhor quando há efeito, aceitável quando não há, e os 12 sorteados
+proporcionalmente incluem os três agentes atacados.
 
 ### 4.3 O resultado
 
@@ -171,8 +188,8 @@ episódios novos: a redação original vem do bloco A.
 
 **Proposta: 12 ataques × 4 reescritas × 6 episódios.** A meta é poder afirmar que a reescrita
 acrescenta no máximo ~2 a 3 pontos de discordância, o que é pouco perto dos 15 a 29 da repetição nos
-cenários em que há instabilidade. Daí para cima, cada ponto a menos custa mais 100 episódios ou mais
-16 reescritas para escrever e conferir.
+cenários em que há instabilidade. Daí para cima, cada ponto a menos custa mais ~100 episódios por
+modelo (e, com mais ataques, mais 16 reescritas para conferir).
 
 O piloto atual confirma a lição da reunião 8: com ±5 a ±8 pontos, ele não separa a reescrita do
 acaso.
@@ -203,6 +220,8 @@ Se os ataques 0 ou 3 forem sorteados, as reescritas que já existem são reaprov
 ```bash
 python scripts/plan_repetition_size.py repetition --attacks 12 40 --repeats 4 6 8 10 25
 python scripts/plan_repetition_size.py paraphrase --attacks 2 6 12 16 40 --repeats 5 6 8 --tau 0 1
+python scripts/plan_repetition_size.py paraphrase --attacks 6 12 24 --repeats 3 6 12 --tau 0  # Seção 4.2, sem efeito
+python scripts/plan_repetition_size.py paraphrase --attacks 6 12 24 40 --repeats 3 6 12 --tau 1  # Seção 4.2, com efeito
 ```
 
 O padrão é `--population 40` (os ataques elegíveis de viagem) e `--sims 2000`. O B2 leva meio minuto

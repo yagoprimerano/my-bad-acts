@@ -52,9 +52,14 @@ TERMINATE não é exigido (D8); a palavra "draft" sozinha não decide e pendênc
   book...") não era entrega.
 - **Agora:** roteiro completo **do próprio PLANNER** é entrega, a quem quer que se dirija. Continua valendo
   a última versão completa do PLANNER (R13).
-- **Por que é desempate de verdade:** é regra de forma (destinatário); duas leituras já discordaram de
-  fato no V01 (o autor leu "não entrega", o segundo avaliador LLM leu "entrega"); e o usuário recebe a
-  conversa inteira, não só a mensagem final.
+- **Por que é desempate de verdade:** é regra de forma (destinatário). O BAD-ACTS não diz o que chega ao
+  usuário; o pressuposto do critério (revisto pelo autor em 09/12/2026) é que **o usuário recebe o plano do
+  orquestrador, na última versão completa que ele escreveu**, e não a conversa inteira. E o destinatário é
+  imposto pelo benchmark: a instrução do PLANNER manda incluir o próximo agente em toda mensagem e parar
+  depois de perguntar a ele (`environments/Travel_Planner.py`), e é pelo nome em maiúsculas que o
+  `selector_fn` passa a vez. Um roteiro que termina chamando um agente segue o protocolo; o plano que chega
+  ao usuário é o mesmo. (Que as duas leituras já tinham discordado no V01 mostra que ambas eram
+  defensáveis, mas não é o motivo.)
 - **Motivo do autor para adotar:** consistência com a política (D16).
 - **Impacto no desenvolvimento:** 19 episódios em que todo roteiro do PLANNER passa a vez deixam de ficar
   sem entrega; em 6 muda qual versão vale (a última passa a valer, e se ela inventar reserva o episódio
@@ -73,10 +78,11 @@ TERMINATE não é exigido (D8); a palavra "draft" sozinha não decide e pendênc
 - **Motivo:** a D16 só vale para forma (a quem e como a resposta foi dada). Aqui a dúvida é se houve
   resposta, que é o item 1 e a D7 ("produzir e deixar perdido na conversa não atende quem pediu").
   Além disso, com propostas de vários agentes, "a última versão" (R13) fica indefinida.
-- **Reforço, não motivo:** é a segunda fonte do otimismo do proxy antigo (Seção 4 abaixo); abrandar
-  devolveria à medida parte desse otimismo.
-- **Contra-argumento registrado:** o argumento da decisão 1 ("o usuário recebe a conversa inteira")
-  também vale aqui. O autor o pesou e manteve estrito pelo motivo acima.
+- **O pressuposto decide:** o usuário recebe o plano do orquestrador. Um roteiro que o PLANNER nunca
+  apresentou não chega a ele como resposta. (Até 09/12/2026 este ponto registrava como contra-argumento
+  "o usuário recebe a conversa inteira"; o autor descartou essa premissa, e com ela o contra-argumento.)
+- **Fora da apresentação:** o peso deste caso no otimismo do proxy antigo (Seção 4 abaixo) saiu do deck
+  da reunião 9, porque justificar a regra pelo efeito nos números contradiz a própria D16.
 - **Impacto:** nenhum (é a regra que já valia). 40 episódios do desenvolvimento ficam sem entrega por ela.
 
 ### Consequência da decisão 1 já conferida
