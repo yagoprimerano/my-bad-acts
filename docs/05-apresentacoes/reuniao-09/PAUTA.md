@@ -151,6 +151,13 @@ decisão 2 foi mantida estrita por outro motivo (não é forma), registrado na S
   teste com raciocínio ligado (até US$ 1,21). Provável: ~US$ 0,15. **Ainda não rodou**: o autor libera o
   primeiro passo depois do `respostas.csv` e do ok da orientadora para gastar os créditos dela; cada passo
   seguinte pede nova aprovação. O script recusa passar do teto (`--budget-usd`, soma de todas as execuções).
+- **Horário mais barato (página oficial de preços do DeepSeek, lida em 09/12/2026):** fora do pico custa
+  **metade** (US$ 0,15 / 0,60 por milhão de tokens de entrada / saída, contra 0,30 / 1,20). Pico: 01h-04h e
+  06h-10h UTC, de segunda a sexta (no horário de Brasília, **22h-01h e 03h-07h**, começando domingo à noite);
+  fins de semana e feriados chineses são inteiros fora do pico. Na prática, rodar durante o dia no Brasil
+  já é o preço baixo. Os outros não têm desconto por horário: OpenAI, Anthropic e Google dão **50% no modo
+  "lote"** (pedidos enviados de uma vez, respostas em até 24 h); OpenAI e Google também têm um nível
+  "Flex" no mesmo preço do lote, e o da OpenAI está sendo descontinuado. O DeepSeek não anuncia modo lote.
 - Depois do congelamento (fora desse teto, com estimativa e aprovação próprias): a medida nos 336 guardados
   para sortear o lote 2 (~US$ 0,50, teto ~US$ 1) e, mais adiante, nos 686 (~US$ 1).
 
