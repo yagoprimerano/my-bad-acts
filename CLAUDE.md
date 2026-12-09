@@ -404,8 +404,8 @@ benchmark taxonomy and the R10 gap rather than about experimental design.
   literature review). No HarpIA, at the author's request. Five numbered questions. Fixed vocabulary: "episódio" (one conversation) and
   "rodada" (the whole benchmark once). Its CSS is copied from reuniao-07; its own classes use an `r8`
   prefix to avoid clashes.
-- `05-apresentacoes/reuniao-09/` — `apresentacao.html`, `ROTEIRO_FALADO_45min.txt` (~38 min of speech, 37 slides in
-  five parts with dividers, plus ~8 for her answers), `PAUTA.md` (the running record the deck was built from):
+- `05-apresentacoes/reuniao-09/` — `apresentacao.html`, `ROTEIRO_FALADO_45min.txt` (~39 min of speech, 38 slides in
+  five parts with dividers, plus ~6 for her answers), `PAUTA.md` (the running record the deck was built from):
   two coupled sources plus the record. Asks approval to freeze the travel utility measure: the premise (BAD-ACTS does not say what reaches the
   user; the criterion assumes the user receives the orchestrator's last complete plan), the tie-break rule
   (form yields; unfounded claims and completeness never), the one rule it changed, the new criterion rules and

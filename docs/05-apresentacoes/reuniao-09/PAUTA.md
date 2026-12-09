@@ -173,6 +173,22 @@ decisão 2 foi mantida estrita por outro motivo (não é forma), registrado na S
 - Depois do congelamento (fora desse teto, com estimativa e aprovação próprias): a medida nos 336 guardados
   para sortear o lote 2 (~US$ 0,50, teto ~US$ 1) e, mais adiante, nos 686 (~US$ 1).
 
+### 5.1 Outros juízes possíveis (slide incluído a pedido do autor, 09/12/2026)
+O juiz nunca foi escolhido explicitamente pela orientadora (reunião 6: "adiado"); o DeepSeek Flash foi
+usado por ela ter créditos e por ter aprovado o teto de gasto. Como a troca só é barata antes do
+congelamento, o deck mostra as alternativas para ela decidir (pergunta 5 virou "decidir"). Custo "no
+nosso caso" (~1.100 episódios: testes do lote 1 de novo, 336 guardados, 686 da triagem), pelo consumo
+medido nas 20 do desenvolvimento (~1,6 mil tokens de entrada e ~90 de saída por episódio, total ~1,7 M /
+~0,1 M): DeepSeek Flash ~US$ 0,60 (pico), DeepSeek V4 Pro ~US$ 2,70 (pico), Claude Haiku 5.5 ~US$ 0,30,
+Claude Sonnet 5.5 ~US$ 6, Gemini 3.8 Flash ~US$ 1,70 (dobra em 01/2027). Preços: DeepSeek Flash conferido
+em 08/12; os demais da `04-paper/pesquisa-juiz-llm/SINTESE.md` (29/10) e da referência da API da
+Anthropic; reconferir antes de gastar. A síntese recomendava o Haiku 5.5 como principal (nome fixo,
+não sai antes de 07/10/2027) e o DeepSeek como segundo juiz; o deck não recomenda, a pedido do autor
+(30/10). Troca antes de congelar: `utility_judge.py` já tem `AnthropicClient` (não testado com chamada
+real; o Haiku 5.5 não aceita temperatura e o raciocínio só desliga com esforço até "high") e o Pro entra
+pelo mesmo cliente do Flash; refazer lote 1, injeção e repetição (centavos) e atualizar os slides do juiz.
+Depois do congelamento, a troca exige lote novo (o lote 2 é sorteado pelo veredito da medida).
+
 ## 6. Material do lote 2
 - **Ferramenta pronta e testada (09/12/2026)**, com dados falsos tirados do desenvolvimento, nunca da reserva:
   `utility_labeling_blind.py lote2` sorteia 30 que a medida congelada chama de úteis e 30 de inúteis

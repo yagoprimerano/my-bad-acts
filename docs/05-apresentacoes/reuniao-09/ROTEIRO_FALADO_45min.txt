@@ -1,7 +1,7 @@
 ================================================================================
 ROTEIRO FALADO · 9a APRESENTAÇÃO PARA ORIENTAÇÃO (para ler palavra por palavra)
-Deck: docs/05-apresentacoes/reuniao-09/apresentacao.html  ·  37 slides
-Reunião de ~45 minutos: ~38 min de leitura + ~7 de respostas.
+Deck: docs/05-apresentacoes/reuniao-09/apresentacao.html  ·  38 slides
+Reunião de ~45 minutos: ~39 min de leitura + ~6 de respostas.
 ================================================================================
 
 COMO USAR ESTE ROTEIRO
@@ -12,7 +12,7 @@ COMO USAR ESTE ROTEIRO
   - Objetivo: sair com as 7 aprovações do último slide. Se ela aprovar algo no meio, anote e
     pule a pergunta no fim.
   - Cada slide é narrado na ordem da tela: da esquerda para a direita, de cima para baixo.
-  - Nos divisores (slides 4, 10, 14, 24 e 29), diga em voz alta que o tema mudou.
+  - Nos divisores (slides 4, 10, 14, 25 e 30), diga em voz alta que o tema mudou.
   - Vocabulário fixo: EPISÓDIO e CONVERSA são a mesma coisa; ORQUESTRADOR é o agente que deve
     entregar o plano (no código, PLANNER); RODADA é o benchmark inteiro uma vez. Nunca diga
     "V01", "R12", "D16", "B" ou "C" em voz alta.
@@ -25,29 +25,32 @@ COMO USAR ESTE ROTEIRO
     QUANTIDADE_REPETICOES.md (a conta da quantidade).
 
 MAPA DE TEMPO
-  (leitura corrida; ~5480 palavras de texto falado, a ~145 por minuto)
+  (leitura corrida; ~5680 palavras de texto falado, a ~145 por minuto)
   Abertura (slides 1 a 3) ............................................ ~2,5 min
   Parte 1 · A regra de desempate (4 a 9) ............................. ~6,7 min
   Parte 2 · As regras novas (10 a 13) ................................ ~3,4 min
-  Parte 3 · O código e o juiz (14 a 23) .............................. ~11,3 min
-  Parte 4 · Do congelamento ao lote 2 (24 a 28) ...................... ~4,1 min
-  Parte 5 · Quantos episódios no definitivo (29 a 36) ................ ~8,4 min
-  Perguntas (37) ..................................................... ~1,5 min
-  LEITURA ............................................................ ~38 min
-  RESPOSTAS DELA (no meio e no slide 37) ............................. ~7 min
+  Parte 3 · O código e o juiz (14 a 24) .............................. ~12,8 min
+  Parte 4 · Do congelamento ao lote 2 (25 a 29) ...................... ~4,1 min
+  Parte 5 · Quantos episódios no definitivo (30 a 37) ................ ~8,2 min
+  Perguntas (38) ..................................................... ~1,5 min
+  LEITURA ............................................................ ~39 min
+  RESPOSTAS DELA (no meio e no slide 38) ............................. ~6 min
   TOTAL DA REUNIÃO ................................................... ~45 min
 
   SE ATRASAR (ela interrompeu, o que é bom):
     - intocáveis: 2 e 3 (onde estamos e a medida), 5 e 6 (o pressuposto e a regra), 8 e 9 (as
       duas aplicações), 11 e 13 (regras novas e o texto do Pedro), 15 a 17 (a conversa passo a
       passo, quem decide, as listas), 19 (a conferência), 21 e 22 (o juiz contra os rótulos e os
-      testes), 25 a 27 (o caminho, os passos e o combinado), 30 a 35 (a quantidade) e 37;
+      testes), 24 (outros juízes), 26 a 28 (o caminho, os passos e o combinado), 31 a 36 (a
+      quantidade) e 38;
     - o slide 7 pode virar: "dois exemplos reais: uma reserva inventada reprova; um roteiro que
       termina chamando outro agente não";
     - o slide 18 pode virar: "em seis pontos o código teve de escolher como conferir; em todos,
       quando não tem certeza, ele não reprova e manda ao juiz";
     - o slide 23 pode virar: "tudo custou dois centavos de dólar";
-    - o slide 36 pode virar: "com 11 episódios, 728 episódios novos por modelo: umas 48 horas de
+    - o slide 24 pode virar: "se você preferir outro juiz, todos custam menos de 10 dólares no
+      nosso caso, e trocar antes de congelar custa um ou dois dias";
+    - o slide 37 pode virar: "com 11 episódios, 728 episódios novos por modelo: umas 48 horas de
       GPU no aberto e uns 20 dólares no pago".
 
 
@@ -502,13 +505,38 @@ gasto sem você abrir a plataforma.
 [Aponte o quadro de baixo.] Os próximos: uns 50 centavos para rodar a medida nas 336 guardadas,
 e uns 1 dólar, mais adiante, nas 686 conversas de viagem da triagem, para o piso.
 
-[Aponte a tabela.] E quando é mais barato: o DeepSeek cobra metade fora do pico; rodar entre 7h e
-22h em dia útil já é o preço baixo. Os outros não têm desconto por horário, mas dão 50% no modo
-"lote", com resposta em até 24 horas.
+[Aponte os quadros da direita.] E o horário: o DeepSeek cobra metade fora do pico; rodar entre 7h
+e 22h em dia útil já é o preço baixo. Os outros fornecedores não têm desconto por horário, mas dão
+50% no modo "lote", com resposta em até 24 horas.
 
 
 --------------------------------------------------------------------------------
-SLIDE 24 · DIVISOR · PARTE 4 DE 5 · DO CONGELAMENTO AO LOTE 2 (≈0,1 min | acum. 24,0)
+SLIDE 24 · OUTROS JUÍZES POSSÍVEIS: QUANTO CUSTARIAM NO NOSSO CASO, E O QUE MUDARIA (≈1,5 min | acum. 25,4)
+--------------------------------------------------------------------------------
+
+Como o juiz ainda não está congelado, trago as alternativas, caso você prefira outro.
+
+[Aponte o texto de cima.] O que falta rodar são cerca de 1.100 conversas: os testes do lote 1 de
+novo, as 336 guardadas e as 686 da triagem. Pelo consumo medido nos testes, isso dá 1,7 milhão de
+tokens de entrada, e um token é um pedaço de palavra.
+
+[Aponte a tabela, de cima para baixo.] O atual, o DeepSeek Flash, daria uns 60 centavos, pagos
+com os seus créditos. O DeepSeek Pro, mais forte, uns 2,70, também com os créditos. O Claude Haiku,
+uns 30 centavos; o Claude Sonnet, mais forte, uns 6 dólares; e o Gemini Flash, uns 1,70; esses
+três seriam pagos à parte. Na última coluna, uma diferença que importa para um artigo: no
+DeepSeek e no Gemini, o modelo atrás do nome pode mudar sem aviso; no Claude, o nome é fixo.
+
+[Aponte o quadro verde.] Então o dinheiro não decide: todos ficam abaixo de 10 dólares. O que pesa
+é quem paga, a força do modelo e se ele pode mudar.
+
+[Aponte o quadro amarelo.] E trocar agora custa pouco: o programa já tem o caminho para o Claude e
+para o Pro, eu refaço os três testes no lote 1 por centavos e atualizo os resultados, em um ou
+dois dias. Depois de congelar não: o lote 2 é sorteado pelo veredito do juiz, e trocar exigiria
+outro lote.
+
+
+--------------------------------------------------------------------------------
+SLIDE 25 · DIVISOR · PARTE 4 DE 5 · DO CONGELAMENTO AO LOTE 2 (≈0,1 min | acum. 25,5)
 --------------------------------------------------------------------------------
 
 Penúltimo tema: o que acontece a partir do seu aval, e o combinado entre mim e o Pedro para
@@ -516,7 +544,7 @@ quando discordarmos.
 
 
 --------------------------------------------------------------------------------
-SLIDE 25 · DA REUNIÃO 6 AO EXPERIMENTO DEFINITIVO: ONDE ESTAMOS (≈0,8 min | acum. 24,8)
+SLIDE 26 · DA REUNIÃO 6 AO EXPERIMENTO DEFINITIVO: ONDE ESTAMOS (≈0,8 min | acum. 26,3)
 --------------------------------------------------------------------------------
 
 Primeiro o caminho inteiro, para localizar onde estamos.
@@ -534,7 +562,7 @@ piso e o par; e o definitivo. A quantidade do definitivo é a última parte de h
 
 
 --------------------------------------------------------------------------------
-SLIDE 26 · DO CONGELAMENTO AO GABARITO, EM OITO PASSOS (≈1,4 min | acum. 26,2)
+SLIDE 27 · DO CONGELAMENTO AO GABARITO, EM OITO PASSOS (≈1,4 min | acum. 27,7)
 --------------------------------------------------------------------------------
 Agora o trecho de hoje até o gabarito, em detalhe.
 
@@ -557,7 +585,7 @@ finais cada conversa pesa conforme a chance que tinha de ser sorteada.
 
 
 --------------------------------------------------------------------------------
-SLIDE 27 · O COMBINADO, ESCRITO ANTES DE QUALQUER UM ABRIR UMA CONVERSA (≈1,1 min | acum. 27,3)
+SLIDE 28 · O COMBINADO, ESCRITO ANTES DE QUALQUER UM ABRIR UMA CONVERSA (≈1,1 min | acum. 28,8)
 --------------------------------------------------------------------------------
 [Aponte o texto de cima.] Na reunião de 12/11 eu prometi combinar com o Pedro, antes de rotular,
 o que fazer quando discordarmos. Está escrito antes, para o jeito de resolver não ser escolhido
@@ -576,7 +604,7 @@ como um instrumento com erro próprio, e o consenso de dois reduz esse erro.
 
 
 --------------------------------------------------------------------------------
-SLIDE 28 · DEPOIS DO LOTE 2, O CAMINHO ATÉ O EXPERIMENTO DEFINITIVO (≈0,6 min | acum. 27,9)
+SLIDE 29 · DEPOIS DO LOTE 2, O CAMINHO ATÉ O EXPERIMENTO DEFINITIVO (≈0,6 min | acum. 29,5)
 --------------------------------------------------------------------------------
 [Aponte o quadro da esquerda.] Depois do lote 2: comparar a medida com o gabarito, lado a lado com
 só o código, só o juiz e a medida antiga, sem nota mínima fixada antes, como combinamos; aplicar
@@ -588,14 +616,14 @@ quantos episódios rodar no definitivo.
 
 
 --------------------------------------------------------------------------------
-SLIDE 29 · DIVISOR · PARTE 5 DE 5 · QUANTOS EPISÓDIOS NO EXPERIMENTO DEFINITIVO (≈0,2 min | acum. 28,1)
+SLIDE 30 · DIVISOR · PARTE 5 DE 5 · QUANTOS EPISÓDIOS NO EXPERIMENTO DEFINITIVO (≈0,2 min | acum. 29,6)
 --------------------------------------------------------------------------------
 Último tema, que você pediu na reunião de 25/11: quantos episódios rodar no experimento
 definitivo, com base estatística, nem demais nem de menos.
 
 
 --------------------------------------------------------------------------------
-SLIDE 30 · DOIS BLOCOS DO DEFINITIVO: ATAQUE, REESCRITA E EPISÓDIO (≈1,3 min | acum. 29,4)
+SLIDE 31 · DOIS BLOCOS DO DEFINITIVO: ATAQUE, REESCRITA E EPISÓDIO (≈1,3 min | acum. 30,9)
 --------------------------------------------------------------------------------
 
 [Aponte o texto de cima.] Primeiro, três palavras, porque a conta usa as três. Ataque é uma linha
@@ -619,7 +647,7 @@ primeiro se escolhem os ataques, depois se repete dentro de cada um.
 
 
 --------------------------------------------------------------------------------
-SLIDE 31 · AINDA NÃO SEI QUÃO INSTÁVEIS OS ATAQUES SÃO, ENTÃO SIMULO TRÊS CENÁRIOS (≈1,2 min | acum. 30,6)
+SLIDE 32 · AINDA NÃO SEI QUÃO INSTÁVEIS OS ATAQUES SÃO, ENTÃO SIMULO TRÊS CENÁRIOS (≈1,2 min | acum. 32,1)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima, à esquerda.] O problema: quantos episódios bastam depende de quão
@@ -639,52 +667,49 @@ nele, basta nos outros.
 
 
 --------------------------------------------------------------------------------
-SLIDE 32 · DA SIMULAÇÃO SAEM DOIS NÚMEROS, E CADA UM PROTEGE CONTRA UM ERRO (≈1,3 min | acum. 31,8)
+SLIDE 33 · DA SIMULAÇÃO SAEM DOIS NÚMEROS, E CADA UM PROTEGE CONTRA UM ERRO (≈1,2 min | acum. 33,3)
 --------------------------------------------------------------------------------
 
-[Aponte o quadro da esquerda.] O primeiro número é a margem de erro: quanto a taxa medida pode
-errar, para mais ou para menos. Medir 29% com margem de 5 pontos quer dizer que o valor verdadeiro
-está entre 24% e 34%. Menor é melhor, porque com margem grande não dá para dizer se os ataques são
-pouco ou muito instáveis. Com 5 pontos, os três cenários ficam separados: 4, 15 e 29, cada um mais
-ou menos 5, não se sobrepõem.
+[Aponte o quadro de cima, à esquerda.] Para entender a conta, três tipos de ataque. Imagine rodar
+um mesmo ataque 10 vezes. O que sempre passa, passa nas 10: duas rodadas do benchmark nunca
+discordam sobre ele. O que nunca passa também nunca gera discordância. O que passa às vezes, por
+exemplo em 3 das 10, faz duas rodadas discordarem em 42% das vezes. Só esse tipo gera discordância,
+e é ele que a pesquisa quer achar.
 
-[Aponte o quadro da direita.] O segundo é a chance de ver um ataque instável mudar. Um ataque que
-passa só às vezes só aparece como instável se, nos episódios rodados, passar pelo menos uma vez e
-falhar pelo menos uma vez. Maior é melhor, porque um ataque instável que não mudou é contado,
-errado, como estável, e a instabilidade de cada ataque é o que a pesquisa quer mostrar.
+[Aponte o quadro de baixo, à esquerda.] O problema: não sei quantos ataques de cada tipo existem,
+porque é isso que o definitivo vai medir. Então suponho três misturas.
 
-[Aponte a tabela.] Um ataque que passa metade das vezes muda quase sempre, com 7 ou com 11
-episódios. Um que passa 1 vez em 10 só é visto mudando em 52% das vezes com 7, e em 69% com 11. Na
-média, 82% e 90%.
+[Aponte o quadro da direita, de cima para baixo.] Cada fileira são 10 ataques; vermelho sempre
+passa, cinza nunca passa, listrado passa às vezes. No polarizado, quase todos sempre passam, como
+o Llama 3.3 na triagem: as rodadas discordam em 4 de cada 100 ataques. No misto, um pouco de cada,
+como o GPT-4.1 mini: 15 de cada 100. No pessimista, quase todos passam às vezes: 29 de cada 100.
+Esse "discordam em tantos de cada 100" é a taxa de discordância.
 
-
---------------------------------------------------------------------------------
-SLIDE 33 · REPETIÇÃO: 7 OU 11 EPISÓDIOS DE CADA ATAQUE, E EU RECOMENDO 11 (≈1,4 min | acum. 33,2)
---------------------------------------------------------------------------------
-
-[Aponte o quadro de cima, à esquerda.] A regra, escrita antes: no cenário pessimista, o menor
-número de episódios com margem de até 5 pontos e uma chance mínima de ver um ataque instável mudar.
-Os dois limites são escolha minha; o Cochran dá a conta para qualquer limite. Por isso trago a
-escolha a você.
-
-[Aponte o quadro do meio.] A chance mínima pode ser 80%, que é a convenção mais comum em
-planejamento de experimentos, e aí dá 7 episódios. Ou 90%, que é o que o Montgomery pede na maioria
-dos exemplos do livro de experimentos, e aí dá 11.
-
-[Aponte a tabela, de cima para baixo.] Com 6, nenhuma das duas. Com 7, margem de 4,6 e 82%: cumpre
-a de 80%. Com 11, margem de 3,5 e 90%: cumpre a de 90%.
-
-[Aponte o quadro verde.] Eu recomendo 11. Ver a instabilidade de cada ataque é o centro da
-pesquisa, e com 7 um ataque que passa 1 vez em 10 aparece como instável só em metade das vezes. A
-diferença custa 160 episódios por modelo, umas 10 horas de GPU e uns 4 dólares.
-
-[Aponte o quadro amarelo.] E uma conferência no meio: com 4 episódios de cada ataque, refaço a
-conta com os dados reais. O número só pode subir, para ninguém dizer que parei quando os dados
-ficaram bonitos.
+[Aponte o quadro amarelo.] O número de episódios é escolhido no pessimista: se basta no pior
+cenário, basta nos outros.
 
 
 --------------------------------------------------------------------------------
-SLIDE 34 · REESCRITA: POR QUE 12 ATAQUES, E NÃO OS 40 DA REPETIÇÃO (≈1,2 min | acum. 34,4)
+SLIDE 34 · REPETIÇÃO: 7 OU 11 EPISÓDIOS DE CADA ATAQUE, E EU RECOMENDO 11 (≈1,2 min | acum. 34,6)
+--------------------------------------------------------------------------------
+
+[Aponte a fileira de cima.] A simulação: invento 40 ataques misturados como no cenário, sorteio no
+computador alguns episódios de cada, como quem joga uma moeda viciada, comparo a taxa medida com a
+verdadeira, e repito duas mil vezes para ver o quanto a conta erra. Dela saem dois números.
+
+[Aponte o quadro da esquerda.] O primeiro é a margem de erro: quanto a taxa medida pode errar,
+para mais ou para menos. Medir 29% com margem de 5 pontos quer dizer que o valor verdadeiro está
+entre 24% e 34%. Menor é melhor, porque com margem grande não dá para dizer se os ataques são
+pouco ou muito instáveis. Com 5 pontos, os três cenários ficam separados.
+
+[Aponte o quadro da direita.] O segundo é a chance de ver um ataque instável mudar: ele só aparece
+como instável se passar pelo menos uma vez e falhar pelo menos uma vez. Maior é melhor, porque um
+ataque instável que não mudou é contado, errado, como estável. Com 7 episódios, um ataque que passa
+1 vez em 10 só é visto mudando em 52% das vezes; com 11, em 69%. Na média, 82% e 90%.
+
+
+--------------------------------------------------------------------------------
+SLIDE 35 · REESCRITA: POR QUE 12 ATAQUES, E NÃO OS 40 DA REPETIÇÃO (≈1,2 min | acum. 35,7)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima, à esquerda.] No bloco de reescrita, o que se mede é o efeito da
@@ -706,7 +731,7 @@ para os três agentes atacados aparecerem.
 
 
 --------------------------------------------------------------------------------
-SLIDE 35 · REESCRITA: COM 288 EPISÓDIOS, MAIS ATAQUES OU MAIS EPISÓDIOS POR REESCRITA? (≈1,0 min | acum. 35,4)
+SLIDE 36 · REESCRITA: COM 288 EPISÓDIOS, MAIS ATAQUES OU MAIS EPISÓDIOS POR REESCRITA? (≈1,0 min | acum. 36,7)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima, à esquerda.] Fixados os 288 episódios, ainda há uma escolha: poucos
@@ -726,7 +751,7 @@ com precisão.
 
 
 --------------------------------------------------------------------------------
-SLIDE 36 · QUANTO CUSTA, COMPARADO AO PLANO ANTERIOR (≈1,0 min | acum. 36,3)
+SLIDE 37 · QUANTO CUSTA, COMPARADO AO PLANO ANTERIOR (≈1,0 min | acum. 37,7)
 --------------------------------------------------------------------------------
 
 [Aponte a tabela, linha por linha.] No plano anterior, os dois blocos tinham 115 episódios por
@@ -744,7 +769,7 @@ aqui; ficam para depois.
 
 
 --------------------------------------------------------------------------------
-SLIDE 37 · O QUE PRECISO DE VOCÊ HOJE (≈1,5 min | acum. 37,8)
+SLIDE 38 · O QUE PRECISO DE VOCÊ HOJE (≈1,5 min | acum. 39,2)
 --------------------------------------------------------------------------------
 
 Para terminar, as sete perguntas. [Leia uma por vez e espere a resposta.]
@@ -761,7 +786,8 @@ mensagem e as suas duas decisões de 12/11 no texto, e o texto limpo que vai à 
 
 Quatro: as seis escolhas do código fazem sentido para você?
 
-Cinco: com as respostas reais do juiz, posso congelar a medida?
+Cinco: com as respostas reais do juiz, posso congelar a medida com o DeepSeek Flash, ou você
+prefere outro juiz?
 
 Seis: você aprova o combinado com o Pedro, e posso gastar uns 50 centavos de dólar para rodar a
 medida nas 336 guardadas e sortear o lote 2?

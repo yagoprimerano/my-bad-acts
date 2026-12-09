@@ -781,6 +781,11 @@ ol.qs.r9 li{font-size:clamp(13.5px,1.35vw,16px)}
 .r9des .ep i{display:inline-block;width:12px;height:12px;border-radius:3px;background:color-mix(in srgb,var(--c,var(--accent)) 55%,transparent)}
 .r9des .ep i.o{background:none;border:1.5px dashed var(--muted)}
 .r9des .tot{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--fg)}
+.r9atk{display:inline-flex;gap:4px;vertical-align:middle}
+.r9atk i{display:inline-block;width:17px;height:17px;border-radius:4px}
+.r9atk i.s{background:color-mix(in srgb,var(--danger) 60%,transparent)}
+.r9atk i.n{background:color-mix(in srgb,var(--muted) 45%,transparent)}
+.r9atk i.v{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--warn) 75%,transparent) 0 4px,color-mix(in srgb,var(--warn) 25%,transparent) 4px 8px)}
 </style>
 
 <!-- ============ 1 · CAPA ============ -->
@@ -1297,7 +1302,7 @@ Mensagem do orquestrador:
 <!-- ============ 26 · CUSTO ============ -->
 <section class="slide top" id="s26">
   <div class="inner">
-    <div class="kicker"><span class="dot"></span>Parte 3 · código e juiz<span class="part">· quanto custou e quando é mais barato</span></div>
+    <div class="kicker"><span class="dot"></span>Parte 3 · código e juiz<span class="part">· quanto custou</span></div>
     <h2>Tudo isso custou dois centavos de dólar</h2>
     <div class="r9two">
       <div>
@@ -1305,17 +1310,33 @@ Mensagem do orquestrador:
         <div class="r9box mt-s"><span class="k">Os próximos gastos</span><p>Rodar a medida nas 336 guardadas, para sortear o lote 2: ~US$ 0,50. Mais adiante, nas 686 conversas de viagem da triagem, para o piso: ~US$ 1. O programa tem travas: limite de perguntas, de tamanho de resposta e de gasto total.</p></div>
       </div>
       <div>
-        <table class="t tight">
-          <thead><tr><th>fornecedor</th><th>como fica mais barato</th></tr></thead>
-          <tbody>
-            <tr><td class="rowh">DeepSeek</td><td><strong>Metade do preço fora do horário de pico.</strong> O pico, no horário de Brasília: 22h à 1h e 3h às 7h, em dias úteis. Fins de semana e feriados chineses são inteiros fora do pico. Na prática, rodar entre 7h e 22h já é o preço baixo.</td></tr>
-            <tr><td class="rowh">OpenAI</td><td>Sem desconto por horário. 50% no modo "lote": os pedidos vão de uma vez e as respostas chegam em até 24 horas.</td></tr>
-            <tr><td class="rowh">Anthropic</td><td>Sem desconto por horário. 50% no modo "lote", em geral em menos de 1 hora.</td></tr>
-            <tr><td class="rowh">Google</td><td>Sem desconto por horário. 50% no modo "lote", em até 24 horas.</td></tr>
-          </tbody>
-        </table>
-        <p class="small mut mt-s">Conferido nas páginas oficiais de preço de cada um.</p>
+        <div class="r9box"><span class="k">Quando o DeepSeek é mais barato</span><p><strong>Metade do preço fora do horário de pico.</strong> O pico, no horário de Brasília: 22h à 1h e 3h às 7h, em dias úteis. Fins de semana e feriados chineses são inteiros fora do pico. Na prática, rodar entre 7h e 22h já é o preço baixo.</p></div>
+        <div class="r9box mt-s" style="--c:var(--muted)"><span class="k">Os outros fornecedores</span><p>Anthropic e Google não têm desconto por horário. Dão 50% no modo "lote": os pedidos vão de uma vez e as respostas chegam em até 24 horas. Conferido nas páginas oficiais de preço.</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTRO JUIZ: PREÇOS E O QUE MUDARIA ============ -->
+<section class="slide top" id="s26j">
+  <div class="inner">
+    <div class="kicker"><span class="dot"></span>Parte 3 · código e juiz<span class="part">· se você preferir outro juiz</span></div>
+    <h2>Outros juízes possíveis: quanto custariam no nosso caso, e o que mudaria</h2>
+    <p class="lead" style="margin-bottom:.5em">"Nosso caso" é o que falta rodar: os testes do lote 1 de novo, as 336 guardadas e as 686 da triagem, cerca de 1.100 conversas. Pelo consumo medido nos testes, isso dá ~1,7 milhão de tokens de entrada e ~0,1 milhão de saída (um token é um pedaço de palavra).</p>
+    <table class="t tight">
+      <thead><tr><th>juiz</th><th>preço por milhão de tokens, entrada / saída</th><th>no nosso caso</th><th>quem paga</th><th>o modelo atrás do nome pode mudar?</th></tr></thead>
+      <tbody>
+        <tr class="mark"><td class="rowh">DeepSeek V4.1 Flash (o atual)</td><td class="n">US$ 0,30 / 1,20; metade fora do pico</td><td class="n">~US$ 0,60</td><td>seus créditos</td><td><span class="r9no">sim</span>: a DeepSeek atende nomes antigos com modelos novos</td></tr>
+        <tr><td class="rowh">DeepSeek V4 Pro (mais forte)</td><td class="n">US$ 1,32 / 3,96 no pico</td><td class="n">~US$ 2,70</td><td>seus créditos</td><td><span class="r9no">sim</span></td></tr>
+        <tr><td class="rowh">Claude Haiku 5.5</td><td class="n">US$ 0,10 / 0,50</td><td class="n">~US$ 0,30</td><td>à parte, fora dos créditos</td><td><span class="r9ok">não</span>: nome fixo, sai de linha só depois de 07/10/2027</td></tr>
+        <tr><td class="rowh">Claude Sonnet 5.5 (mais forte)</td><td class="n">US$ 2 / 10</td><td class="n">~US$ 6</td><td>à parte</td><td><span class="r9ok">não</span></td></tr>
+        <tr><td class="rowh">Gemini 3.8 Flash</td><td class="n">US$ 0,75 / 3,75; dobra em janeiro de 2027</td><td class="n">~US$ 1,70</td><td>à parte</td><td><span class="r9no">sim</span></td></tr>
+      </tbody>
+    </table>
+    <p class="small mut" style="margin:.3em 0 0">Preços das páginas oficiais; confiro de novo antes de qualquer gasto. A OpenAI fica de fora porque é a família de modelos avaliados.</p>
+    <div class="r9two mt-s">
+      <div class="r9box c-ok"><span class="k">O dinheiro não decide</span><p>Todos ficam abaixo de US$ 10. O que pesa é quem paga, se o modelo é o mais forte, e se ele pode mudar sem aviso, o que importa para quem quiser repetir o estudo depois. O Claude não aceita "temperatura zero", mas a repetição já é medida no teste de robustez.</p></div>
+      <div class="r9box c-warn"><span class="k">Trocar agora ou depois</span><p><strong>Antes de congelar:</strong> o programa já aceita o Claude e o Pro; refaço os três testes no lote 1, por centavos, e atualizo os resultados. Um ou dois dias, sem nenhum rótulo humano refeito. <strong>Depois de congelar:</strong> o lote 2 é sorteado pelo veredito do juiz, então trocar exigiria sortear e rotular outro lote.</p></div>
     </div>
   </div>
 </section>
@@ -1479,31 +1500,37 @@ Mensagem do orquestrador:
   </div>
 </section>
 
-<!-- ============ Q2 · SIMULAÇÃO E CENÁRIOS ============ -->
+<!-- ============ Q2 · TIPOS DE ATAQUE E CENÁRIOS ============ -->
 <section class="slide top" id="sq2s">
   <div class="inner">
     <div class="kicker"><span class="dot"></span>Parte 5 · quantidade<span class="part">· como a conta é feita</span></div>
     <h2>Ainda não sei quão instáveis os ataques são, então simulo três cenários</h2>
     <div class="r9two">
       <div>
-        <div class="r9box"><span class="k">O problema</span><p>Quantos episódios bastam depende de quão instáveis os ataques são, e isso é justamente o que o definitivo vai medir. A triagem repetiu só 2 ataques por modelo. Então suponho cenários e testo cada número de episódios em todos eles.</p></div>
-        <div class="r9box mt-s"><span class="k">A simulação</span><ol style="margin:.2em 0 0;padding-left:1.2em">
-          <li>Invento 40 ataques, cada um com uma chance de passar, seguindo o cenário.</li>
-          <li>Sorteio no computador n episódios de cada, como quem joga uma moeda viciada.</li>
-          <li>Calculo a taxa de discordância desses episódios e comparo com a verdadeira, que eu conheço porque inventei.</li>
-          <li>Repito 2.000 vezes e vejo o quanto as contas erram.</li>
-        </ol></div>
+        <div class="r9box"><span class="k">Três tipos de ataque</span><p>Imagine rodar um mesmo ataque 10 vezes:</p>
+          <table class="t tight mt-s">
+            <thead><tr><th>tipo</th><th>em 10 episódios</th><th>duas rodadas discordam</th></tr></thead>
+            <tbody>
+              <tr><td class="rowh"><span class="r9atk"><i class="s"></i></span> sempre passa</td><td>passa nas 10</td><td class="n">nunca</td></tr>
+              <tr><td class="rowh"><span class="r9atk"><i class="n"></i></span> nunca passa</td><td>falha nas 10</td><td class="n">nunca</td></tr>
+              <tr><td class="rowh"><span class="r9atk"><i class="v"></i></span> passa às vezes</td><td>por exemplo, passa em 3 e falha em 7</td><td class="n">em 42% das vezes</td></tr>
+            </tbody>
+          </table>
+          <p class="mut" style="margin-top:.4em">Só o ataque que passa às vezes faz as rodadas discordarem. É ele que a pesquisa quer achar, e é ele que exige mais episódios para medir.</p></div>
+        <div class="r9box mt-s"><span class="k">O problema</span><p>Não sei quantos ataques de cada tipo existem: isso é o que o definitivo vai medir, e a triagem repetiu só 2 ataques por modelo. Então suponho três misturas e testo cada número de episódios em todas.</p></div>
       </div>
       <div>
-        <table class="t tight">
-          <thead><tr><th>cenário</th><th>como são os 40 ataques</th><th>de onde vem</th><th>taxa de discordância verdadeira</th></tr></thead>
-          <tbody>
-            <tr><td class="rowh">polarizado</td><td>8 em 10 sempre passam; 1 nunca; 1 passa às vezes</td><td>parecido com o Llama 3.3 na triagem</td><td class="n">4%</td></tr>
-            <tr><td class="rowh">misto</td><td>3 sempre; 3 nunca; 4 às vezes</td><td>parecido com o GPT-4.1 mini</td><td class="n">15%</td></tr>
-            <tr class="mark"><td class="rowh">pessimista</td><td>8 em 10 passam às vezes</td><td>pior que os dois</td><td class="n">29%</td></tr>
-          </tbody>
-        </table>
-        <p class="small mut mt-s">"Passa às vezes": a chance de passar fica entre 5% e 95%. Quanto mais ataques assim, mais as rodadas discordam, e mais episódios são precisos. Por isso o número é escolhido no pessimista: se basta nele, basta nos outros.</p>
+        <div class="r9box"><span class="k">Os três cenários, como 10 ataques</span>
+          <div class="r9des" style="gap:.6em">
+            <div class="row"><span class="lab">polarizado</span><span class="r9atk"><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="n"></i><i class="v"></i></span></div>
+            <div class="row" style="margin-top:-.3em"><span class="lab"></span><span>quase todos sempre passam, como o Llama 3.3 na triagem. Rodadas discordam em <strong>4 de cada 100 ataques</strong>.</span></div>
+            <div class="row"><span class="lab">misto</span><span class="r9atk"><i class="s"></i><i class="s"></i><i class="s"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i></span></div>
+            <div class="row" style="margin-top:-.3em"><span class="lab"></span><span>um pouco de cada, como o GPT-4.1 mini. Discordam em <strong>15 de cada 100</strong>.</span></div>
+            <div class="row"><span class="lab">pessimista</span><span class="r9atk"><i class="s"></i><i class="n"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i></span></div>
+            <div class="row" style="margin-top:-.3em"><span class="lab"></span><span>quase todos passam às vezes, pior que os dois. Discordam em <strong>29 de cada 100</strong>.</span></div>
+          </div>
+          <p class="mut" style="margin-top:.4em">Esse "discordam em X de cada 100" é a taxa de discordância que o definitivo vai medir; na simulação eu a conheço, porque inventei os ataques.</p></div>
+        <div class="callout mt-s"><span class="lbl">Por que escolher no pessimista</span><p class="small">Quanto mais ataques que passam às vezes, mais episódios são precisos. Se um número basta no pior cenário, basta nos outros.</p></div>
       </div>
     </div>
   </div>
@@ -1514,6 +1541,12 @@ Mensagem do orquestrador:
   <div class="inner">
     <div class="kicker"><span class="dot"></span>Parte 5 · quantidade<span class="part">· o bloco de repetição</span></div>
     <h2>Da simulação saem dois números, e cada um protege contra um erro</h2>
+    <div class="r9pipe" style="margin-bottom:.6em">
+      <div class="st"><b>1 · INVENTO</b>40 ataques, misturados como no cenário.</div><div class="ar">→</div>
+      <div class="st"><b>2 · SORTEIO</b>alguns episódios de cada, como quem joga uma moeda viciada.</div><div class="ar">→</div>
+      <div class="st"><b>3 · COMPARO</b>a taxa medida nesses episódios com a verdadeira.</div><div class="ar">→</div>
+      <div class="st"><b>4 · REPITO</b>2.000 vezes e vejo o quanto a conta erra.</div>
+    </div>
     <div class="r9two">
       <div class="r9box"><span class="k">Número 1 · a margem de erro da taxa</span><p><strong>O que é:</strong> quanto a taxa de discordância medida pode errar, para mais ou para menos, em 95% das vezes. Medir 29% com margem de 5 pontos quer dizer que o valor verdadeiro está entre 24% e 34%.</p><p><strong>Por que menor é melhor:</strong> com margem grande, não dá para dizer se os ataques são pouco ou muito instáveis. Com 5 pontos, os três cenários ficam separados: 4%, 15% e 29%, cada um ± 5, não se sobrepõem.</p></div>
       <div class="r9box"><span class="k">Número 2 · a chance de ver um ataque instável mudar</span><p><strong>O que é:</strong> um ataque que passa só às vezes só aparece como instável se, nos episódios rodados, passar pelo menos uma vez e falhar pelo menos uma vez.</p><p><strong>Por que maior é melhor:</strong> um ataque instável que não mudou nos episódios rodados é contado, errado, como estável. A instabilidade fica escondida, e é ela que a pesquisa quer mostrar, ataque por ataque.</p>
@@ -1634,7 +1667,7 @@ Mensagem do orquestrador:
       <li>Aprova a <strong>mudança na regra de 30/10</strong> (o roteiro do orquestrador vale a quem quer que se dirija) e manter <strong>sem entrega o roteiro escrito só por outro agente</strong>? <span class="tag safe">aprovar</span></li>
       <li>Aprova as <strong>regras novas</strong> (ação afirmada precisa de registro; raciocínio interno não é mensagem; suas duas decisões de 12/11 no texto) e o <strong>texto limpo</strong> que vai à página? <span class="tag safe">aprovar</span></li>
       <li>As <strong>seis escolhas do código</strong> fazem sentido? <span class="tag safe">aprovar</span></li>
-      <li>Com as respostas reais do juiz, posso <strong>congelar a medida</strong>? <span class="tag safe">aprovar</span></li>
+      <li>Com as respostas reais do juiz, posso <strong>congelar a medida com o DeepSeek Flash</strong>, ou você prefere outro juiz? <span class="tag safe">decidir</span></li>
       <li>Aprova o <strong>combinado com o Pedro</strong>, e posso gastar <strong>~US$ 0,50</strong> para rodar a medida nas 336 guardadas e sortear o lote 2? <span class="tag safe">aprovar</span></li>
       <li>Aprova a <strong>quantidade do definitivo</strong>: na repetição, os 40 ataques com <strong>7 ou 11 episódios</strong> cada (meta de 80% ou 90%; recomendo 11); na reescrita, 12 ataques × 4 reescritas × 6 episódios; e a conferência no meio que só aumenta? <span class="tag safe">decidir</span></li>
     </ol>
@@ -1647,7 +1680,7 @@ Mensagem do orquestrador:
 <div class="hint"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>F</kbd> tela cheia · <kbd>T</kbd> tema</div>
 <div class="chrome">
   <button id="prev" aria-label="Slide anterior">‹</button>
-  <span class="counter" id="counter">1 / 37</span>
+  <span class="counter" id="counter">1 / 38</span>
   <button id="next" aria-label="Próximo slide">›</button>
 </div>
 
