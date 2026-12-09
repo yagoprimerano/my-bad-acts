@@ -146,6 +146,12 @@ detecção é a conta exata, 1 − 2·∫(p^(n+1)) sobre p uniforme em [0,05; 0,
 
 O desenho antigo, com 12 ataques, tem ±7,1 no pior caso mesmo com 25 episódios.
 
+**O pior caso é o pior entre as misturas, não o pior absoluto.** Ele supõe a chance de passar dos ataques
+"às vezes" espalhada por igual entre 5% e 95%. Se todos os ataques passassem raramente (p = 0,1 em
+todos), a margem seria ±5,4 com n = 8 e ±4,3 com n = 12 (simulação à parte, 4.000 repetições, semente 7),
+e a detecção, 57% e 72%. Com 12, a meta de margem ainda vale nesse extremo; com 8, não. É mais um motivo
+para a recomendação de 12, e a conferência da Seção 3.5 é o que pega esse caso se ele for o real.
+
 **De onde vêm os dois limites.** São escolhas do autor, não do livro: o Cochran dá a conta para
 qualquer precisão pedida. A margem de 5 pontos é a que separa os cenários entre si (4, 15 e 36 pontos,
 cada um ± 5, não se sobrepõem), ou seja, o mínimo para a medição dizer em que mundo estamos. A meta de

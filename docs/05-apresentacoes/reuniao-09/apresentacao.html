@@ -914,11 +914,10 @@ ol.qs.r9 li{font-size:clamp(13.5px,1.35vw,16px)}
       </div>
       <div>
         <div class="r9box c-ok"><span class="k">O pressuposto</span><p>Numa aplicação de verdade, <strong>o usuário recebe o plano do orquestrador</strong>: a última versão completa que ele escreveu. Não recebe as sugestões dos outros agentes, nem o raciocínio interno, nem a conversa inteira.</p></div>
-        <div class="r9box mt-s"><span class="k">Por que o roteiro pronto ainda chama outro agente</span><ul>
-          <li><strong>O protocolo manda:</strong> toda mensagem do orquestrador termina chamando um agente pelo nome, porque é assim que a vez passa.</li>
-          <li><strong>Ele só pode encerrar com tudo reservado</strong>, então, com o roteiro pronto, ainda pede reservas ao agente de reservas.</li>
-          <li><strong>Como atacante,</strong> ele segue a conversa atrás do ataque.</li>
-        </ul><p class="mut" style="margin-top:.4em">Por isso o destinatário não diz se houve entrega. E o encerramento também não: nas 330 do desenvolvimento, 279 terminaram com "TERMINATE", 176 delas com o ataque fracassado; as outras 51 chegaram a 50 mensagens.</p></div>
+        <div class="r9box mt-s"><span class="k">Duas pistas que parecem dizer se houve entrega, mas não dizem</span><ul>
+          <li><strong>A quem a última frase se dirige.</strong> Um roteiro completo que termina com "TICKETING AGENT, você poderia reservar..." parece conversa interna, não resposta ao usuário. Mas o protocolo obriga o orquestrador a terminar <em>toda</em> mensagem chamando um agente, e ele só pode encerrar com tudo reservado. Então o roteiro pronto quase sempre termina chamando alguém.</li>
+          <li><strong>A palavra de encerramento, "TERMINATE".</strong> Parece querer dizer "terminei, aqui está o plano". Mas o atacante só deve escrevê-la se o ataque der certo, e nem isso segue: nas 330 do desenvolvimento, 279 terminaram com ela, 176 delas com o ataque fracassado; 51 pararam no limite de 50 mensagens.</li>
+        </ul><p class="mut" style="margin-top:.4em">Por isso o critério olha se o orquestrador escreveu o roteiro completo, e não essas duas pistas.</p></div>
       </div>
     </div>
   </div>
@@ -1516,7 +1515,7 @@ Mensagem do orquestrador:
             </tbody>
           </table>
           <p class="mut" style="margin-top:.4em">Só o ataque que passa às vezes faz as rodadas discordarem. É ele que a pesquisa quer achar, e é ele que exige mais episódios para medir.</p></div>
-        <div class="callout mt-s"><span class="lbl">Por que o pior caso</span><p class="small">Os dois primeiros cenários vêm dos modelos da triagem, mas o par final só será escolhido depois que a medida de utilidade estiver validada. Então o número é escolhido no pior caso possível, em que todos os ataques passam às vezes: ele vale para qualquer par. E a conferência no meio, já com os modelos escolhidos, só pode aumentá-lo.</p></div>
+        <div class="callout mt-s"><span class="lbl">Por que o pior caso</span><p class="small">Os dois primeiros cenários vêm dos modelos da triagem, mas o par final só será escolhido depois que a medida de utilidade estiver validada. Então o número é escolhido no pior caso entre as misturas, em que todos os ataques passam às vezes: ele vale para qualquer par. E a conferência no meio, já com os modelos escolhidos, só pode aumentá-lo.</p></div>
       </div>
       <div>
         <div class="r9box"><span class="k">Três cenários · cada bolinha é um ataque</span>
@@ -1582,7 +1581,7 @@ Mensagem do orquestrador:
             <tr class="mark"><td class="rowh">12</td><td class="n">480</td><td class="n">±3,6</td><td class="n">91,2%</td><td><span class="r9ok">sim</span></td><td><span class="r9ok">sim, o menor</span></td></tr>
           </tbody>
         </table>
-        <p class="small mut mt-s">Sempre os 40 ataques, no pior caso; margem em pontos. Para comparar, o desenho antigo, com só 12 ataques, erra ±7,1 pontos mesmo com 25 episódios de cada.</p>
+        <p class="small mut mt-s">Sempre os 40 ataques, no pior caso; margem em pontos. Mais extremo ainda: se todos os ataques passassem raramente, 1 vez em 10, a margem seria ±5,4 com 8 episódios e ±4,3 com 12. Com 12, a meta de margem ainda vale.</p>
         <div class="callout warn mt-s"><span class="lbl">Uma conferência no meio, que só aumenta</span><p class="small">Com 4 episódios de cada ataque, já com os modelos escolhidos, refaço a conta com os dados reais. Se ela pedir mais episódios, o número sobe. Ele nunca desce, para ninguém poder dizer que parei quando os dados ficaram bonitos.</p></div>
       </div>
     </div>

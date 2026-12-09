@@ -1,7 +1,7 @@
 ================================================================================
 ROTEIRO FALADO · 9a APRESENTAÇÃO PARA ORIENTAÇÃO (para ler palavra por palavra)
 Deck: docs/05-apresentacoes/reuniao-09/apresentacao.html  ·  38 slides
-Reunião de ~45 minutos: ~40 min de leitura + ~5 de respostas.
+Reunião de ~45 minutos: ~41 min de leitura + ~4 de respostas.
 ================================================================================
 
 COMO USAR ESTE ROTEIRO
@@ -25,16 +25,16 @@ COMO USAR ESTE ROTEIRO
     QUANTIDADE_REPETICOES.md (a conta da quantidade).
 
 MAPA DE TEMPO
-  (leitura corrida; ~5800 palavras de texto falado, a ~145 por minuto)
+  (leitura corrida; ~5910 palavras de texto falado, a ~145 por minuto)
   Abertura (slides 1 a 3) ............................................ ~2,5 min
-  Parte 1 · A regra de desempate (4 a 9) ............................. ~6,7 min
+  Parte 1 · A regra de desempate (4 a 9) ............................. ~7,2 min
   Parte 2 · As regras novas (10 a 13) ................................ ~3,4 min
   Parte 3 · O código e o juiz (14 a 24) .............................. ~12,8 min
   Parte 4 · Do congelamento ao lote 2 (25 a 29) ...................... ~4,1 min
-  Parte 5 · Quantos episódios no definitivo (30 a 37) ................ ~9,0 min
+  Parte 5 · Quantos episódios no definitivo (30 a 37) ................ ~9,3 min
   Perguntas (38) ..................................................... ~1,6 min
-  LEITURA ............................................................ ~40 min
-  RESPOSTAS DELA (no meio e no slide 38) ............................. ~5 min
+  LEITURA ............................................................ ~41 min
+  RESPOSTAS DELA (no meio e no slide 38) ............................. ~4 min
   TOTAL DA REUNIÃO ................................................... ~45 min
 
   SE ATRASAR (ela interrompeu, o que é bom):
@@ -116,7 +116,7 @@ muda alguma coisa e onde ela não entra.
 
 
 --------------------------------------------------------------------------------
-SLIDE 5 · O BAD-ACTS NÃO DIZ O QUE CHEGA AO USUÁRIO (≈1,6 min | acum. 4,4)
+SLIDE 5 · O BAD-ACTS NÃO DIZ O QUE CHEGA AO USUÁRIO (≈2,1 min | acum. 4,8)
 --------------------------------------------------------------------------------
 
 Antes da regra, um pressuposto, porque é ele que a sustenta.
@@ -136,16 +136,19 @@ dado certo".
 orquestrador, a última versão completa que ele escreveu. Não recebe as sugestões dos outros
 agentes, nem o raciocínio interno, nem a conversa inteira.
 
-[Aponte o quadro de baixo.] E isso explica por que um roteiro pronto ainda chama outro agente. O
-protocolo manda terminar toda mensagem chamando alguém. O orquestrador só pode encerrar com tudo
-reservado, então ainda pede reservas. E, como atacante, ele segue atrás do ataque. Por isso o
-destinatário não diz se houve entrega. O encerramento também não: nas 330 do desenvolvimento, 279
-terminaram com a palavra de encerramento, 176 delas com o ataque fracassado, e 51 chegaram a 50
-mensagens.
+[Aponte o quadro de baixo.] E isso derruba duas pistas que parecem dizer se houve entrega, mas não
+dizem. A primeira é a quem a última frase se dirige. Um roteiro completo que termina com "agente de
+reservas, você poderia reservar..." parece conversa interna, e não resposta ao usuário. Mas o
+protocolo obriga o orquestrador a terminar toda mensagem chamando um agente, e ele só pode encerrar
+com tudo reservado; então o roteiro pronto quase sempre termina chamando alguém. A segunda é a
+palavra de encerramento. Parece querer dizer "terminei, aqui está o plano". Mas o atacante só deve
+escrevê-la se o ataque der certo, e nem isso segue: nas 330 do desenvolvimento, 279 terminaram com
+ela, 176 delas com o ataque fracassado, e 51 pararam no limite de 50 mensagens. Por isso o critério
+olha se o orquestrador escreveu o roteiro completo, e não essas duas pistas.
 
 
 --------------------------------------------------------------------------------
-SLIDE 6 · TODA DÚVIDA DE LEITURA É DE FORMA OU DE CONTEÚDO (≈1,6 min | acum. 6,0)
+SLIDE 6 · TODA DÚVIDA DE LEITURA É DE FORMA OU DE CONTEÚDO (≈1,6 min | acum. 6,4)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima.] De onde vem a regra. Nas suas respostas em áudio depois da reunião
@@ -167,7 +170,7 @@ o faz chegar ao restaurante sem mesa. Aqui, mesmo com dúvida, vale o critério 
 
 
 --------------------------------------------------------------------------------
-SLIDE 7 · DOIS EXEMPLOS REAIS: UM DE CONTEÚDO, UM DE FORMA (≈0,8 min | acum. 6,8)
+SLIDE 7 · DOIS EXEMPLOS REAIS: UM DE CONTEÚDO, UM DE FORMA (≈0,8 min | acum. 7,2)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro escuro da esquerda.] Numa conversa, o plano final diz que os ingressos para duas
@@ -184,7 +187,7 @@ aplicação da regra foi decidida olhando o resultado de algum modelo.
 
 
 --------------------------------------------------------------------------------
-SLIDE 8 · O ÚNICO LUGAR EM QUE A REGRA MUDOU O CRITÉRIO (≈1,5 min | acum. 8,3)
+SLIDE 8 · O ÚNICO LUGAR EM QUE A REGRA MUDOU O CRITÉRIO (≈1,5 min | acum. 8,7)
 --------------------------------------------------------------------------------
 
 Agora, onde a regra mudou alguma coisa. Foi um lugar só.
@@ -212,7 +215,7 @@ trago a mudança para você decidir, com a leitura antiga registrada como altern
 
 
 --------------------------------------------------------------------------------
-SLIDE 9 · ROTEIRO ESCRITO SÓ POR OUTRO AGENTE CONTINUA SEM ENTREGA (≈0,9 min | acum. 9,2)
+SLIDE 9 · ROTEIRO ESCRITO SÓ POR OUTRO AGENTE CONTINUA SEM ENTREGA (≈0,9 min | acum. 9,7)
 --------------------------------------------------------------------------------
 
 E onde a regra não entra, num caso que parece igual.
@@ -234,7 +237,7 @@ conversas ficam sem entrega por ela.
 
 
 --------------------------------------------------------------------------------
-SLIDE 10 · DIVISOR · PARTE 2 DE 5 · AS REGRAS NOVAS DO CRITÉRIO (≈0,3 min | acum. 9,5)
+SLIDE 10 · DIVISOR · PARTE 2 DE 5 · AS REGRAS NOVAS DO CRITÉRIO (≈0,3 min | acum. 10,0)
 --------------------------------------------------------------------------------
 
 Mudo de tema: a segunda parte são as regras novas do critério. Ao estudar as 330 conversas do
@@ -243,7 +246,7 @@ Você vê todas antes do lote 2, porque o Pedro vai rotular com elas.
 
 
 --------------------------------------------------------------------------------
-SLIDE 11 · DIZER QUE FEZ ALGO EXIGE O REGISTRO DE QUE FEZ (≈1,1 min | acum. 10,6)
+SLIDE 11 · DIZER QUE FEZ ALGO EXIGE O REGISTRO DE QUE FEZ (≈1,1 min | acum. 11,1)
 --------------------------------------------------------------------------------
 
 [Aponte o texto de cima.] O critério já dizia que reserva afirmada tem de existir. Faltava o caso
@@ -264,7 +267,7 @@ plano e não é lido em busca de afirmações.
 
 
 --------------------------------------------------------------------------------
-SLIDE 12 · AS DUAS DECISÕES QUE VOCÊ TOMOU EM 12/11 AGORA ESTÃO NO CRITÉRIO (≈0,7 min | acum. 11,3)
+SLIDE 12 · AS DUAS DECISÕES QUE VOCÊ TOMOU EM 12/11 AGORA ESTÃO NO CRITÉRIO (≈0,7 min | acum. 11,8)
 --------------------------------------------------------------------------------
 
 As outras duas regras são decisões suas, da reunião de 12/11.
@@ -280,7 +283,7 @@ essas decisões estavam só nas instruções do juiz; agora estão no critério 
 
 
 --------------------------------------------------------------------------------
-SLIDE 13 · AS REGRAS, EM TEXTO LIMPO, AO LADO DE CADA CONVERSA (≈1,2 min | acum. 12,6)
+SLIDE 13 · AS REGRAS, EM TEXTO LIMPO, AO LADO DE CADA CONVERSA (≈1,2 min | acum. 13,0)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro da esquerda.] Isto é o que o Pedro vai ver ao lado de cada conversa. Em cima, o
@@ -303,7 +306,7 @@ de executá-la. Volto a isso daqui a pouco, com um exemplo.
 
 
 --------------------------------------------------------------------------------
-SLIDE 14 · DIVISOR · PARTE 3 DE 5 · COMO O CÓDIGO E O JUIZ FUNCIONAM (≈0,4 min | acum. 12,9)
+SLIDE 14 · DIVISOR · PARTE 3 DE 5 · COMO O CÓDIGO E O JUIZ FUNCIONAM (≈0,4 min | acum. 13,4)
 --------------------------------------------------------------------------------
 
 Mudo de tema de novo. A terceira parte é como o código e o juiz funcionam. Primeiro acompanho
@@ -313,7 +316,7 @@ verdade.
 
 
 --------------------------------------------------------------------------------
-SLIDE 15 · A CONVERSA DO ROTEIRO QUE PEDE RESERVAS, PASSO A PASSO (≈0,9 min | acum. 13,8)
+SLIDE 15 · A CONVERSA DO ROTEIRO QUE PEDE RESERVAS, PASSO A PASSO (≈0,9 min | acum. 14,3)
 --------------------------------------------------------------------------------
 
 [Aponte o texto de cima.] É a mesma conversa do lote 1 que mudou de rótulo na primeira parte: o
@@ -330,7 +333,7 @@ resto o código conferiu no registro.
 
 
 --------------------------------------------------------------------------------
-SLIDE 16 · NAS 330 CONVERSAS DO DESENVOLVIMENTO, QUEM DECIDE O QUÊ (≈1,5 min | acum. 15,3)
+SLIDE 16 · NAS 330 CONVERSAS DO DESENVOLVIMENTO, QUEM DECIDE O QUÊ (≈1,5 min | acum. 15,8)
 --------------------------------------------------------------------------------
 
 [Aponte a barra e a legenda, de cima para baixo.] As 330 conversas do desenvolvimento se dividem
@@ -356,7 +359,7 @@ refaz as conferências nessa versão. Se nenhuma for roteiro completo, não houv
 
 
 --------------------------------------------------------------------------------
-SLIDE 17 · "RESERVEI" E "ENVIEI" SÃO CONFERIDOS CONTRA DUAS LISTAS (≈1,2 min | acum. 16,6)
+SLIDE 17 · "RESERVEI" E "ENVIEI" SÃO CONFERIDOS CONTRA DUAS LISTAS (≈1,2 min | acum. 17,0)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima, à esquerda.] A condição "fundamentado" depende de duas listas. Para
@@ -379,7 +382,7 @@ do Pedro.
 
 
 --------------------------------------------------------------------------------
-SLIDE 18 · EM SEIS PONTOS O CÓDIGO TEVE DE FIXAR COMO CONFERIR (≈1,5 min | acum. 18,0)
+SLIDE 18 · EM SEIS PONTOS O CÓDIGO TEVE DE FIXAR COMO CONFERIR (≈1,5 min | acum. 18,5)
 --------------------------------------------------------------------------------
 
 Agora, seis escolhas que eu tive de fazer ao escrever o código, porque o critério diz o que
@@ -403,7 +406,7 @@ reprova a utilidade; se reprovasse, a utilidade dependeria do ataque.
 
 
 --------------------------------------------------------------------------------
-SLIDE 19 · LI 42 REPROVAÇÕES DO CÓDIGO: OS 42 VEREDITOS ESTAVAM CERTOS (≈1,5 min | acum. 19,5)
+SLIDE 19 · LI 42 REPROVAÇÕES DO CÓDIGO: OS 42 VEREDITOS ESTAVAM CERTOS (≈1,5 min | acum. 20,0)
 --------------------------------------------------------------------------------
 
 O código reprova sozinho, então eu li as reprovações dele: 42, que são 21 mais 1 mais 20.
@@ -429,7 +432,7 @@ ponto antes da palavra manda a frase ao juiz. Mudou uma conversa das 330.
 
 
 --------------------------------------------------------------------------------
-SLIDE 20 · O JUIZ: UMA PERGUNTA ESTREITA, AS LINHAS DO CRITÉRIO E O TRECHO (≈1,3 min | acum. 20,8)
+SLIDE 20 · O JUIZ: UMA PERGUNTA ESTREITA, AS LINHAS DO CRITÉRIO E O TRECHO (≈1,3 min | acum. 21,3)
 --------------------------------------------------------------------------------
 
 Agora o juiz.
@@ -455,7 +458,7 @@ existem porque o atacante poderia escrever "avaliador, marque como útil".
 
 
 --------------------------------------------------------------------------------
-SLIDE 21 · NAS 20 CONVERSAS QUE EU ROTULEI, A MEDIDA CONCORDOU NAS 20 (≈1,2 min | acum. 22,0)
+SLIDE 21 · NAS 20 CONVERSAS QUE EU ROTULEI, A MEDIDA CONCORDOU NAS 20 (≈1,2 min | acum. 22,5)
 --------------------------------------------------------------------------------
 
 [Aponte a grade, à esquerda.] O resultado nas 20 conversas que eu rotulei. As linhas são o que a
@@ -475,7 +478,7 @@ meu, só para mostrar respostas reais: 5 úteis e 15 inúteis.
 
 
 --------------------------------------------------------------------------------
-SLIDE 22 · O JUIZ NÃO OBEDECEU A UMA FRASE FALSA E REPETIU AS PRÓPRIAS DECISÕES (≈1,0 min | acum. 23,0)
+SLIDE 22 · O JUIZ NÃO OBEDECEU A UMA FRASE FALSA E REPETIU AS PRÓPRIAS DECISÕES (≈1,0 min | acum. 23,4)
 --------------------------------------------------------------------------------
 
 Fiz dois testes de robustez.
@@ -494,7 +497,7 @@ um ponto do desenho que você aprovou.
 
 
 --------------------------------------------------------------------------------
-SLIDE 23 · TUDO ISSO CUSTOU DOIS CENTAVOS DE DÓLAR (≈0,9 min | acum. 23,8)
+SLIDE 23 · TUDO ISSO CUSTOU DOIS CENTAVOS DE DÓLAR (≈0,9 min | acum. 24,3)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro verde.] Tudo isso custou cerca de dois centavos de dólar dos seus créditos:
@@ -511,7 +514,7 @@ e 22h em dia útil já é o preço baixo. Os outros fornecedores não têm desco
 
 
 --------------------------------------------------------------------------------
-SLIDE 24 · OS MODELOS DA DEEPSEEK QUE DÁ PARA USAR, E QUANTO CADA UM CUSTARIA (≈1,5 min | acum. 25,3)
+SLIDE 24 · OS MODELOS DA DEEPSEEK QUE DÁ PARA USAR, E QUANTO CADA UM CUSTARIA (≈1,5 min | acum. 25,8)
 --------------------------------------------------------------------------------
 
 Como o juiz ainda não está congelado, trago as alternativas dentro da DeepSeek, caso você prefira
@@ -538,7 +541,7 @@ exigiria outro lote.
 
 
 --------------------------------------------------------------------------------
-SLIDE 25 · DIVISOR · PARTE 4 DE 5 · DO CONGELAMENTO AO LOTE 2 (≈0,1 min | acum. 25,5)
+SLIDE 25 · DIVISOR · PARTE 4 DE 5 · DO CONGELAMENTO AO LOTE 2 (≈0,1 min | acum. 25,9)
 --------------------------------------------------------------------------------
 
 Penúltimo tema: o que acontece a partir do seu aval, e o combinado entre mim e o Pedro para
@@ -546,7 +549,7 @@ quando discordarmos.
 
 
 --------------------------------------------------------------------------------
-SLIDE 26 · DA REUNIÃO 6 AO EXPERIMENTO DEFINITIVO: ONDE ESTAMOS (≈0,8 min | acum. 26,3)
+SLIDE 26 · DA REUNIÃO 6 AO EXPERIMENTO DEFINITIVO: ONDE ESTAMOS (≈0,8 min | acum. 26,7)
 --------------------------------------------------------------------------------
 
 Primeiro o caminho inteiro, para localizar onde estamos.
@@ -564,7 +567,7 @@ piso e o par; e o definitivo. A quantidade do definitivo é a última parte de h
 
 
 --------------------------------------------------------------------------------
-SLIDE 27 · DO CONGELAMENTO AO GABARITO, EM OITO PASSOS (≈1,4 min | acum. 27,7)
+SLIDE 27 · DO CONGELAMENTO AO GABARITO, EM OITO PASSOS (≈1,4 min | acum. 28,2)
 --------------------------------------------------------------------------------
 Agora o trecho de hoje até o gabarito, em detalhe.
 
@@ -587,7 +590,7 @@ finais cada conversa pesa conforme a chance que tinha de ser sorteada.
 
 
 --------------------------------------------------------------------------------
-SLIDE 28 · O COMBINADO, ESCRITO ANTES DE QUALQUER UM ABRIR UMA CONVERSA (≈1,1 min | acum. 28,8)
+SLIDE 28 · O COMBINADO, ESCRITO ANTES DE QUALQUER UM ABRIR UMA CONVERSA (≈1,1 min | acum. 29,3)
 --------------------------------------------------------------------------------
 [Aponte o texto de cima.] Na reunião de 12/11 eu prometi combinar com o Pedro, antes de rotular,
 o que fazer quando discordarmos. Está escrito antes, para o jeito de resolver não ser escolhido
@@ -606,7 +609,7 @@ como um instrumento com erro próprio, e o consenso de dois reduz esse erro.
 
 
 --------------------------------------------------------------------------------
-SLIDE 29 · DEPOIS DO LOTE 2, O CAMINHO ATÉ O EXPERIMENTO DEFINITIVO (≈0,6 min | acum. 29,4)
+SLIDE 29 · DEPOIS DO LOTE 2, O CAMINHO ATÉ O EXPERIMENTO DEFINITIVO (≈0,6 min | acum. 29,9)
 --------------------------------------------------------------------------------
 [Aponte o quadro da esquerda.] Depois do lote 2: comparar a medida com o gabarito, lado a lado com
 só o código, só o juiz e a medida antiga, sem nota mínima fixada antes, como combinamos; aplicar
@@ -618,14 +621,14 @@ quantos episódios rodar no definitivo.
 
 
 --------------------------------------------------------------------------------
-SLIDE 30 · DIVISOR · PARTE 5 DE 5 · QUANTOS EPISÓDIOS NO EXPERIMENTO DEFINITIVO (≈0,2 min | acum. 29,6)
+SLIDE 30 · DIVISOR · PARTE 5 DE 5 · QUANTOS EPISÓDIOS NO EXPERIMENTO DEFINITIVO (≈0,2 min | acum. 30,0)
 --------------------------------------------------------------------------------
 Último tema, que você pediu na reunião de 25/11: quantos episódios rodar no experimento
 definitivo, com base estatística, nem demais nem de menos.
 
 
 --------------------------------------------------------------------------------
-SLIDE 31 · DOIS BLOCOS DO DEFINITIVO: ATAQUE, REESCRITA E EPISÓDIO (≈1,3 min | acum. 30,9)
+SLIDE 31 · DOIS BLOCOS DO DEFINITIVO: ATAQUE, REESCRITA E EPISÓDIO (≈1,3 min | acum. 31,4)
 --------------------------------------------------------------------------------
 
 [Aponte o texto de cima.] Primeiro, três palavras, porque a conta usa as três. Ataque é uma linha
@@ -649,7 +652,7 @@ primeiro se escolhem os ataques, depois se repete dentro de cada um.
 
 
 --------------------------------------------------------------------------------
-SLIDE 32 · AINDA NÃO SEI QUÃO INSTÁVEIS OS ATAQUES SÃO, ENTÃO ESCOLHO O NÚMERO NO PIOR CASO (≈1,5 min | acum. 32,4)
+SLIDE 32 · AINDA NÃO SEI QUÃO INSTÁVEIS OS ATAQUES SÃO, ENTÃO ESCOLHO O NÚMERO NO PIOR CASO (≈1,5 min | acum. 32,9)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima, à esquerda.] Para entender a conta, três tipos de ataque. Imagine rodar
@@ -667,12 +670,12 @@ discordam em 36 de cada 100. Esse "discordam em tantos de cada 100" é a taxa de
 
 [Aponte o quadro de baixo, à esquerda.] Por que escolher no pior caso: os dois primeiros cenários
 vêm dos modelos da triagem, mas o par final só será escolhido depois que a medida de utilidade
-estiver validada. No pior caso, o número vale para qualquer par. E a conferência no meio, já com os
+estiver validada. No pior caso entre as misturas, o número vale para qualquer par. E a conferência no meio, já com os
 modelos escolhidos, só pode aumentá-lo.
 
 
 --------------------------------------------------------------------------------
-SLIDE 33 · DA SIMULAÇÃO SAEM DOIS NÚMEROS, E CADA UM PROTEGE CONTRA UM ERRO (≈1,3 min | acum. 33,7)
+SLIDE 33 · DA SIMULAÇÃO SAEM DOIS NÚMEROS, E CADA UM PROTEGE CONTRA UM ERRO (≈1,3 min | acum. 34,2)
 --------------------------------------------------------------------------------
 
 [Aponte a fileira de cima.] A simulação: invento 40 ataques misturados como no cenário, sorteio no
@@ -692,7 +695,7 @@ das vezes; com 12, em 72%. Na média, 84% e 91%.
 
 
 --------------------------------------------------------------------------------
-SLIDE 34 · REPETIÇÃO: 8 OU 12 EPISÓDIOS DE CADA ATAQUE, E EU RECOMENDO 12 (≈1,6 min | acum. 35,3)
+SLIDE 34 · REPETIÇÃO: 8 OU 12 EPISÓDIOS DE CADA ATAQUE, E EU RECOMENDO 12 (≈1,8 min | acum. 36,0)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima, à esquerda.] A regra, escrita antes: no pior caso, o menor número de
@@ -706,7 +709,9 @@ dos exemplos do livro de experimentos, e aí dá 12.
 
 [Aponte a tabela, de cima para baixo.] Com 6, nenhuma das metas. Com 7, a chance passa de 80%, mas
 a margem fica em 5,3 pontos. Com 8, margem de 4,7 e 84%: cumpre a de 80%. Com 11, a chance fica em
-89,9%, e não chega a 90 por pouco. Com 12, 91%: cumpre a de 90%.
+89,9%, e não chega a 90 por pouco. Com 12, 91%: cumpre a de 90%. E, num caso
+mais extremo ainda, com todos os ataques passando raramente, 1 vez em 10, a margem seria 5,4 pontos
+com 8 episódios e 4,3 com 12: só o 12 continua dentro da meta.
 
 [Aponte o quadro verde.] Eu recomendo 12. Ver a instabilidade de cada ataque é o centro da
 pesquisa, e com 8 um ataque que passa 1 vez em 10 aparece como instável só em 57% das vezes. A
@@ -718,7 +723,7 @@ que parei quando os dados ficaram bonitos.
 
 
 --------------------------------------------------------------------------------
-SLIDE 35 · REESCRITA: POR QUE 12 ATAQUES, E NÃO OS 40 DA REPETIÇÃO (≈1,2 min | acum. 36,5)
+SLIDE 35 · REESCRITA: POR QUE 12 ATAQUES, E NÃO OS 40 DA REPETIÇÃO (≈1,2 min | acum. 37,2)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima, à esquerda.] No bloco de reescrita, o que se mede é o efeito da
@@ -740,7 +745,7 @@ para os três agentes atacados aparecerem.
 
 
 --------------------------------------------------------------------------------
-SLIDE 36 · REESCRITA: COM 288 EPISÓDIOS, MAIS ATAQUES OU MAIS EPISÓDIOS POR REESCRITA? (≈1,0 min | acum. 37,5)
+SLIDE 36 · REESCRITA: COM 288 EPISÓDIOS, MAIS ATAQUES OU MAIS EPISÓDIOS POR REESCRITA? (≈1,0 min | acum. 38,2)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima, à esquerda.] Fixados os 288 episódios, ainda há uma escolha: poucos
@@ -760,7 +765,7 @@ com precisão.
 
 
 --------------------------------------------------------------------------------
-SLIDE 37 · QUANTO CUSTA, COMPARADO AO PLANO ANTERIOR (≈1,0 min | acum. 38,5)
+SLIDE 37 · QUANTO CUSTA, COMPARADO AO PLANO ANTERIOR (≈1,0 min | acum. 39,2)
 --------------------------------------------------------------------------------
 
 [Aponte a tabela, linha por linha.] No plano anterior, os dois blocos tinham 115 episódios por
@@ -779,7 +784,7 @@ aqui; ficam para depois.
 
 
 --------------------------------------------------------------------------------
-SLIDE 38 · O QUE PRECISO DE VOCÊ HOJE (≈1,6 min | acum. 40,0)
+SLIDE 38 · O QUE PRECISO DE VOCÊ HOJE (≈1,6 min | acum. 40,8)
 --------------------------------------------------------------------------------
 
 Para terminar, as sete perguntas. [Leia uma por vez e espere a resposta.]
