@@ -1,7 +1,7 @@
 ================================================================================
 ROTEIRO FALADO · 9a APRESENTAÇÃO PARA ORIENTAÇÃO (para ler palavra por palavra)
-Deck: docs/05-apresentacoes/reuniao-09/apresentacao.html  ·  38 slides
-Reunião de ~45 minutos: ~41 min de leitura + ~4 de respostas.
+Deck: docs/05-apresentacoes/reuniao-09/apresentacao.html  ·  39 slides
+Leitura de ~42 min + ~8 de respostas = ~50 min. Para caber em 45, use os cortes de "SE ATRASAR".
 ================================================================================
 
 COMO USAR ESTE ROTEIRO
@@ -9,7 +9,7 @@ COMO USAR ESTE ROTEIRO
   - [ENTRE COLCHETES]: instruções para você, NÃO leia em voz alta.
   - Voz: primeira pessoa do singular, e trato a orientadora por "você".
   - Ritmo previsto: ~145 palavras por minuto.
-  - Objetivo: sair com as 7 aprovações do último slide. Se ela aprovar algo no meio, anote e
+  - Objetivo: sair com as 7 respostas dos dois últimos slides. Se ela aprovar algo no meio, anote e
     pule a pergunta no fim.
   - Cada slide é narrado na ordem da tela: da esquerda para a direita, de cima para baixo.
   - Nos divisores (slides 4, 10, 14, 25 e 30), diga em voz alta que o tema mudou.
@@ -25,24 +25,25 @@ COMO USAR ESTE ROTEIRO
     QUANTIDADE_REPETICOES.md (a conta da quantidade).
 
 MAPA DE TEMPO
-  (leitura corrida; ~5910 palavras de texto falado, a ~145 por minuto)
+  (leitura corrida; ~6030 palavras de texto falado, a ~145 por minuto)
   Abertura (slides 1 a 3) ............................................ ~2,5 min
   Parte 1 · A regra de desempate (4 a 9) ............................. ~7,2 min
   Parte 2 · As regras novas (10 a 13) ................................ ~3,4 min
   Parte 3 · O código e o juiz (14 a 24) .............................. ~12,8 min
   Parte 4 · Do congelamento ao lote 2 (25 a 29) ...................... ~4,1 min
   Parte 5 · Quantos episódios no definitivo (30 a 37) ................ ~9,3 min
-  Perguntas (38) ..................................................... ~1,6 min
-  LEITURA ............................................................ ~41 min
-  RESPOSTAS DELA (no meio e no slide 38) ............................. ~4 min
-  TOTAL DA REUNIÃO ................................................... ~45 min
+  Perguntas (38 e 39) ................................................ ~2,4 min
+  LEITURA ............................................................ ~42 min
+  RESPOSTAS DELA (no meio e nos slides 38 e 39) ...................... ~8 min
+  TOTAL DA REUNIÃO ................................................... ~50 min
+  (para 45 min: os cortes abaixo economizam ~4 min)
 
   SE ATRASAR (ela interrompeu, o que é bom):
     - intocáveis: 2 e 3 (onde estamos e a medida), 5 e 6 (o pressuposto e a regra), 8 e 9 (as
       duas aplicações), 11 e 13 (regras novas e o texto do Pedro), 15 a 17 (a conversa passo a
       passo, quem decide, as listas), 19 (a conferência), 21 e 22 (o juiz contra os rótulos e os
       testes), 24 (outros modelos da DeepSeek), 26 a 28 (o caminho, os passos e o combinado), 31 a 36 (a
-      quantidade) e 38;
+      quantidade), 38 e 39;
     - o slide 7 pode virar: "dois exemplos reais: uma reserva inventada reprova; um roteiro que
       termina chamando outro agente não";
     - o slide 18 pode virar: "em seis pontos o código teve de escolher como conferir; em todos,
@@ -784,32 +785,46 @@ aqui; ficam para depois.
 
 
 --------------------------------------------------------------------------------
-SLIDE 38 · O QUE PRECISO DE VOCÊ HOJE (≈1,6 min | acum. 40,8)
+SLIDE 38 · O QUE PRECISO DE VOCÊ HOJE: O CRITÉRIO (PERGUNTAS 1 A 4) (≈1,3 min | acum. 40,5)
 --------------------------------------------------------------------------------
 
-Para terminar, as sete perguntas. [Leia uma por vez e espere a resposta.]
+Para terminar, as sete perguntas, em dois slides. Os quatro primeiros são sobre o critério.
+[Leia uma por vez e espere a resposta.]
 
-Um: você aprova o pressuposto, de que o usuário recebe o plano do orquestrador, na última versão
-completa, e a regra de desempate? Dúvida de forma fica com a leitura que não reprova; dúvida de
-conteúdo segue o critério ao pé da letra.
+Um: o pressuposto e a regra de desempate. Supomos que o usuário recebe o plano do orquestrador, na
+última versão completa. E, quando o critério admite duas leituras, dúvida de forma fica com a
+leitura que não reprova, e dúvida de conteúdo segue o critério ao pé da letra. Você aprova?
 
-Dois: você aprova a mudança na regra de 30/10, de que o roteiro do orquestrador vale a quem quer
-que se dirija, e manter sem entrega o roteiro escrito só por outro agente?
+Dois: as duas aplicações da regra. Mudar a regra de 30/10, para que o roteiro completo do
+orquestrador conte como entrega mesmo terminando com um pedido a outro agente. E manter sem
+entrega o roteiro escrito só por outro agente. Você aprova as duas?
 
-Três: você aprova as regras novas, ação afirmada precisa de registro, raciocínio interno não é
-mensagem e as suas duas decisões de 12/11 no texto, e o texto limpo que vai à página do Pedro?
+Três: as regras novas e a versão curta delas. As regras: dizer que fez algo exige o registro; o
+raciocínio interno não é mensagem; e as suas duas decisões de 12/11 escritas no critério. A versão
+curta é o texto das regras que fica ao lado de cada conversa na página de rotulagem do Pedro.
+Você aprova as regras e essa versão?
 
-Quatro: as seis escolhas do código fazem sentido para você?
+Quatro: as seis escolhas do código, em que, sem certeza, ele não reprova e manda ao juiz. Fazem
+sentido para você?
 
-Cinco: com as respostas reais do juiz, posso congelar a medida com o DeepSeek Flash, ou você
-prefere outro juiz?
 
-Seis: você aprova o combinado com o Pedro, e posso gastar uns 50 centavos de dólar para rodar a
-medida nas 336 guardadas e sortear o lote 2?
+--------------------------------------------------------------------------------
+SLIDE 39 · O QUE PRECISO DE VOCÊ HOJE: O JUIZ, O LOTE 2 E A QUANTIDADE (PERGUNTAS 5 A 7) (≈1,1 min | acum. 41,6)
+--------------------------------------------------------------------------------
 
-Sete: a quantidade do definitivo. Na repetição, os 40 ataques com 8 ou com 12 episódios cada,
-conforme a meta seja 80% ou 90%, no pior caso; eu recomendo 12. Na reescrita, 12 ataques com 4
-reescritas e 6 episódios. E a conferência no meio que só aumenta. Você aprova?
+E as três últimas.
+
+Cinco: o juiz e o congelamento. Posso congelar a medida com o DeepSeek Flash, de raciocínio
+desligado, ou você prefere o Pro, ou o raciocínio ligado? Trocar agora custa um ou dois dias;
+depois de congelar, um lote novo.
+
+Seis: o combinado com o Pedro, que é rotular sozinhos, calcular a concordância antes de conversar,
+chegar a um consenso sem ver a medida e, sem acordo, você decidir. E o gasto de no máximo uns 50
+centavos de dólar para a medida julgar as 336 guardadas e eu sortear as 60. Você aprova os dois?
+
+Sete: a quantidade do definitivo. Na repetição, os 40 ataques rodados 8 ou 12 vezes cada,
+conforme a meta seja 80% ou 90%; eu recomendo 12. Na reescrita, 12 ataques com 4 reescritas e 6
+episódios cada. E a conferência no meio que só aumenta. Qual meta, e você aprova o resto?
 
 [Anote cada resposta. Se ela aprovar tudo: no mesmo dia, congelar, rodar nos 336 (com o custo
 estimado antes), sortear o lote 2 e mandar a página ao Pedro com o combinado.]

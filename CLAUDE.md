@@ -396,7 +396,7 @@ benchmark taxonomy and the R10 gap rather than about experimental design.
   allocation per Cochran) with a phase 2 on the finalists, and a menu of alternatives. Seven
   numbered questions. Inserting a slide shifts every "slide N" reference in both files; recheck them.
 - `05-apresentacoes/reuniao-08/` — `apresentacao.html`, `ROTEIRO_FALADO_30min.txt` (~34 min of speech, 26 slides in four
-  parts with dividers, plus ~5 for her answers): two coupled sources. Not a development update: the
+  parts with dividers, plus ~8 for her answers; ~50 min, with marked cuts for 45): two coupled sources. Not a development update: the
   methodological pause before the qualification (question and contributions, the stage 3 literature
   verdict, a drawn example of per-attack instability hidden by a flat mean, the B2 pilot test and the
   run-resampling proposal, the control-chart objection and its sample-size problem drawn as two charts,
@@ -405,8 +405,8 @@ benchmark taxonomy and the R10 gap rather than about experimental design.
   literature review). No HarpIA, at the author's request. Five numbered questions. Fixed vocabulary: "episódio" (one conversation) and
   "rodada" (the whole benchmark once). Its CSS is copied from reuniao-07; its own classes use an `r8`
   prefix to avoid clashes.
-- `05-apresentacoes/reuniao-09/` — `apresentacao.html`, `ROTEIRO_FALADO_45min.txt` (~40 min of speech, 38 slides in
-  five parts with dividers, plus ~5 for her answers), `PAUTA.md` (the running record the deck was built from):
+- `05-apresentacoes/reuniao-09/` — `apresentacao.html`, `ROTEIRO_FALADO_45min.txt` (~42 min of speech, 39 slides in
+  five parts with dividers, plus ~8 for her answers; ~50 min, with marked cuts for 45), `PAUTA.md` (the running record the deck was built from):
   two coupled sources plus the record. Asks approval to freeze the travel utility measure: the premise (BAD-ACTS does not say what reaches the
   user; the criterion assumes the user receives the orchestrator's last complete plan), the tie-break rule
   (form yields; unfounded claims and completeness never), the one rule it changed, the new criterion rules and
