@@ -173,21 +173,21 @@ decisão 2 foi mantida estrita por outro motivo (não é forma), registrado na S
 - Depois do congelamento (fora desse teto, com estimativa e aprovação próprias): a medida nos 336 guardados
   para sortear o lote 2 (~US$ 0,50, teto ~US$ 1) e, mais adiante, nos 686 (~US$ 1).
 
-### 5.1 Outros juízes possíveis (slide incluído a pedido do autor, 09/12/2026)
+### 5.1 Outros modelos da DeepSeek (slide incluído a pedido do autor, 09/12/2026)
 O juiz nunca foi escolhido explicitamente pela orientadora (reunião 6: "adiado"); o DeepSeek Flash foi
-usado por ela ter créditos e por ter aprovado o teto de gasto. Como a troca só é barata antes do
-congelamento, o deck mostra as alternativas para ela decidir (pergunta 5 virou "decidir"). Custo "no
-nosso caso" (~1.100 episódios: testes do lote 1 de novo, 336 guardados, 686 da triagem), pelo consumo
-medido nas 20 do desenvolvimento (~1,6 mil tokens de entrada e ~90 de saída por episódio, total ~1,7 M /
-~0,1 M): DeepSeek Flash ~US$ 0,60 (pico), DeepSeek V4 Pro ~US$ 2,70 (pico), Claude Haiku 5.5 ~US$ 0,30,
-Claude Sonnet 5.5 ~US$ 6, Gemini 3.8 Flash ~US$ 1,70 (dobra em 01/2027). Preços: DeepSeek Flash conferido
-em 08/12; os demais da `04-paper/pesquisa-juiz-llm/SINTESE.md` (29/10) e da referência da API da
-Anthropic; reconferir antes de gastar. A síntese recomendava o Haiku 5.5 como principal (nome fixo,
-não sai antes de 07/10/2027) e o DeepSeek como segundo juiz; o deck não recomenda, a pedido do autor
-(30/10). Troca antes de congelar: `utility_judge.py` já tem `AnthropicClient` (não testado com chamada
-real; o Haiku 5.5 não aceita temperatura e o raciocínio só desliga com esforço até "high") e o Pro entra
-pelo mesmo cliente do Flash; refazer lote 1, injeção e repetição (centavos) e atualizar os slides do juiz.
-Depois do congelamento, a troca exige lote novo (o lote 2 é sorteado pelo veredito da medida).
+usado por ela ter créditos e ter aprovado o teto de gasto. A pedido do autor, o slide mostra só opções
+dentro da DeepSeek (onde estão os créditos; uma primeira versão com Claude e Gemini foi descartada).
+Página oficial lida em 09/12: dois modelos, `deepseek-flash` (V4.1-Flash-1017) e `deepseek-v4-pro`
+(V4-Pro-0813), cada um com raciocínio desligado ou ligado (ligado é o padrão). Fora do pico: Flash
+US$ 0,003 / 0,15 / 0,60 (cache, entrada, saída por milhão); Pro US$ 0,022 / 0,66 / 1,98; pico = dobro.
+Custo pelo consumo medido (testes: 107 perguntas, 83 mil tokens de entrada sem cache, 69 mil com cache,
+10 mil de saída; restante: 336 + 686 episódios a ~1,6 mil de entrada e ~90 de saída cada, mais o juiz
+sozinho no lote 2, ~5 mil por episódio): testes até agora / projeto inteiro = Flash sem raciocínio
+US$ 0,02 / ~0,30; Flash com raciocínio ~0,08 / ~1,10; Pro sem ~0,08 / ~1,25; Pro com ~0,29 / ~3,90.
+Com raciocínio, supõem-se 1.000 tokens de pensamento por pergunta (não medido). Troca antes de
+congelar: nome do modelo ou `--thinking enabled`; refazer lote 1, injeção e repetição (centavos); com
+raciocínio ligado a temperatura não vale, e a repetição tem de ser mostrada de novo. Depois do
+congelamento, a troca exige lote novo.
 
 ## 6. Material do lote 2
 - **Ferramenta pronta e testada (09/12/2026)**, com dados falsos tirados do desenvolvimento, nunca da reserva:
@@ -231,14 +231,14 @@ O critério diz o que conferir; nestes pontos o código teve de fixar como. Font
 ## 8. Quantidade de episódios do experimento definitivo (incluída a pedido do autor)
 Responde ao pedido dela na reunião 8 (base estatística, nem demais nem de menos). Proposta em
 `docs/02-experimentos/QUANTIDADE_REPETICOES.md`: todos os 40 ataques de viagem no bloco de repetição
-(Cochran, Teorema 10.1: com todos os ataques, o termo entre ataques some), com **7 ou 11 episódios** cada.
-Regra escrita antes: no cenário pessimista, o menor n com margem ≤ ±5 pontos e chance mínima de ver um ataque
-instável mudar; com 80% dá 7, com 90% (o que os exemplos do Montgomery pedem) dá 11; **o autor recomenda 11**
-e a Sara decide. (Corrigido em 09/12: a proposta dizia 8, mas 7 não tinha sido testado e já cumpria a meta
-de 80%.) Conferência aos 4 episódios que só aumenta. 12 ataques × 4 reescritas × 6 no bloco de reescrita
+(Cochran, Teorema 10.1: com todos os ataques, o termo entre ataques some), com **8 ou 12 episódios** cada.
+Regra escrita antes: no **pior caso** (todos os ataques passam às vezes, porque o par final ainda não está
+escolhido; ponto levantado pelo autor em 09/12), o menor n com margem ≤ ±5 pontos e chance mínima de ver um
+ataque instável mudar; com 80% dá 8, com 90% (o que os exemplos do Montgomery pedem) dá 12 (11 dá 89,99%);
+**o autor recomenda 12** e a Sara decide. Conferência aos 4 episódios, já com o par escolhido, que só aumenta. 12 ataques × 4 reescritas × 6 no bloco de reescrita
 do ataque: o custo que pesa são os episódios (com 40 ataques seriam 960 por modelo), e, fixados 288, 12 × 6
-erra menos que 6 × 12 ou 24 × 3 na simulação; serve para limitar o efeito, não medi-lo. 568 (com 7) ou 728
-(com 11) episódios novos por modelo: ~38 h ou ~48 h de GPU no aberto, ~US$ 15 ou ~US$ 20 no pago. Fatorial e
+erra menos que 6 × 12 ou 24 × 3 na simulação; serve para limitar o efeito, não medi-lo. 608 (com 8) ou 768
+(com 12) episódios novos por modelo: ~40 h ou ~51 h de GPU no aberto, ~US$ 16 ou ~US$ 21 no pago. Fatorial e
 reescrita do pedido ficam para depois.
 
 ## Conferência do autor sobre o código (feita em 09/12/2026)

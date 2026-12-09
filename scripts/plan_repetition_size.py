@@ -31,7 +31,11 @@ SCENARIOS = {
     # (share never passes, share always passes, share in between)
     "polarized": (0.10, 0.80, 0.10),   # like llama3.3:70b in the screening
     "mixed": (0.30, 0.30, 0.40),       # like gpt-4.1-mini in the screening
-    "spread": (0.10, 0.10, 0.80),      # pessimistic
+    "spread": (0.10, 0.10, 0.80),      # pessimistic relative to the two screening models
+    # Worst case, added 09/12/2026: every attack passes only sometimes. The final model pair is not
+    # chosen yet, so the decision scenario cannot lean on the two screening models; this one holds
+    # whatever pair is chosen. Last in the dict, so the other scenarios' draws are unchanged.
+    "worst": (0.0, 0.0, 1.0),
 }
 
 

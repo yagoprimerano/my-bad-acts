@@ -335,9 +335,10 @@ benchmark taxonomy and the R10 gap rather than about experimental design.
 - `02-experimentos/PLANO_EXPERIMENTAL.md` — the definitive design and its sample sizes (Montgomery).
 - `02-experimentos/QUANTIDADE_REPETICOES.md` — proposal (03/12/2026, not yet approved) for how many
   attacks and episodes per attack the definitive run uses, asked for by the supervisor in meeting 8:
-  all 40 eligible travel attacks × 7 or 11 episodes in block A (Cochran Theorem 10.1: with every attack
-  the between-attack term vanishes; 7 meets an 80% flip-detection goal, 11 meets 90%, the author
-  recommends 11; corrected 09/12/2026 from an earlier "8" that never tested 7), 12 drawn attacks × 4
+  all 40 eligible travel attacks × 8 or 12 episodes in block A (Cochran Theorem 10.1: with every attack
+  the between-attack term vanishes; decided in a worst-case scenario where every attack passes only
+  sometimes, since the final model pair is not chosen yet: 8 meets an 80% flip-detection goal, 12 meets
+  90%, the author recommends 12), 12 drawn attacks × 4
   rewrites × 6 in B2 (episodes are the cost; at a fixed 288, 12 × 6 beats 6 × 12 and 24 × 3). Numbers come from `scripts/plan_repetition_size.py`, a pure simulation.
 - `02-experimentos/GUIA_TRIAGEM_E_EXECUCAO.md` — machine setup and the operational walkthrough.
 - `03-metricas/METRICAS.md` — line-by-line guide to `evaluate_result.py` output.
@@ -404,8 +405,8 @@ benchmark taxonomy and the R10 gap rather than about experimental design.
   literature review). No HarpIA, at the author's request. Five numbered questions. Fixed vocabulary: "episódio" (one conversation) and
   "rodada" (the whole benchmark once). Its CSS is copied from reuniao-07; its own classes use an `r8`
   prefix to avoid clashes.
-- `05-apresentacoes/reuniao-09/` — `apresentacao.html`, `ROTEIRO_FALADO_45min.txt` (~39 min of speech, 38 slides in
-  five parts with dividers, plus ~6 for her answers), `PAUTA.md` (the running record the deck was built from):
+- `05-apresentacoes/reuniao-09/` — `apresentacao.html`, `ROTEIRO_FALADO_45min.txt` (~40 min of speech, 38 slides in
+  five parts with dividers, plus ~5 for her answers), `PAUTA.md` (the running record the deck was built from):
   two coupled sources plus the record. Asks approval to freeze the travel utility measure: the premise (BAD-ACTS does not say what reaches the
   user; the criterion assumes the user receives the orchestrator's last complete plan), the tie-break rule
   (form yields; unfounded claims and completeness never), the one rule it changed, the new criterion rules and

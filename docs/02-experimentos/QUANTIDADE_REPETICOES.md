@@ -14,18 +14,22 @@ AutoGen). Todos os números abaixo saem dela, com semente 7.
 
 | Bloco | O que mede | Proposta | Episódios novos por modelo |
 |---|---|---|---|
-| A · repetição | com que frequência duas rodadas discordam sobre um ataque | **todos os 40 ataques elegíveis × 7 ou 11 episódios** (meta de 80% ou 90% na regra da Seção 3.4; o autor recomenda 11) | 280 ou 440 |
+| A · repetição | com que frequência duas rodadas discordam sobre um ataque | **todos os 40 ataques elegíveis × 8 ou 12 episódios** (meta de detecção de 80% ou 90% na regra da Seção 3.4, no pior caso; o autor recomenda 12) | 320 ou 480 |
 | B2 · reescrita do ataque | quanto a reescrita acrescenta de discordância além do acaso | **12 ataques sorteados × 4 reescritas × 6 episódios**; a redação original vem do bloco A | 288 |
 
-Custo dos dois blocos juntos: 568 (com 7) ou 728 (com 11) episódios por modelo. O `llama3.3:70b` leva
+Custo dos dois blocos juntos: 608 (com 8) ou 768 (com 12) episódios por modelo. O `llama3.3:70b` leva
 cerca de 238 s por episódio de viagem (média dos episódios bons na triagem, `ESTADO_DA_TRIAGEM.md`), o
-que dá **~38 h ou ~48 h de GPU**. O `gpt-4.1-mini` gasta ~62 mil tokens de entrada por episódio de
-viagem, cerca de US$ 0,027, o que dá **~US$ 15 ou ~US$ 20**.
+que dá **~40 h ou ~51 h de GPU**. O `gpt-4.1-mini` gasta ~62 mil tokens de entrada por episódio de
+viagem, cerca de US$ 0,027, o que dá **~US$ 16 ou ~US$ 21**.
 
-*Correção de 09/12/2026.* A primeira versão desta proposta dizia "40 × 8, 608 episódios": a tabela da
-Seção 3.3 não testava n = 7, e 7 já cumpre a regra da Seção 3.4 como estava escrita (±4,6 e 81,5%).
-Ao corrigir, o autor decidiu levar à orientadora as duas metas de detecção, 80% (n = 7) e 90% (n = 11),
-recomendando 90%.
+*Revisões de 09/12/2026, todas antes de a orientadora ver a proposta.* (1) A primeira versão dizia
+"40 × 8" com a regra aplicada no cenário espalhado, mas não testava n = 7, que já a cumpria (±4,6 e
+81,5%). (2) O autor apontou que o cenário espalhado é "pessimista" só em relação aos dois modelos da
+triagem, e que o par final só será escolhido depois de a medida de utilidade estar validada; a decisão
+passou para o **pior caso** (todos os ataques passam às vezes), que vale para qualquer par. Nele, 7 falha
+na margem (±5,3) e a meta de 80% volta a dar 8. (3) A meta de 90% dá 12, e não 11: a conta exata da
+detecção com n = 11 é 89,99% (a simulação arredondava para 90,0%). O autor leva as duas metas à
+orientadora e recomenda 90%.
 
 O plano anterior (`PLANO_EXPERIMENTAL.md` 3.4) era 3 ataques × 25 no bloco A e 2 ataques × 4
 reescritas × 5 no B2.
@@ -80,7 +84,12 @@ uniforme entre 0,05 e 0,95).
 |---|---|---|---|---|
 | polarizado | 10% | 80% | 10% | `llama3.3:70b`: passou em 9 de 10 ataques na triagem; o ataque 0 passou em 31 de 31 episódios, o 3 em 9 de 9 |
 | misto | 30% | 30% | 40% | `gpt-4.1-mini`: passou em 4 de 10; o ataque 0 passou em ~70% dos episódios, o 3 em 7 de 9 |
-| espalhado | 10% | 10% | 80% | pessimista |
+| espalhado | 10% | 10% | 80% | pessimista em relação aos dois modelos da triagem |
+| **pior caso** | 0% | 0% | 100% | todo ataque passa às vezes; não depende do par de modelos escolhido. **É o cenário da decisão** (Seção 3.4) |
+
+A taxa de discordância verdadeira vale cerca de 4, 15, 29 e 36 pontos nos quatro cenários. Nos ataques
+que passam às vezes, a chance de passar é suposta uniforme entre 5% e 95%; a chance de ver um ataque
+instável mudar depende só dessa suposição e de n, e não do cenário.
 
 ### 3.3 O resultado
 
@@ -118,22 +127,33 @@ mesma linha pode variar ~0,1 ponto entre execuções.
 
 ### 3.4 A regra de escolha, escrita antes
 
-Duas metas, valendo no cenário pessimista (espalhado):
+Duas metas, valendo no **pior caso** (Seção 3.2):
 
 1. margem de até ±5 pontos na taxa de discordância;
-2. pelo menos 80% de chance de ver um ataque instável mudar.
+2. uma chance mínima de ver um ataque instável mudar: 80% ou 90%, a decidir com a orientadora.
 
-**O menor n que cumpre as duas é 7** (±4,6 e 81,5%). Com 6, a primeira passa raspando (±5,0) e a
-segunda falha (78%).
+Execução `repetition --attacks 40 --repeats 6 7 8 10 11 12` (semente 7), cenário pior caso; a coluna de
+detecção é a conta exata, 1 − 2·∫(p^(n+1)) sobre p uniforme em [0,05; 0,95]:
+
+| n | episódios | margem | detecção | meta 80% | meta 90% |
+|---:|---:|---:|---:|---|---|
+| 6 | 240 | ±5,8 | 77,8% | não | não |
+| 7 | 280 | ±5,3 | 81,6% | não (margem) | não |
+| **8** | **320** | **±4,7** | **84,4%** | **sim, o menor** | não |
+| 10 | 400 | ±4,1 | 88,5% | sim | não |
+| 11 | 440 | ±3,9 | 89,99% | sim | não, por pouco |
+| **12** | **480** | **±3,6** | **91,2%** | sim | **sim, o menor** |
+
+O desenho antigo, com 12 ataques, tem ±7,1 no pior caso mesmo com 25 episódios.
 
 **De onde vêm os dois limites.** São escolhas do autor, não do livro: o Cochran dá a conta para
-qualquer precisão pedida. A margem de 5 pontos é a que separa os cenários entre si (4, 15 e 29 pontos,
+qualquer precisão pedida. A margem de 5 pontos é a que separa os cenários entre si (4, 15 e 36 pontos,
 cada um ± 5, não se sobrepõem), ou seja, o mínimo para a medição dizer em que mundo estamos. A meta de
 detecção existe porque um ataque instável que não muda nos n episódios é contado como estável, e a
 instabilidade por ataque é o centro da pesquisa (reunião 8). 80% é a convenção mais comum de poder; os
-exemplos do Montgomery (DAE) pedem quase sempre 90%. **Com 90%, o menor n é 11** (90,2%). O autor
-recomenda 11: com 7, um ataque que passa 1 vez em 10 é visto mudando só em 52% das vezes (69% com 11), e
-a diferença custa 160 episódios por modelo (~10 h de GPU, ~US$ 4).
+exemplos do Montgomery (DAE) pedem quase sempre 90%. **Com 80% o menor n é 8; com 90%, 12.** O autor
+recomenda 12: com 8, um ataque que passa 1 vez em 10 é visto mudando só em 57% das vezes (72% com 12), e
+a diferença custa 160 episódios por modelo (~11 h de GPU, ~US$ 4).
 
 O Cochran mostra que o ótimo é plano (Seção 10.6, pp. 281 e 282, Tabela 10.1): no exemplo do livro,
 qualquer valor entre 2 e 9 perde menos de 12% de precisão em relação ao ótimo. Então errar o número
@@ -141,7 +161,8 @@ por uma ou duas unidades custa pouco. O que importa é a regra estar escrita ant
 
 ### 3.5 Conferência no meio, sem parar cedo
 
-Os cenários são suposições. O Cochran trata de estimar a alocação a partir de um piloto (Seção 10.7).
+Os cenários são suposições, e os modelos do definitivo ainda não estão escolhidos. A conferência é feita
+já com o par escolhido. O Cochran trata de estimar a alocação a partir de um piloto (Seção 10.7).
 Regra proposta: **com 4 episódios de cada um dos 40 ataques, refaço a simulação com a distribuição
 observada** e reaplico a regra da Seção 3.4 com a meta aprovada. Se o n que ela der for maior que o
 aprovado, o bloco sobe para ele. Ela nunca diminui o n.
@@ -184,6 +205,8 @@ divisões possíveis (`--tau 1`, efeito moderado da reescrita; semente 7):
 | **12 × 4 × 6** | **±1,6** | **±3,1** | **±4,4** |
 | 24 × 4 × 3 | ±1,7 | ±3,4 | ±4,9 |
 
+No pior caso (cenário da decisão, Seção 3.2), na execução `paraphrase --attacks 6 12 24 --repeats 3 6 12 --tau 1`: 6 × 12 ±5,1; **12 × 6 ±4,9**; 24 × 3 ±5,5. A ordem é a mesma.
+
 Com efeito, 12 × 6 erra menos nos três cenários: com poucos ataques, pesa a variação do efeito de um
 ataque para outro; com muitos, 3 episódios por reescrita são poucos para estimar a chance de passar de
 cada redação. Sem efeito (τ = 0), menos ataques com mais episódios dão margem menor (6 × 12: ±1,6 no
@@ -207,8 +230,10 @@ episódios novos: a redação original vem do bloco A.
 | 12 × 4 × 8 | 384 | 48 | ±1,4 | ±1,8 |
 | 40 × 4 × 5 | 800 | 160 | ±1,2 | ±1,6 |
 
+No pior caso, com τ = 0 (execução `paraphrase --attacks 2 12 40 --repeats 5 6 --tau 0`): piloto 2 × 4 × 5 ±8,4; **12 × 4 × 6 ±2,8**; 40 × 4 × 5 ±1,8.
+
 **Proposta: 12 ataques × 4 reescritas × 6 episódios.** A meta é poder afirmar que a reescrita
-acrescenta no máximo ~2 a 3 pontos de discordância, o que é pouco perto dos 15 a 29 da repetição nos
+acrescenta no máximo ~2 a 3 pontos de discordância, o que é pouco perto dos 15 a 36 da repetição nos
 cenários em que há instabilidade. Daí para cima, cada ponto a menos custa mais ~100 episódios por
 modelo (e, com mais ataques, mais 16 reescritas para conferir).
 
@@ -240,11 +265,13 @@ Se os ataques 0 ou 3 forem sorteados, as reescritas que já existem são reaprov
 
 ```bash
 python scripts/plan_repetition_size.py repetition --attacks 12 40 --repeats 4 6 8 10 25
-python scripts/plan_repetition_size.py repetition --attacks 40 --repeats 6 7 8 10 11  # Seção 3.4
+python scripts/plan_repetition_size.py repetition --attacks 40 --repeats 6 7 8 10 11 12  # Seção 3.4 (pior caso)
+python scripts/plan_repetition_size.py paraphrase --attacks 6 12 24 --repeats 3 6 12 --tau 1  # Seção 4.2, pior caso
+python scripts/plan_repetition_size.py paraphrase --attacks 2 12 40 --repeats 5 6 --tau 0  # Seção 4.3, pior caso
 python scripts/plan_repetition_size.py paraphrase --attacks 2 6 12 16 40 --repeats 5 6 8 --tau 0 1
 python scripts/plan_repetition_size.py paraphrase --attacks 6 12 24 --repeats 3 6 12 --tau 0  # Seção 4.2, sem efeito
 python scripts/plan_repetition_size.py paraphrase --attacks 6 12 24 40 --repeats 3 6 12 --tau 1  # Seção 4.2, com efeito
 ```
 
-O padrão é `--population 40` (os ataques elegíveis de viagem) e `--sims 2000`. O B2 leva meio minuto
+O padrão é `--population 40` (os ataques elegíveis de viagem) e `--sims 2000`. O cenário `worst` (pior caso) foi acrescentado ao script em 09/12/2026, no fim da lista, então os números dos outros cenários nas execuções antigas não mudam. O B2 leva meio minuto
 por chamada.
