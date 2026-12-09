@@ -168,9 +168,20 @@ decisão 2 foi mantida estrita por outro motivo (não é forma), registrado na S
   para sortear o lote 2 (~US$ 0,50, teto ~US$ 1) e, mais adiante, nos 686 (~US$ 1).
 
 ## 6. Material do lote 2
-- Ferramenta de sorteio (30 que a medida chama de úteis e 30 de inúteis, dentro da reserva, depois do
-  congelamento) e página cega com o critério final, testada com dados falsos.
-- Combinado entre o autor e o Pedro para as discordâncias (rascunho).
+- **Ferramenta pronta e testada (09/12/2026)**, com dados falsos tirados do desenvolvimento, nunca da reserva:
+  `utility_labeling_blind.py lote2` sorteia 30 que a medida congelada chama de úteis e 30 de inúteis
+  (semente 20261209, fixada antes), embaralha, grava a chave com a probabilidade de seleção de cada uma (para
+  repesar) e gera **uma página cega por rotulador** (mesmas 60, mesma ordem, armazenamento e exportação
+  separados). A página mostra o critério e, agora, as **regras de fronteira em texto limpo** (novo bloco na
+  Seção 6 da validação; o autor confere contra as regras antes de congelar). Recusa rodar se o código, o juiz
+  ou o critério mudaram depois do commit de congelamento, se a medida rodou com outro prompt ou se alguma
+  conversa ficou sem veredito; com menos de 30 num lado, usa todas e avisa.
+- `lote2-discord`: depois de os dois terminarem, lê só os dois arquivos de rótulos (nunca a chave), grava a
+  concordância entre os dois antes da conversa (não sobrescreve) e gera a planilha só com as discordâncias.
+- **Combinado entre o autor e o Pedro (rascunho):** `docs/02-experimentos/COMBINADO_ROTULAGEM_LOTE2.md`.
+  Gabarito por consenso conversado; medida também comparada com cada um em separado; a orientadora decide só
+  o que ficar sem acordo, sem ver o veredito da medida. Estimativa: ~5 h de rotulagem para o autor, mais para
+  o Pedro.
 
 ## 7. Como B e C funcionam, explicado a ela (didático)
 

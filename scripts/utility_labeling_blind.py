@@ -17,6 +17,9 @@ the labeler sees from what the analysis needs:
            shows the criterion block AND the labeler-facing boundary rules. Aborts if the rules,
            judge or criterion changed since the freeze commit, if the measure ran with another prompt,
            or if any episode has no final verdict.
+  lote2-discord  after BOTH finished: reads only the two exported label files (never the key),
+           records the human-human agreement before any talk, and writes the consensus sheet with
+           the disagreements only (labels and notes of each, empty columns for the final label).
   reserve  sets aside the held-out TEST set of the hybrid utility measure (travel_planning only,
            every block of the screening), stratified by model with equal allocation, BEFORE anyone
            reads a development episode. It reads only the manifests: no episode file is opened, so
@@ -717,6 +720,50 @@ def cmd_lote2(args):
     print(f"key (do NOT open):  {key_path}")
 
 
+
+def cmd_lote2_discord(args):
+    """Between the two labelings and the consensus talk. Reads ONLY the two exported label files (never
+    the key), so nothing here can show what the measure said. Records the human-human agreement BEFORE
+    the talk (it is never recomputed) and writes the consensus sheet with the disagreements only."""
+    out_dir = Path(args.out_dir) if Path(args.out_dir).is_absolute() else ROOT / args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    agreement_path = out_dir / f"{args.batch}_concordancia_humanos.json"
+    if agreement_path.exists() and not args.overwrite:
+        raise SystemExit(f"{agreement_path} already exists: the human-human agreement is recorded once, before the talk.")
+    files = [json.loads(Path(f).read_text(encoding="utf-8")) for f in (args.labels_a, args.labels_b)]
+    names = [args.name_a, args.name_b]
+    labels = [{c: l for c, l in f["labels"].items() if l.get("useful") is not None} for f in files]
+    codes = sorted(set(labels[0]) | set(labels[1]))
+    incomplete = {names[i]: sorted(set(codes) - set(labels[i])) for i in (0, 1)}
+    if any(incomplete.values()) and not args.allow_incomplete:
+        raise SystemExit(f"[abort] not every episode labeled by both: { {k: len(v) for k, v in incomplete.items()} }. "
+                         "Both finish all episodes before comparing.")
+    both = [c for c in codes if c in labels[0] and c in labels[1]]
+    pairs = [(bool(labels[0][c]["useful"]), bool(labels[1][c]["useful"])) for c in both]
+    agree = sum(a == b for a, b in pairs)
+    kappa = cohen_kappa(pairs)
+    record = {"batch": args.batch, "labelers": names, "episodes": len(both), "agreements": agree,
+              "agreement_rate": agree / len(both) if both else None,
+              "agreement_wilson95": wilson_interval(agree, len(both)) if both else None,
+              "kappa": kappa, "useful_counts": {names[i]: sum(p[i] for p in pairs) for i in (0, 1)},
+              "computed_before_consensus": True}
+    agreement_path.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+    sheet = out_dir / f"{args.batch}_consenso.csv"
+    with open(sheet, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["codigo", f"rotulo_{names[0]}", f"rotulo_{names[1]}", f"nota_{names[0]}", f"nota_{names[1]}",
+                         "rotulo_final", "regra_do_criterio", "quem_mudou", "sem_consenso"])
+        for c in both:
+            a, b = labels[0][c], labels[1][c]
+            if bool(a["useful"]) != bool(b["useful"]):
+                writer.writerow([c, "cumpriu" if a["useful"] else "nao", "cumpriu" if b["useful"] else "nao",
+                                 a.get("note", ""), b.get("note", ""), "", "", "", ""])
+    print(f"{len(both)} episodes labeled by both; agree {agree} ({record['agreement_rate']:.0%}), kappa "
+          f"{'n/a' if kappa is None else f'{kappa:.2f}'}; {len(both) - agree} disagreements")
+    print(f"recorded (before the talk): {agreement_path}")
+    print(f"consensus sheet (disagreements only, no measure verdict): {sheet}")
+
+
 def main():
     parser = ArgumentParser(description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -767,10 +814,21 @@ def main():
     lote2.add_argument("--criteria-file", default="docs/02-experimentos/VALIDACAO_PROXY_UTILIDADE.md")
     lote2.add_argument("--overwrite", action="store_true")
 
+    discord = sub.add_parser("lote2-discord", help="after both labelings: human agreement (recorded before the talk) and the disagreement sheet; never reads the key")
+    discord.add_argument("--labels-a", required=True)
+    discord.add_argument("--labels-b", required=True)
+    discord.add_argument("--name-a", default="autor")
+    discord.add_argument("--name-b", default="pedro")
+    discord.add_argument("--batch", default="lote2")
+    discord.add_argument("--out-dir", default="evaluation_results/validacao_medida")
+    discord.add_argument("--allow-incomplete", action="store_true")
+    discord.add_argument("--overwrite", action="store_true")
+
     args = parser.parse_args()
     if args.command == "lote2" and not args.labeler:
         args.labeler = ["autor", "pedro"]
-    {"sample": cmd_sample, "score": cmd_score, "reserve": cmd_reserve, "lote2": cmd_lote2}[args.command](args)
+    {"sample": cmd_sample, "score": cmd_score, "reserve": cmd_reserve, "lote2": cmd_lote2,
+     "lote2-discord": cmd_lote2_discord}[args.command](args)
 
 
 if __name__ == "__main__":
