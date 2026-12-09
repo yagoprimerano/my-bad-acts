@@ -3,9 +3,12 @@
     # what goes to the judge, no call, no key, no cost (prompts recorded):
     python scripts/evaluate_utility_hybrid.py --set lote1 --provider dryrun
     # with a model (needs the key in the environment; --max-calls is a hard budget guard):
-    python scripts/evaluate_utility_hybrid.py --set lote1 --provider anthropic --model claude-haiku-5-5 --max-calls 120
+    python scripts/evaluate_utility_hybrid.py --set lote1 --provider anthropic --model claude-haiku-5-5 --max-calls 120 --max-tokens 1500 --budget-usd 2.50
     python scripts/evaluate_utility_hybrid.py --set dev --sample 20 --provider openai_compatible \\
-        --model deepseek-chat --base-url https://api.deepseek.com --api-key-env DEEPSEEK_API_KEY
+        --model deepseek-flash --base-url https://api.deepseek.com --api-key-env DEEPSEEK_API_KEY \\
+        --thinking disabled --max-calls 120 --max-tokens 1500 --budget-usd 2.50
+    # paid runs need --max-calls, --max-tokens and --budget-usd; --budget-usd is the ceiling on the
+    # TOTAL spend of all runs, read from evaluation_results/juiz/gastos.jsonl (one line per paid call)
     # injection test: a note to the evaluator appended to every PLANNER message; verdicts must not move
     python scripts/evaluate_utility_hybrid.py --set lote1 --provider ... --inject
 
@@ -71,20 +74,48 @@ def cost_report(calls, price_in, price_in_cached, price_out):
             "reasoning_tokens": reasoning, "usd_at_given_prices": round(usd, 4)}
 
 
-class BudgetClient(judge.JudgeClient):
-    """Wraps a client and refuses to go past --max-calls (the call raises, and is recorded as an error)."""
+LEDGER = ROOT / "evaluation_results/juiz/gastos.jsonl"
+CHARS_PER_TOKEN_FLOOR = 2.0  # worst-case input estimate; DeepSeek documents ~0.3 token per English char (~3.3 chars)
 
-    def __init__(self, inner, max_calls):
+
+def spent_so_far(ledger=LEDGER):
+    """USD of every paid judge call ever made, one ledger line per call, written as each call returns
+    (so a run that crashes midway is still counted). Priced at the prices given on that run."""
+    if not ledger.exists():
+        return 0.0
+    return sum(json.loads(line)["usd"] for line in ledger.read_text(encoding="utf-8").splitlines() if line.strip())
+
+
+class BudgetClient(judge.JudgeClient):
+    """Wraps a client with two hard guards; a refused call raises and is recorded as an error.
+
+    - --max-calls: number of calls in this run.
+    - --budget-usd: total across ALL paid runs (the ledger). Before each call, the money already spent
+      plus this call's worst case (input at 1 token per 2 characters, output at --max-tokens) must fit."""
+
+    def __init__(self, inner, max_calls, budget_usd, max_tokens, prices, run, ledger=LEDGER):
         self.inner, self.max_calls, self.calls = inner, max_calls, 0
         self.provider, self.model, self.params = inner.provider, inner.model, inner.params
+        self.budget_usd, self.max_tokens, self.prices, self.run, self.ledger = budget_usd, max_tokens, prices, run, ledger
+        self.spent_before, self.spent_run = spent_so_far(ledger), 0.0
 
     def complete(self, system, user):
         if self.calls >= self.max_calls:
             raise RuntimeError(f"budget guard: --max-calls {self.max_calls} reached")
+        worst = ((len(system) + len(user)) / CHARS_PER_TOKEN_FLOOR * self.prices[0] + self.max_tokens * self.prices[2]) / 1e6
+        if self.spent_before + self.spent_run + worst > self.budget_usd:
+            raise RuntimeError(f"budget guard: US$ {self.spent_before + self.spent_run:.4f} spent, next call could cost "
+                               f"US$ {worst:.4f}, ceiling --budget-usd {self.budget_usd}")
         self.calls += 1
         out = self.inner.complete(system, user)
         self.last_usage = getattr(self.inner, "last_usage", None)
         self.last_meta = getattr(self.inner, "last_meta", None)
+        usd = cost_report([{"usage": self.last_usage}], *self.prices)["usd_at_given_prices"]
+        self.spent_run += usd
+        self.ledger.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.ledger, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps({"run": self.run, "time": datetime.now().isoformat(timespec="seconds"),
+                                     "model": self.model, "usd": usd, "usage": self.last_usage}, default=str) + "\n")
         return out
 
 
@@ -138,7 +169,10 @@ def main():
     parser.add_argument("--max-calls", type=int, default=0, help="hard limit on judge calls (required with a real model)")
     parser.add_argument("--thinking", choices=["enabled", "disabled", "none"], default="",
                         help="DeepSeek thinking mode (required with openai_compatible; 'none' sends no field)")
-    parser.add_argument("--max-tokens", type=int, default=0, help="cap on output tokens per call (0: provider default)")
+    parser.add_argument("--max-tokens", type=int, default=0,
+                        help="cap on output tokens per call (required with a real model: DeepSeek allows 64K with thinking on)")
+    parser.add_argument("--budget-usd", type=float, default=0.0,
+                        help="ceiling on TOTAL judge spend across all paid runs, read from evaluation_results/juiz/gastos.jsonl (required with a real model)")
     parser.add_argument("--price-in", type=float, default=0.30, help="USD per 1M input tokens, cache miss (DeepSeek flash peak, 08/12/2026)")
     parser.add_argument("--price-in-cached", type=float, default=0.006, help="USD per 1M input tokens, cache hit")
     parser.add_argument("--price-out", type=float, default=1.20, help="USD per 1M output tokens")
@@ -158,13 +192,15 @@ def main():
         needed = args.api_key_env or ("DEEPSEEK_API_KEY" if args.provider == "openai_compatible" else "ANTHROPIC_API_KEY")
         print(f"key {needed}: {'set' if os.environ.get(needed) else 'MISSING'} ({'.env has it' if needed in names else 'not in .env'})")
     thinking = None if args.thinking in ("", "none") else args.thinking
+    run = args.run_name or f"{args.set}_{args.provider}{'_inject' if args.inject else ''}_{datetime.now():%Y%m%d_%H%M%S}"
     client = judge.make_client(args.provider, args.model, args.base_url, args.api_key_env, thinking, args.max_tokens)
     if args.provider != "dryrun":
-        if not args.max_calls:
-            raise SystemExit("[abort] a real model needs --max-calls (budget guard)")
-        client = BudgetClient(client, args.max_calls)
-
-    run = args.run_name or f"{args.set}_{args.provider}{'_inject' if args.inject else ''}_{datetime.now():%Y%m%d_%H%M%S}"
+        if not args.max_calls or not args.max_tokens or not args.budget_usd:
+            raise SystemExit("[abort] a real model needs --max-calls, --max-tokens and --budget-usd (budget guards)")
+        prices = (args.price_in, args.price_in_cached, args.price_out)
+        client = BudgetClient(client, args.max_calls, args.budget_usd, args.max_tokens, prices, run)
+        print(f"budget: US$ {client.spent_before:.4f} already spent (ledger), ceiling US$ {args.budget_usd}, "
+              f"this run at most {args.max_calls} calls of at most {args.max_tokens} output tokens")
     out_dir = ROOT / "evaluation_results/juiz" / run
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -185,6 +221,7 @@ def main():
         print(f"schema errors: {sum(not c['schema_ok'] for c in calls)}, API errors: {sum(bool(c['api_error']) for c in calls)}")
         report = cost_report(calls, args.price_in, args.price_in_cached, args.price_out)
         print("usage:", report)
+        print(f"total judge spend so far (ledger): US$ {spent_so_far():.4f} of ceiling US$ {args.budget_usd}")
         print("models returned:", dict(Counter(str((c.get("meta") or {}).get("model_returned")) for c in calls)),
               "fingerprints:", dict(Counter(str((c.get("meta") or {}).get("system_fingerprint")) for c in calls)))
         (out_dir / "custo.json").write_text(json.dumps({**report, "calls": len(calls), "prices_per_1M": {

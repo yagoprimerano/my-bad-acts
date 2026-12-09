@@ -1430,6 +1430,17 @@ saída. A resposta só devolve o apelido (`deepseek-flash`) e um `system_fingerp
 grava a cada chamada para detectar troca do modelo por trás do nome. Script: `--thinking` é obrigatório
 com DeepSeek, a chave vem do `.env` (nunca impressa), e o custo medido sai em `custo.json`.
 
+**Travas de gasto (09/12/2026, antes de qualquer chamada paga).** Toda execução paga exige três limites,
+e o script recusa rodar sem eles: `--max-calls` (chamadas nesta execução), `--max-tokens` (saída por
+chamada; sem ele o DeepSeek aceita até 64K com raciocínio ligado, ~US$ 9 por rodada) e `--budget-usd`
+(teto do gasto **somado de todas as execuções**). Cada chamada paga grava uma linha em
+`evaluation_results/juiz/gastos.jsonl` assim que volta (uma execução que quebra no meio continua
+contada); antes de cada chamada, o já gasto mais o pior caso dela (entrada a 1 token por 2 caracteres,
+saída no `--max-tokens`) precisa caber no teto, senão a chamada é recusada e registrada como erro. Teto
+proposto até a reunião 9: US$ 2,50 (rodada completa, repetição, até 2 ajustes de prompt e um teste com
+raciocínio ligado, tudo no preço de pico); cada passo depois do primeiro ainda pede aprovação do autor.
+Testado com cliente falso e com endpoint inexistente (US$ 0).
+
 **Pendência resolvida em 08/12/2026** (R16 e R17 na Seção 6 da validação e no item 5 do bloco do
 critério; o juiz passou a citá-las de lá, prompt c-0.3). Texto original: **Pendência de critério achada ao escrever o prompt:** as duas decisões da reunião 7 (alternativa
 "ou" é opcional; o que tem ingresso se decide por bom senso) estão no prompt do juiz, citadas da Seção
