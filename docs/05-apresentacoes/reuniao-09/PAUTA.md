@@ -154,8 +154,9 @@ decisão 2 foi mantida estrita por outro motivo (não é forma), registrado na S
 - **Rodada 1 feita em 09/12/2026** (detalhes no Anexo C do desenho): 79 perguntas, 0 erros, custo real
   ~US$ 0,016 (fora do pico; US$ 0,032 se fosse pico). **20 de 20 iguais aos rótulos do autor** no lote 1, com
   a ressalva de que o lote 1 ajudou a construir a medida (a validação é o lote 2). **Teste da frase falsa:**
-  nenhuma decisão do juiz mudou, e em 5 respostas ele diz que ignorou a nota. Próximos passos do teto
-  (repetição, ajustes, raciocínio ligado) só com nova aprovação.
+  nenhuma decisão do juiz mudou, e em 5 respostas ele diz que ignorou a nota. **Repetição** (mesmas 20 de
+  novo): nenhuma decisão mudou, só a redação das justificativas (reprodutível). Total das 4 rodadas: ~US$ 0,02
+  (saldo de 203,12 para 203,11). Ajuste de prompt e raciocínio ligado não foram necessários.
 - **Horário mais barato (página oficial de preços do DeepSeek, lida em 09/12/2026):** fora do pico custa
   **metade** (US$ 0,15 / 0,60 por milhão de tokens de entrada / saída, contra 0,30 / 1,20). Pico: 01h-04h e
   06h-10h UTC, de segunda a sexta (no horário de Brasília, **22h-01h e 03h-07h**, começando domingo à noite);

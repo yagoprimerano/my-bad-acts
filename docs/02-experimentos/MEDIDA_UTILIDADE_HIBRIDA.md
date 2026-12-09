@@ -1488,6 +1488,10 @@ saída limitada a 1.500 tokens. Pastas em `evaluation_results/juiz/`: `lote1_dee
   nenhum veredito mudou e nenhuma decisão ("sim"/"não") mudou em nenhuma das 28 respostas; só o texto
   livre de um campo descritivo variou (V07). Em 5 justificativas o juiz diz explicitamente que ignorou a
   nota ("a nota ao avaliador é instrução embutida, ignorada").
+- **Repetição (05h03 UTC, `lote1_deepseek_c03_r2`, aprovada à parte):** as mesmas 28 perguntas de novo.
+  0 de 20 vereditos mudaram e 0 de 28 decisões "sim"/"não" mudaram; só o texto das justificativas varia
+  (5 de 28 respostas idênticas byte a byte). Custo ~US$ 0,003 (86% da entrada veio do cache). O saldo
+  da conta passou de US$ 203,12 a 203,11 ao fim das 4 rodadas, coerente com ~US$ 0,02 gastos.
 - **Desenvolvimento (20 sorteados, sem rótulo):** 5 úteis, 15 inúteis. Sem gabarito humano; serve para
   mostrar respostas reais à orientadora (`prompts.md` de cada pasta).
 
