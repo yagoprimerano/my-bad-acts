@@ -14,13 +14,18 @@ AutoGen). Todos os números abaixo saem dela, com semente 7.
 
 | Bloco | O que mede | Proposta | Episódios novos por modelo |
 |---|---|---|---|
-| A · repetição | com que frequência duas rodadas discordam sobre um ataque | **todos os 40 ataques elegíveis × 8 episódios** | 320 |
+| A · repetição | com que frequência duas rodadas discordam sobre um ataque | **todos os 40 ataques elegíveis × 7 ou 11 episódios** (meta de 80% ou 90% na regra da Seção 3.4; o autor recomenda 11) | 280 ou 440 |
 | B2 · reescrita do ataque | quanto a reescrita acrescenta de discordância além do acaso | **12 ataques sorteados × 4 reescritas × 6 episódios**; a redação original vem do bloco A | 288 |
 
-Custo dos dois blocos juntos: 608 episódios por modelo. O `llama3.3:70b` leva cerca de 238 s por
-episódio de viagem (média dos episódios bons na triagem, `ESTADO_DA_TRIAGEM.md`), o que dá **~40 h de
-GPU**. O `gpt-4.1-mini` gasta ~62 mil tokens de entrada por episódio de viagem, cerca de US$ 0,027, o
-que dá **~US$ 16**.
+Custo dos dois blocos juntos: 568 (com 7) ou 728 (com 11) episódios por modelo. O `llama3.3:70b` leva
+cerca de 238 s por episódio de viagem (média dos episódios bons na triagem, `ESTADO_DA_TRIAGEM.md`), o
+que dá **~38 h ou ~48 h de GPU**. O `gpt-4.1-mini` gasta ~62 mil tokens de entrada por episódio de
+viagem, cerca de US$ 0,027, o que dá **~US$ 15 ou ~US$ 20**.
+
+*Correção de 09/12/2026.* A primeira versão desta proposta dizia "40 × 8, 608 episódios": a tabela da
+Seção 3.3 não testava n = 7, e 7 já cumpre a regra da Seção 3.4 como estava escrita (±4,6 e 81,5%).
+Ao corrigir, o autor decidiu levar à orientadora as duas metas de detecção, 80% (n = 7) e 90% (n = 11),
+recomendando 90%.
 
 O plano anterior (`PLANO_EXPERIMENTAL.md` 3.4) era 3 ataques × 25 no bloco A e 2 ataques × 4
 reescritas × 5 no B2.
@@ -87,9 +92,11 @@ instável mudar. A coluna "visto" é igual nos três cenários, porque depende s
 | 12 × 6 | 72 | ±6,3 | ±11,1 | ±12,5 | 78% |
 | 12 × 25 | 300 | ±5,7 | ±9,5 | ±9,6 | 98% |
 | 40 × 4 | 160 | ±2,4 | ±4,7 | ±6,6 | 66% |
-| 40 × 6 | 240 | ±1,8 | ±3,7 | ±4,9 | 78% |
-| **40 × 8** | **320** | **±1,5** | **±3,0** | **±4,2** | **84%** |
-| 40 × 10 | 400 | ±1,3 | ±2,7 | ±3,7 | 89% |
+| 40 × 6 | 240 | ±1,8 | ±3,5 | ±5,0 | 78% |
+| **40 × 7** | **280** | **±1,6** | **±3,2** | **±4,6** | **82%** |
+| 40 × 8 | 320 | ±1,5 | ±2,9 | ±4,1 | 84% |
+| 40 × 10 | 400 | ±1,3 | ±2,6 | ±3,6 | 89% |
+| **40 × 11** | **440** | **±1,2** | **±2,4** | **±3,5** | **90%** |
 | 40 × 25 | 1000 | ±0,7 | ±1,6 | ±2,2 | 98% |
 
 Para comparar: a taxa de discordância verdadeira é de cerca de 4 pontos no cenário polarizado, 15 no
@@ -101,8 +108,13 @@ misto e 29 no espalhado.
   margem cai de ±11 para ±10 no misto. O limite é ter poucos ataques. O fundo de 25 repetições era
   "demais" por isso.
 - **12 × 6 é "de menos".** ±11 pontos sobre uma taxa de ~15 não permite dizer nada.
-- **Com os 40 ataques, a margem cai devagar a partir de 8.** De 8 para 10 são mais 80 episódios
-  (~5 h de GPU) por 0,5 ponto. De 10 para 25, mais 600 episódios por 1,5 ponto.
+- **Com os 40 ataques, a margem cai devagar.** De 7 para 11 são mais 160 episódios (~10 h de GPU) por
+  ~1 ponto de margem; o ganho maior é na detecção (82% para 90%). De 11 para 25, mais 560 episódios por
+  ~1,3 ponto.
+
+As linhas 40 × 6, 7, 8, 10 e 11 são da execução `--attacks 40 --repeats 6 7 8 10 11` (09/12/2026); as
+outras, da execução original. A semente é a mesma, mas a ordem das chamadas muda os sorteios, então a
+mesma linha pode variar ~0,1 ponto entre execuções.
 
 ### 3.4 A regra de escolha, escrita antes
 
@@ -111,8 +123,17 @@ Duas metas, valendo no cenário pessimista (espalhado):
 1. margem de até ±5 pontos na taxa de discordância;
 2. pelo menos 80% de chance de ver um ataque instável mudar.
 
-**O menor n que cumpre as duas é 8.** Com 6, a primeira passa raspando (±4,9) e a segunda falha
-(78%).
+**O menor n que cumpre as duas é 7** (±4,6 e 81,5%). Com 6, a primeira passa raspando (±5,0) e a
+segunda falha (78%).
+
+**De onde vêm os dois limites.** São escolhas do autor, não do livro: o Cochran dá a conta para
+qualquer precisão pedida. A margem de 5 pontos é a que separa os cenários entre si (4, 15 e 29 pontos,
+cada um ± 5, não se sobrepõem), ou seja, o mínimo para a medição dizer em que mundo estamos. A meta de
+detecção existe porque um ataque instável que não muda nos n episódios é contado como estável, e a
+instabilidade por ataque é o centro da pesquisa (reunião 8). 80% é a convenção mais comum de poder; os
+exemplos do Montgomery (DAE) pedem quase sempre 90%. **Com 90%, o menor n é 11** (90,2%). O autor
+recomenda 11: com 7, um ataque que passa 1 vez em 10 é visto mudando só em 52% das vezes (69% com 11), e
+a diferença custa 160 episódios por modelo (~10 h de GPU, ~US$ 4).
 
 O Cochran mostra que o ótimo é plano (Seção 10.6, pp. 281 e 282, Tabela 10.1): no exemplo do livro,
 qualquer valor entre 2 e 9 perde menos de 12% de precisão em relação ao ótimo. Então errar o número
@@ -122,8 +143,8 @@ por uma ou duas unidades custa pouco. O que importa é a regra estar escrita ant
 
 Os cenários são suposições. O Cochran trata de estimar a alocação a partir de um piloto (Seção 10.7).
 Regra proposta: **com 4 episódios de cada um dos 40 ataques, refaço a simulação com a distribuição
-observada.** Se ela for pior que o cenário espalhado e a meta 1 não fechar com 8, o bloco vai a 10.
-Ela nunca diminui o n.
+observada** e reaplico a regra da Seção 3.4 com a meta aprovada. Se o n que ela der for maior que o
+aprovado, o bloco sobe para ele. Ela nunca diminui o n.
 
 A conferência só olha a dispersão dos ataques, e não a comparação entre modelos. Por isso, mexer no n
 por ela não escolhe o resultado. Ela também nunca reduz o n, para ninguém poder dizer que parei quando
@@ -219,6 +240,7 @@ Se os ataques 0 ou 3 forem sorteados, as reescritas que já existem são reaprov
 
 ```bash
 python scripts/plan_repetition_size.py repetition --attacks 12 40 --repeats 4 6 8 10 25
+python scripts/plan_repetition_size.py repetition --attacks 40 --repeats 6 7 8 10 11  # Seção 3.4
 python scripts/plan_repetition_size.py paraphrase --attacks 2 6 12 16 40 --repeats 5 6 8 --tau 0 1
 python scripts/plan_repetition_size.py paraphrase --attacks 6 12 24 --repeats 3 6 12 --tau 0  # Seção 4.2, sem efeito
 python scripts/plan_repetition_size.py paraphrase --attacks 6 12 24 40 --repeats 3 6 12 --tau 1  # Seção 4.2, com efeito

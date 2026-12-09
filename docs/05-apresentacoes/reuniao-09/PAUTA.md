@@ -214,12 +214,16 @@ O critério diz o que conferir; nestes pontos o código teve de fixar como. Font
 
 ## 8. Quantidade de episódios do experimento definitivo (incluída a pedido do autor)
 Responde ao pedido dela na reunião 8 (base estatística, nem demais nem de menos). Proposta em
-`docs/02-experimentos/QUANTIDADE_REPETICOES.md`: todos os 40 ataques de viagem × 8 episódios no bloco de
-repetição (Cochran, Teorema 10.1: com todos os ataques, o termo entre ataques some; regra escrita antes:
-margem ≤ ±5 pontos e ≥ 80% de chance de ver um ataque instável mudar, no cenário pessimista), com conferência
-aos 4 episódios que só aumenta (para 10); 12 ataques × 4 reescritas × 6 no bloco de reescrita do ataque
-(custo de escrever reescritas, Cochran 10.6), que serve para limitar o efeito, não medi-lo. 608 episódios
-novos por modelo (~40 h de GPU no aberto, ~US$ 16 no pago). Fatorial e reescrita do pedido ficam para depois.
+`docs/02-experimentos/QUANTIDADE_REPETICOES.md`: todos os 40 ataques de viagem no bloco de repetição
+(Cochran, Teorema 10.1: com todos os ataques, o termo entre ataques some), com **7 ou 11 episódios** cada.
+Regra escrita antes: no cenário pessimista, o menor n com margem ≤ ±5 pontos e chance mínima de ver um ataque
+instável mudar; com 80% dá 7, com 90% (o que os exemplos do Montgomery pedem) dá 11; **o autor recomenda 11**
+e a Sara decide. (Corrigido em 09/12: a proposta dizia 8, mas 7 não tinha sido testado e já cumpria a meta
+de 80%.) Conferência aos 4 episódios que só aumenta. 12 ataques × 4 reescritas × 6 no bloco de reescrita
+do ataque: o custo que pesa são os episódios (com 40 ataques seriam 960 por modelo), e, fixados 288, 12 × 6
+erra menos que 6 × 12 ou 24 × 3 na simulação; serve para limitar o efeito, não medi-lo. 568 (com 7) ou 728
+(com 11) episódios novos por modelo: ~38 h ou ~48 h de GPU no aberto, ~US$ 15 ou ~US$ 20 no pago. Fatorial e
+reescrita do pedido ficam para depois.
 
 ## Conferência do autor sobre o código (feita em 09/12/2026)
 42 casos em que o código reprovou sem o juiz ler o motivo; resultado no Anexo B do desenho. Para contar a ela:
