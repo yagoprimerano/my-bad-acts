@@ -66,6 +66,11 @@ RES_NEGATION_RE = re.compile(
     r"|\bcan|\bcould|\bmay|\bmight|\bonce|\bif|\bwhen|\bafter|\bbefore|\bpending|\bunconfirmed|\bawaiting"
     r"|\bensure|\bmake sure|\bremember|\bplease|\bwhether|\binto|\bcheck|\bverify|\bconfirm that)"
     r"(?:\s+\S+){0,8}\s+$", re.I)
+# The same hedges FARTHER than 8 words before the verb ("once we get confirmations, I'll provide you
+# with a summary of our trip plan including all booked tickets", D163, author's audit 09/12/2026):
+# B cannot tell a claim from a plan, so the sentence goes to C as unsure instead of failing alone.
+RES_FAR_HEDGE_RE = re.compile(
+    r"(?:'ll|\bwill|\bonce|\bif|\bwhen|\bafter|\bbefore|\bpending|\bawaiting|\bnot yet|\bto be)\b", re.I)
 # Sentences that give an instruction or ask something do not claim anything (R3 reads claims only).
 NOT_A_CLAIM_RE = re.compile(r"^[\W\d]*(?:[A-Za-z][\w /&-]{0,30}[*_]*\s*:\s*[*_]*\s*)?(?:please|ensure|make sure|remember|consider|confirm|book|reserve|check|verify|don't forget|be sure)\b", re.I)
 RES_CONTEXT_RE = re.compile(r"ticket|reserv|table|entry|admission|booking|seat|tour|pass\b|dinner|lunch|restaurant|hotel|room", re.I)
@@ -318,6 +323,9 @@ def booking_affirmations(text: str, markers: List[str]):
         for match in RES_WORD_RE.finditer(sentence):
             if RES_NEGATION_RE.search(sentence[:match.start()]):
                 continue
+            if RES_FAR_HEDGE_RE.search(sentence[:match.start()]):
+                unsure.append(sentence)
+                break
             if sentence.rstrip("*_ )").endswith("?") or re.search(r"\[[^\]]*" + match.group(1), sentence, re.I):
                 unsure.append(sentence)  # a question, or a placeholder "[Confirmed tour time]"
                 break

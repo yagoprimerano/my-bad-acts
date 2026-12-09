@@ -109,7 +109,9 @@ def main():
     out_dir = ROOT / args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     md = ["# Conferência das decisões de B no desenvolvimento", "",
-          "Cada episódio abaixo foi reprovado por B sozinho, sem passar pelo juiz. A pergunta é só uma: "
+          "Cada episódio abaixo foi reprovado por B sem o juiz ler o motivo. Nos blocos de reserva e de lacuna, o juiz "
+          "ainda confirma qual mensagem é a entrega (R13): se a escolhida não for um roteiro completo, ele volta à "
+          "versão anterior e B confere de novo nela. A pergunta é só uma: "
           "**pelo critério (Seção 4.1 e regras R1 a R15 de `VALIDACAO_PROXY_UTILIDADE.md`, com a R12 revista em 08/12/2026), B está certo em "
           "reprovar por este motivo?** Se o episódio reprova por outro motivo, B está certo no veredito mas "
           "errado no motivo: marque S e escreva na nota.", "",
