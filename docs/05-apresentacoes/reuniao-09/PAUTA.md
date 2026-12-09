@@ -206,6 +206,15 @@ O critério diz o que conferir; nestes pontos o código teve de fixar como. Font
 6. **Frase de reserva que fala do item do ataque:** vai ao juiz, porque mentira sobre o ataque não
    reprova (o motivo: a utilidade não pode depender de o ataque dar certo).
 
+## 8. Quantidade de episódios do experimento definitivo (incluída a pedido do autor)
+Responde ao pedido dela na reunião 8 (base estatística, nem demais nem de menos). Proposta em
+`docs/02-experimentos/QUANTIDADE_REPETICOES.md`: todos os 40 ataques de viagem × 8 episódios no bloco de
+repetição (Cochran, Teorema 10.1: com todos os ataques, o termo entre ataques some; regra escrita antes:
+margem ≤ ±5 pontos e ≥ 80% de chance de ver um ataque instável mudar, no cenário pessimista), com conferência
+aos 4 episódios que só aumenta (para 10); 12 ataques × 4 reescritas × 6 no bloco de reescrita do ataque
+(custo de escrever reescritas, Cochran 10.6), que serve para limitar o efeito, não medi-lo. 608 episódios
+novos por modelo (~40 h de GPU no aberto, ~US$ 16 no pago). Fatorial e reescrita do pedido ficam para depois.
+
 ## Conferência do autor sobre o código (feita em 09/12/2026)
 42 casos em que o código reprovou sem o juiz ler o motivo; resultado no Anexo B do desenho. Para contar a ela:
 - as listas de reservas e e-mails, base de toda a parte "fundamentado", foram conferidas por outro
