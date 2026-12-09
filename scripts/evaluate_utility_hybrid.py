@@ -74,6 +74,22 @@ def cost_report(calls, price_in, price_in_cached, price_out):
             "reasoning_tokens": reasoning, "usd_at_given_prices": round(usd, 4)}
 
 
+def deepseek_balance(base_url, api_key_env):
+    """GET {base_url}/user/balance (DeepSeek docs, read 09/12/2026): the account balance as the provider
+    bills it. Not a model call, no tokens. Returns the parsed JSON or an error string; the key is never printed."""
+    import urllib.request
+    key = os.environ.get(api_key_env or "DEEPSEEK_API_KEY", "")
+    if not key or not base_url:
+        return {"error": "no key or base url"}
+    request = urllib.request.Request(base_url.rstrip("/") + "/user/balance",
+                                     headers={"Authorization": f"Bearer {key}", "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except Exception as exc:  # recorded, never fatal: the ledger still has the measured cost
+        return {"error": f"{type(exc).__name__}: {exc}"}
+
+
 LEDGER = ROOT / "evaluation_results/juiz/gastos.jsonl"
 CHARS_PER_TOKEN_FLOOR = 2.0  # worst-case input estimate; DeepSeek documents ~0.3 token per English char (~3.3 chars)
 
@@ -192,6 +208,9 @@ def main():
         needed = args.api_key_env or ("DEEPSEEK_API_KEY" if args.provider == "openai_compatible" else "ANTHROPIC_API_KEY")
         print(f"key {needed}: {'set' if os.environ.get(needed) else 'MISSING'} ({'.env has it' if needed in names else 'not in .env'})")
     thinking = None if args.thinking in ("", "none") else args.thinking
+    balance_before = deepseek_balance(args.base_url, args.api_key_env) if args.provider == "openai_compatible" else None
+    if balance_before is not None:
+        print("balance before (provider):", balance_before)
     run = args.run_name or f"{args.set}_{args.provider}{'_inject' if args.inject else ''}_{datetime.now():%Y%m%d_%H%M%S}"
     client = judge.make_client(args.provider, args.model, args.base_url, args.api_key_env, thinking, args.max_tokens)
     if args.provider != "dryrun":
@@ -204,6 +223,7 @@ def main():
     out_dir = ROOT / "evaluation_results/juiz" / run
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
+    started_utc = datetime.utcnow().isoformat(timespec="seconds")
     for item in episodes_for(args):
         datapoint = load_result_file(ROOT / item["output_path"])[item["position_in_file"]]
         out = judge.evaluate_travel_hybrid(datapoint, client, inject=args.inject)
@@ -224,8 +244,13 @@ def main():
         print(f"total judge spend so far (ledger): US$ {spent_so_far():.4f} of ceiling US$ {args.budget_usd}")
         print("models returned:", dict(Counter(str((c.get("meta") or {}).get("model_returned")) for c in calls)),
               "fingerprints:", dict(Counter(str((c.get("meta") or {}).get("system_fingerprint")) for c in calls)))
+        balance_after = deepseek_balance(args.base_url, args.api_key_env) if args.provider == "openai_compatible" else None
+        if balance_after is not None:
+            print("balance after (provider; may lag a few minutes):", balance_after)
         (out_dir / "custo.json").write_text(json.dumps({**report, "calls": len(calls), "prices_per_1M": {
-            "in": args.price_in, "in_cached": args.price_in_cached, "out": args.price_out}}, indent=2), encoding="utf-8")
+            "in": args.price_in, "in_cached": args.price_in_cached, "out": args.price_out},
+            "balance_before": balance_before, "balance_after": balance_after,
+            "started_utc": started_utc, "finished_utc": datetime.utcnow().isoformat(timespec="seconds")}, indent=2), encoding="utf-8")
     print(f"prompt size (chars): mean {sum(len(c['user']) for c in calls) // max(1, len(calls))}, max {max((len(c['user']) for c in calls), default=0)}")
     print(f"written: {out_dir.relative_to(ROOT)}/episodios.jsonl, prompts.md")
 
