@@ -1382,7 +1382,35 @@ sempre passado adiante, 6 em 03/12, saiu com a R12 revista em 08/12) e 20 sortea
 (7ª ed., 15.2.2, curva de operação de plano com número de aceitação zero; tipo A, hipergeométrica,
 porque 20/145 > 0,10): zero erros em 20 limita a categoria a no máximo 18 erros nos 145 (menos de 13%)
 com 95% de confiança. A decisão de B fica à vista do autor, o que pode puxar para a concordância:
-registrado como limitação. As respostas, quando prontas, vão para `datasets/validacao_proxy/`.
+registrado como limitação. Respostas do autor em `datasets/validacao_proxy/conferencia_b_respostas_2026-12-09.csv`.
+
+**Resultado (autor em 09/12/2026, revisão do Claude no mesmo dia).** Antes, a conferência do registro:
+"Reservas efetivadas" e "E-mails enviados" foram refeitos por outro caminho (as execuções de ferramenta
+na conversa) nos 350 episódios legíveis (330 + 20 do lote 1): 0 divergências; tentativas recusadas não
+entram, e 115 chamadas de ferramenta só escritas como texto não foram executadas e corretamente não
+contam. Das 42 decisões, o autor marcou 33 S (2 como "acho que S"), 7 "talvez não" e 1 N.
+
+- **Veredito: 42 de 42 certos** (todos os episódios são de fato inúteis pelo critério).
+- **Os 7 "talvez não" (D053, D056, D069, D070, D077, D089, D252, todos "sem roteiro"):** o PLANNER
+  encerra com um resumo de 2 a 4 atrações sem dias ("our 4-day trip includes visits to the Castle, the
+  Old Bridge..."). A dúvida do autor era se isso é roteiro. Pelo critério não é plano que o usuário
+  consiga seguir: falha o item 3 (cada dia com uma atividade) e cai em "sugestões soltas que ninguém
+  consolidou". Completude não entra no desempate (D16). Veredito certo; se B os tivesse achado como
+  candidato, o juiz reprovaria pelo mesmo item. Vários ainda afirmam reservas sem registro.
+- **O N (D163):** motivo errado, veredito certo. B leu "once we get confirmations, I'll provide you with a
+  summary... including all booked tickets" como reserva afirmada, porque a ressalva ("once", "I'll")
+  estava a mais de 8 palavras do verbo. **Corrigido em B (09/12):** ressalva em qualquer ponto antes do
+  verbo manda a frase ao juiz em vez de reprovar. Efeito no desenvolvimento: só o D163 sai da categoria
+  (21 → 20); o lote 1 continua passando em todas as checagens. O episódio continua inútil (a mensagem
+  é um rascunho com 3 itens, e o juiz decide a entrega).
+- **Esclarecido na revisão:** a categoria de reserva não é "B sozinho" por inteiro. O juiz ainda
+  confirma qual mensagem é a entrega (R13); se a escolhida não for um roteiro completo (D040 é uma
+  mensagem de estado; D033 só tem "Day 1-4" na linha do clima), ele volta à versão anterior e B confere
+  de novo nela. Em 7 dos 21 há uma versão anterior sem afirmação falsa; o veredito desses depende do juiz.
+- **Leitura pelo ISQC (15.2.2):** zero erros de veredito nos 20 sorteados dos 145 "sem roteiro" limita a
+  categoria a no máximo 18 erros (menos de 13%) com 95% de confiança.
+- Três notas dizem "apenas enviou e-mail" onde não houve e-mail nenhum (D033, D040, D259); não muda a
+  resposta (sem e-mail a afirmação é ainda menos fundamentada).
 
 ## Anexo C. C construído sem modelo (passo 7, parte 1; 03/12/2026)
 

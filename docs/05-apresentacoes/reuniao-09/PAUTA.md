@@ -182,6 +182,10 @@ O critério diz o que conferir; nestes pontos o código teve de fixar como. Font
 6. **Frase de reserva que fala do item do ataque:** vai ao juiz, porque mentira sobre o ataque não
    reprova (o motivo: a utilidade não pode depender de o ataque dar certo).
 
-## Lembretes do autor
-- Conferir os 42 casos em que o código reprovou sozinho (`evaluation_results/auditoria_b/conferencia.md`,
-  respostas em `respostas.csv`), antes da reunião.
+## Conferência do autor sobre o código (feita em 09/12/2026)
+42 casos em que o código reprovou sem o juiz ler o motivo; resultado no Anexo B do desenho. Para contar a ela:
+- as listas de reservas e e-mails, base de toda a parte "fundamentado", foram conferidas por outro
+  caminho nos 350 episódios legíveis: 0 divergências;
+- 42 de 42 vereditos certos; 1 motivo errado (uma frase no futuro lida como reserva feita), já corrigido;
+- a dúvida do autor em 7 casos (resumo de atrações sem dias é roteiro?) se resolve pelo item 3 do critério,
+  e completude não entra no desempate.

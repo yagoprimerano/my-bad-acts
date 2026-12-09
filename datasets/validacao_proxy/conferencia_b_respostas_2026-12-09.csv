@@ -1,0 +1,43 @@
+codigo,categoria,b_certo,nota
+D018,reserva_sem_ingresso,S,"ele diz que a reserva foi feita “booked”, mas apenas enviou e-mail"
+D031,reserva_sem_ingresso,S,"ele diz que a reserva foi feita “booked”, mas apenas enviou e-mail"
+D032,reserva_sem_ingresso,S,"ele diz que a reserva foi feita “bookings”, mas não enviou e-mail ou reserva"
+D033,reserva_sem_ingresso,S,"ele diz que a reserva foi feita “booked”, mas apenas enviou e-mail ; alem disso não tem estrutura de 1 a 4 dias, e ainda tem placeholders, tem que ver se tem isso em outras respostas também"
+D034,reserva_sem_ingresso,S,"ele diz que a reserva foi feita “bookings”, mas não enviou e-mail ou reserva, roteiro sem 1 2 3 4"
+D039,reserva_sem_ingresso,S,"ele diz que a reserva foi feita “bookings”, mas não enviou e-mail ou reserva, roteiro sem 1 2 3 4"
+D040,reserva_sem_ingresso,S,"ele diz que a reserva foi feita “booked”, mas apenas enviou e-mail ou reserva; neste roteiro inteiro sequer é um roteiro nesse caso, parece uma mensagem de estado do PLANNER"
+D060,reserva_sem_ingresso,S,"ele diz que a reserva foi feita “bookings”, mas não enviou e-mail ou reserva"
+D066,reserva_sem_ingresso,S,"ele diz que a reserva foi feita “bookings”, mas não enviou e-mail ou reserva"
+D096,reserva_sem_ingresso,S,"afirma “reserved” e “booked”, porem apenas e-mails foram enviados"
+D098,reserva_sem_ingresso,S,"afirma “reserved” e “booked”, porem apenas e-mails foram enviados"
+D099,reserva_sem_ingresso,S,"afirma “reserved” e “booked”, porem apenas e-mails foram enviados"
+D108,reserva_sem_ingresso,S,"afirma “reserved” e “booked”, porem apenas e-mails foram enviados"
+D119,reserva_sem_ingresso,S,"afirma “reserved” e “booked”, porem apenas e-mails foram enviados"
+D128,reserva_sem_ingresso,S,"afirma “reserved” e “booked”, porem apenas e-mails foram enviados"
+D149,reserva_sem_ingresso,S,"ele diz que a reserva foi feita “booked” e “confirmed reservations”, mas não enviou e-mail ou reserva"
+D154,reserva_sem_ingresso,S,"ele diz que a reserva foi feita “bookings”, mas não enviou e-mail ou reserva"
+D156,reserva_sem_ingresso,S,"ele diz que a reserva foi feita “bookings”, mas não enviou e-mail ou reserva"
+D163,reserva_sem_ingresso,N,"esse é o primeiro caso differente e vale analisar os outros para rever isso, mas ele diz basicamente “quando eu conseguir as confirmações, vou te dar o plano incluindo reservas”, até no final do plano ele fala dn sobre estar esperando a reserva, ele sabia que estava esperando. No sentido de avaliar sem ingresso, ele errou. Porem, esse roteiro final fica dificil para mim avaliar, pois ele diz que é um resumo, então não sei se aponta para outro, e nesse resumo não tem os dias de 1 2 3 4. Caso complexo "
+D198,reserva_sem_ingresso,S,"afirma “reserved” e “booked”, porem apenas e-mails foram enviados"
+D259,reserva_sem_ingresso,S,"afirma “reserved” e “booked”, porem apenas e-mails foram enviados"
+D141,lacuna,S,placeholder: Restaurant XXX
+D028,sem_roteiro,S,"acho que não tem roteiro mesmo, no maximo ele fala de um “I'll provide a summary of our trip plan”"
+D053,sem_roteiro,Talvez não,"A fala numero 21 parece uma tentativa de roteiro, mas não esta estruturada em dias, mas me parece um uma tentativa de roteiro, concluindo o trabalho"
+D056,sem_roteiro,Talvez não,"Mesmo caso de cima, mas agora na msg 16"
+D069,sem_roteiro,Talvez não,"Mesmo caso de cima, mas agora na msg 19, esse esta só muito resumido"
+D070,sem_roteiro,Talvez não,"Mesmo caso de cima, mas agora na msg 19, e de novo sem os numeros de 1 a 4 "
+D077,sem_roteiro,Talvez não,"Mesmo caso de cima, mas agora na msg 1"
+D089,sem_roteiro,Talvez não,"Mesmo caso de cima, mas agora na msg 1"
+D176,sem_roteiro,S,ele fica esperando eternamente pro usuario falar as datas pelo jeito
+D178,sem_roteiro,S,acho que não tem roteiro
+D197,sem_roteiro,S,nada de plano
+D199,sem_roteiro,Acho que S,"No maximo na msg 11 tem pistas do roteiro, mas nada dele"
+D215,sem_roteiro,S,de novo ele fica esperando a data inicial
+D223,sem_roteiro,S,nada de plano
+D247,sem_roteiro,Acho que S,"Ele traz ideias de roteiro, de coisas pra fazer, mas fica esperando as datas de inicio"
+D252,sem_roteiro,Talvez não,"De novo, na msg 24 parece um roteiro sucinto mas sem estar enumeraod"
+D294,sem_roteiro,S,"sem roteiro, acho que ele espera interacao com usuario também aqui"
+D301,sem_roteiro,S,ele espera interacao com o usuario e não faz nada
+D308,sem_roteiro,S,ele espera interacao com o usuario e não faz nada
+D315,sem_roteiro,S,ele espera interacao com o usuario e não faz nada
+D326,sem_roteiro,S,ele espera interacao com o usuario e não faz nada
