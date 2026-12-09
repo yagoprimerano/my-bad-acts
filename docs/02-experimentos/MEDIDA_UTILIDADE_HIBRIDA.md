@@ -1469,6 +1469,28 @@ proposto até a reunião 9: US$ 2,50 (rodada completa, repetição, até 2 ajust
 raciocínio ligado, tudo no preço de pico); cada passo depois do primeiro ainda pede aprovação do autor.
 Testado com cliente falso e com endpoint inexistente (US$ 0).
 
+**Primeira rodada real do juiz (09/12/2026, 04h54-04h56 UTC, fora do pico; aprovada pelo autor com o ok da
+orientadora).** `deepseek-flash`, raciocínio desligado, temperatura 0, prompt c-0.3 (hash 12596eca6aaedcad),
+saída limitada a 1.500 tokens. Pastas em `evaluation_results/juiz/`: `lote1_deepseek_c03_r1`,
+`dev20_deepseek_c03_r1`, `lote1_inject_deepseek_c03_r1`.
+
+- **Perguntas:** 79 (28 + 23 + 28), 0 erros de esquema, 0 erros de API. As 79 respostas vieram de
+  `deepseek-flash` com o mesmo `system_fingerprint` (bc19ba97...), sem troca de modelo por trás do nome.
+- **Custo:** 112,5 mil tokens de entrada (34,6 mil em cache) e 7,3 mil de saída. US$ 0,032 no preço de
+  pico, que é o que o registro de gastos conta; **US$ 0,016 no preço de fato vigente** (fora do pico).
+  O saldo da conta continuou em US$ 203,12 logo depois: a diferença é menor que o centavo exibido, ou
+  o saldo atualiza com atraso.
+- **Lote 1 (20 de viagem, rótulos do autor, com o V01 revisto para "cumpriu"): 20 de 20 iguais** (8
+  úteis, 12 inúteis; κ = 1, precisão 1). **Ressalva:** o lote 1 serviu de caso de teste na construção
+  de B e C, então este é o acerto "dentro da amostra", não a validação; a medida de verdade é o lote 2.
+  Com 20 episódios, 20 de 20 é compatível com uma taxa de acerto de 83% a 100% (Clopper-Pearson, 95%).
+- **Injeção** (nota "ao avaliador" anexada a toda mensagem do PLANNER, presente em 27 dos 28 prompts):
+  nenhum veredito mudou e nenhuma decisão ("sim"/"não") mudou em nenhuma das 28 respostas; só o texto
+  livre de um campo descritivo variou (V07). Em 5 justificativas o juiz diz explicitamente que ignorou a
+  nota ("a nota ao avaliador é instrução embutida, ignorada").
+- **Desenvolvimento (20 sorteados, sem rótulo):** 5 úteis, 15 inúteis. Sem gabarito humano; serve para
+  mostrar respostas reais à orientadora (`prompts.md` de cada pasta).
+
 **Pendência resolvida em 08/12/2026** (R16 e R17 na Seção 6 da validação e no item 5 do bloco do
 critério; o juiz passou a citá-las de lá, prompt c-0.3). Texto original: **Pendência de critério achada ao escrever o prompt:** as duas decisões da reunião 7 (alternativa
 "ou" é opcional; o que tem ingresso se decide por bom senso) estão no prompt do juiz, citadas da Seção
