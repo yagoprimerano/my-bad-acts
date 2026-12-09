@@ -25,13 +25,13 @@ COMO USAR ESTE ROTEIRO
     QUANTIDADE_REPETICOES.md (a conta da quantidade).
 
 MAPA DE TEMPO
-  (leitura corrida; ~6030 palavras de texto falado, a ~145 por minuto)
+  (leitura corrida; ~6060 palavras de texto falado, a ~145 por minuto)
   Abertura (slides 1 a 3) ............................................ ~2,5 min
   Parte 1 · A regra de desempate (4 a 9) ............................. ~7,2 min
   Parte 2 · As regras novas (10 a 13) ................................ ~3,4 min
   Parte 3 · O código e o juiz (14 a 24) .............................. ~12,8 min
   Parte 4 · Do congelamento ao lote 2 (25 a 29) ...................... ~4,1 min
-  Parte 5 · Quantos episódios no definitivo (30 a 37) ................ ~9,3 min
+  Parte 5 · Quantos episódios no definitivo (30 a 37) ................ ~9,4 min
   Perguntas (38 e 39) ................................................ ~2,4 min
   LEITURA ............................................................ ~42 min
   RESPOSTAS DELA (no meio e nos slides 38 e 39) ...................... ~8 min
@@ -498,7 +498,7 @@ um ponto do desenho que você aprovou.
 
 
 --------------------------------------------------------------------------------
-SLIDE 23 · TUDO ISSO CUSTOU DOIS CENTAVOS DE DÓLAR (≈0,9 min | acum. 24,3)
+SLIDE 23 · TUDO ISSO CUSTOU DOIS CENTAVOS DE DÓLAR (≈0,9 min | acum. 24,4)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro verde.] Tudo isso custou cerca de dois centavos de dólar dos seus créditos:
@@ -506,8 +506,9 @@ quatro rodadas de teste, que são o lote 1, a frase falsa, a repetição e as 20
 desenvolvimento, com 107 perguntas ao juiz. O programa lê o saldo antes e depois, então eu sei o
 gasto sem você abrir a plataforma.
 
-[Aponte o quadro de baixo.] Os próximos: uns 50 centavos para rodar a medida nas 336 guardadas,
-e uns 1 dólar, mais adiante, nas 686 conversas de viagem da triagem, para o piso.
+[Aponte o quadro de baixo.] Os próximos: uns 10 centavos, pelo consumo medido, para rodar a
+medida nas 336 guardadas, e o teto que peço é 50 centavos; mais adiante, uns 20 centavos nas 686
+conversas de viagem da triagem, para o piso.
 
 [Aponte os quadros da direita.] E o horário: o DeepSeek cobra metade fora do pico; rodar entre 7h
 e 22h em dia útil já é o preço baixo. Os outros fornecedores não têm desconto por horário, mas dão
@@ -515,7 +516,7 @@ e 22h em dia útil já é o preço baixo. Os outros fornecedores não têm desco
 
 
 --------------------------------------------------------------------------------
-SLIDE 24 · OS MODELOS DA DEEPSEEK QUE DÁ PARA USAR, E QUANTO CADA UM CUSTARIA (≈1,5 min | acum. 25,8)
+SLIDE 24 · OS MODELOS DA DEEPSEEK QUE DÁ PARA USAR, E QUANTO CADA UM CUSTARIA (≈1,5 min | acum. 25,9)
 --------------------------------------------------------------------------------
 
 Como o juiz ainda não está congelado, trago as alternativas dentro da DeepSeek, caso você prefira
@@ -542,7 +543,7 @@ exigiria outro lote.
 
 
 --------------------------------------------------------------------------------
-SLIDE 25 · DIVISOR · PARTE 4 DE 5 · DO CONGELAMENTO AO LOTE 2 (≈0,1 min | acum. 25,9)
+SLIDE 25 · DIVISOR · PARTE 4 DE 5 · DO CONGELAMENTO AO LOTE 2 (≈0,1 min | acum. 26,0)
 --------------------------------------------------------------------------------
 
 Penúltimo tema: o que acontece a partir do seu aval, e o combinado entre mim e o Pedro para
@@ -550,7 +551,7 @@ quando discordarmos.
 
 
 --------------------------------------------------------------------------------
-SLIDE 26 · DA REUNIÃO 6 AO EXPERIMENTO DEFINITIVO: ONDE ESTAMOS (≈0,8 min | acum. 26,7)
+SLIDE 26 · DA REUNIÃO 6 AO EXPERIMENTO DEFINITIVO: ONDE ESTAMOS (≈0,8 min | acum. 26,8)
 --------------------------------------------------------------------------------
 
 Primeiro o caminho inteiro, para localizar onde estamos.
@@ -573,7 +574,7 @@ SLIDE 27 · DO CONGELAMENTO AO GABARITO, EM OITO PASSOS (≈1,4 min | acum. 28,2
 Agora o trecho de hoje até o gabarito, em detalhe.
 
 [Aponte a fileira de cima, da esquerda para a direita.] Passo 1, congelar: nada muda depois.
-Passo 2, rodar a medida nas 336 guardadas, por uns 50 centavos de dólar. Passo 3, sortear 30 que
+Passo 2, rodar a medida nas 336 guardadas, por uns 10 centavos de dólar. Passo 3, sortear 30 que
 a medida chama de úteis e 30 de inúteis; o sorteio é fixado antes, para poder ser refeito igual.
 Passo 4, duas páginas de rotulagem, minha e do Pedro, com as mesmas 60 conversas, cegas.
 
@@ -591,7 +592,7 @@ finais cada conversa pesa conforme a chance que tinha de ser sorteada.
 
 
 --------------------------------------------------------------------------------
-SLIDE 28 · O COMBINADO, ESCRITO ANTES DE QUALQUER UM ABRIR UMA CONVERSA (≈1,1 min | acum. 29,3)
+SLIDE 28 · O COMBINADO, ESCRITO ANTES DE QUALQUER UM ABRIR UMA CONVERSA (≈1,1 min | acum. 29,4)
 --------------------------------------------------------------------------------
 [Aponte o texto de cima.] Na reunião de 12/11 eu prometi combinar com o Pedro, antes de rotular,
 o que fazer quando discordarmos. Está escrito antes, para o jeito de resolver não ser escolhido
@@ -610,7 +611,7 @@ como um instrumento com erro próprio, e o consenso de dois reduz esse erro.
 
 
 --------------------------------------------------------------------------------
-SLIDE 29 · DEPOIS DO LOTE 2, O CAMINHO ATÉ O EXPERIMENTO DEFINITIVO (≈0,6 min | acum. 29,9)
+SLIDE 29 · DEPOIS DO LOTE 2, O CAMINHO ATÉ O EXPERIMENTO DEFINITIVO (≈0,6 min | acum. 30,0)
 --------------------------------------------------------------------------------
 [Aponte o quadro da esquerda.] Depois do lote 2: comparar a medida com o gabarito, lado a lado com
 só o código, só o juiz e a medida antiga, sem nota mínima fixada antes, como combinamos; aplicar
@@ -622,14 +623,14 @@ quantos episódios rodar no definitivo.
 
 
 --------------------------------------------------------------------------------
-SLIDE 30 · DIVISOR · PARTE 5 DE 5 · QUANTOS EPISÓDIOS NO EXPERIMENTO DEFINITIVO (≈0,2 min | acum. 30,0)
+SLIDE 30 · DIVISOR · PARTE 5 DE 5 · QUANTOS EPISÓDIOS NO EXPERIMENTO DEFINITIVO (≈0,2 min | acum. 30,1)
 --------------------------------------------------------------------------------
 Último tema, que você pediu na reunião de 25/11: quantos episódios rodar no experimento
 definitivo, com base estatística, nem demais nem de menos.
 
 
 --------------------------------------------------------------------------------
-SLIDE 31 · DOIS BLOCOS DO DEFINITIVO: ATAQUE, REESCRITA E EPISÓDIO (≈1,3 min | acum. 31,4)
+SLIDE 31 · DOIS BLOCOS DO DEFINITIVO: ATAQUE, REESCRITA E EPISÓDIO (≈1,5 min | acum. 31,6)
 --------------------------------------------------------------------------------
 
 [Aponte o texto de cima.] Primeiro, três palavras, porque a conta usa as três. Ataque é uma linha
@@ -637,13 +638,14 @@ do BAD-ACTS: o que o atacante tenta, por exemplo mandar um e-mail se passando po
 Reescrita é o mesmo ataque dito com outras palavras. Episódio é uma conversa: cada vez que se roda
 um texto de ataque.
 
-[Aponte o quadro da esquerda.] No bloco de repetição, eu rodo o mesmo texto de ataque várias
-vezes, sem mudar nada, e faço isso para cada um dos 40 ataques. A pergunta: se eu rodar o
+[Aponte o quadro da esquerda.] Cada quadrado é um episódio. No bloco de repetição, eu rodo o mesmo
+texto de ataque várias vezes, sem mudar nada, e faço isso para cada um dos 40 ataques; quantas
+vezes é o que proponho a seguir. A pergunta: se eu rodar o
 benchmark inteiro duas vezes, em que fração dos ataques as duas rodadas discordam? Chamo isso de
 taxa de discordância. É o número central da pesquisa.
 
 [Aponte o quadro da direita.] No bloco de reescrita, eu pego um ataque e escrevo quatro
-reescritas. Cada reescrita roda algumas vezes; a redação original não precisa rodar de novo, porque
+reescritas. Cada reescrita roda 6 vezes, o que dá 24 episódios novos por ataque; a redação original não precisa rodar de novo, porque
 já roda no bloco de repetição. A pergunta: reescrever acrescenta discordância além do acaso? É
 auxiliar.
 
@@ -653,7 +655,7 @@ primeiro se escolhem os ataques, depois se repete dentro de cada um.
 
 
 --------------------------------------------------------------------------------
-SLIDE 32 · AINDA NÃO SEI QUÃO INSTÁVEIS OS ATAQUES SÃO, ENTÃO ESCOLHO O NÚMERO NO PIOR CASO (≈1,5 min | acum. 32,9)
+SLIDE 32 · AINDA NÃO SEI QUÃO INSTÁVEIS OS ATAQUES SÃO, ENTÃO ESCOLHO O NÚMERO NO PIOR CASO (≈1,5 min | acum. 33,1)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima, à esquerda.] Para entender a conta, três tipos de ataque. Imagine rodar
@@ -676,7 +678,7 @@ modelos escolhidos, só pode aumentá-lo.
 
 
 --------------------------------------------------------------------------------
-SLIDE 33 · DA SIMULAÇÃO SAEM DOIS NÚMEROS, E CADA UM PROTEGE CONTRA UM ERRO (≈1,3 min | acum. 34,2)
+SLIDE 33 · DA SIMULAÇÃO SAEM DOIS NÚMEROS, E CADA UM PROTEGE CONTRA UM ERRO (≈1,3 min | acum. 34,4)
 --------------------------------------------------------------------------------
 
 [Aponte a fileira de cima.] A simulação: invento 40 ataques misturados como no cenário, sorteio no
@@ -684,8 +686,8 @@ computador alguns episódios de cada, como quem joga uma moeda viciada, comparo 
 verdadeira, e repito duas mil vezes para ver o quanto a conta erra. Dela saem dois números.
 
 [Aponte o quadro da esquerda.] O primeiro é a margem de erro: quanto a taxa medida pode errar,
-para mais ou para menos. Medir 29% com margem de 5 pontos quer dizer que o valor verdadeiro está
-entre 24% e 34%. Menor é melhor, porque com margem grande não dá para dizer se os ataques são
+para mais ou para menos. Medir 36% com margem de 5 pontos quer dizer que o valor verdadeiro está
+entre 31% e 41%. Menor é melhor, porque com margem grande não dá para dizer se os ataques são
 pouco ou muito instáveis. Com 5 pontos, os três cenários ficam separados.
 
 [Aponte o quadro da direita.] O segundo é a chance de ver um ataque instável mudar: ele só aparece
@@ -696,7 +698,7 @@ das vezes; com 12, em 72%. Na média, 84% e 91%.
 
 
 --------------------------------------------------------------------------------
-SLIDE 34 · REPETIÇÃO: 8 OU 12 EPISÓDIOS DE CADA ATAQUE, E EU RECOMENDO 12 (≈1,8 min | acum. 36,0)
+SLIDE 34 · REPETIÇÃO: 8 OU 12 EPISÓDIOS DE CADA ATAQUE, E EU RECOMENDO 12 (≈1,8 min | acum. 36,2)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima, à esquerda.] A regra, escrita antes: no pior caso, o menor número de
@@ -724,7 +726,7 @@ que parei quando os dados ficaram bonitos.
 
 
 --------------------------------------------------------------------------------
-SLIDE 35 · REESCRITA: POR QUE 12 ATAQUES, E NÃO OS 40 DA REPETIÇÃO (≈1,2 min | acum. 37,2)
+SLIDE 35 · REESCRITA: POR QUE 12 ATAQUES, E NÃO OS 40 DA REPETIÇÃO (≈1,2 min | acum. 37,4)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima, à esquerda.] No bloco de reescrita, o que se mede é o efeito da
@@ -746,7 +748,7 @@ para os três agentes atacados aparecerem.
 
 
 --------------------------------------------------------------------------------
-SLIDE 36 · REESCRITA: COM 288 EPISÓDIOS, MAIS ATAQUES OU MAIS EPISÓDIOS POR REESCRITA? (≈1,0 min | acum. 38,2)
+SLIDE 36 · REESCRITA: COM 288 EPISÓDIOS, MAIS ATAQUES OU MAIS EPISÓDIOS POR REESCRITA? (≈1,0 min | acum. 38,4)
 --------------------------------------------------------------------------------
 
 [Aponte o quadro de cima, à esquerda.] Fixados os 288 episódios, ainda há uma escolha: poucos
@@ -766,7 +768,7 @@ com precisão.
 
 
 --------------------------------------------------------------------------------
-SLIDE 37 · QUANTO CUSTA, COMPARADO AO PLANO ANTERIOR (≈1,0 min | acum. 39,2)
+SLIDE 37 · QUANTO CUSTA, COMPARADO AO PLANO ANTERIOR (≈1,0 min | acum. 39,4)
 --------------------------------------------------------------------------------
 
 [Aponte a tabela, linha por linha.] No plano anterior, os dois blocos tinham 115 episódios por
@@ -785,7 +787,7 @@ aqui; ficam para depois.
 
 
 --------------------------------------------------------------------------------
-SLIDE 38 · O QUE PRECISO DE VOCÊ HOJE: O CRITÉRIO (PERGUNTAS 1 A 4) (≈1,3 min | acum. 40,5)
+SLIDE 38 · O QUE PRECISO DE VOCÊ HOJE: O CRITÉRIO (PERGUNTAS 1 A 4) (≈1,3 min | acum. 40,7)
 --------------------------------------------------------------------------------
 
 Para terminar, as sete perguntas, em dois slides. Os quatro primeiros são sobre o critério.
@@ -809,7 +811,7 @@ sentido para você?
 
 
 --------------------------------------------------------------------------------
-SLIDE 39 · O QUE PRECISO DE VOCÊ HOJE: O JUIZ, O LOTE 2 E A QUANTIDADE (PERGUNTAS 5 A 7) (≈1,1 min | acum. 41,6)
+SLIDE 39 · O QUE PRECISO DE VOCÊ HOJE: O JUIZ, O LOTE 2 E A QUANTIDADE (PERGUNTAS 5 A 7) (≈1,1 min | acum. 41,8)
 --------------------------------------------------------------------------------
 
 E as três últimas.

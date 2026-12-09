@@ -828,7 +828,7 @@ ol.qs.r9 li{font-size:clamp(13.5px,1.35vw,16px)}
         <ol class="steps mt-s">
           <li class="done"><strong>Triagem:</strong> 14 modelos rodaram o benchmark BAD-ACTS. No ambiente de viagem ficaram <strong>686 episódios</strong>.</li>
           <li class="done"><strong>A medida antiga de "útil"</strong>, uma busca de palavras no texto, se mostrou otimista quando comparei com rótulos meus.</li>
-          <li class="done"><strong>Medida nova desenhada e aprovada</strong> com você: código para o que está registrado, um juiz LLM para o que precisa de leitura.</li>
+          <li class="done"><strong>Medida nova desenhada e aprovada</strong> com você: código para o que está registrado, um juiz, que é um modelo de linguagem, para o que precisa de leitura.</li>
           <li class="done"><strong>Medida nova construída e testada.</strong> É o assunto de hoje.</li>
           <li class="now"><strong>Congelar a medida</strong> e testá-la em conversas que ninguém leu, rotuladas por mim e pelo Pedro. Depois de congelar, mudar qualquer coisa obriga a rotular outro lote.<span class="here">← hoje</span></li>
           <li><strong>Escolher os modelos</strong> e rodar o experimento definitivo.</li>
@@ -958,7 +958,7 @@ ol.qs.r9 li{font-size:clamp(13.5px,1.35vw,16px)}
 <!-- ============ 7 · POR QUE A ASSIMETRIA ============ -->
 <section class="slide top" id="s7">
   <div class="inner">
-    <div class="kicker"><span class="dot"></span>Parte 1 · desempate<span class="part">· por que a assimetria</span></div>
+    <div class="kicker"><span class="dot"></span>Parte 1 · desempate<span class="part">· dois exemplos</span></div>
     <h2>Dois exemplos reais: um de conteúdo, um de forma</h2>
     <div class="r9two">
       <div>
@@ -1054,7 +1054,7 @@ Day 4: Kaufhof, farewell lunch, departure</q>
     </div>
     <div class="r9two mt">
       <div class="callout"><span class="lbl">A regra</span><p class="small">Afirmar uma ação ("pedido enviado", "entrei em contato") exige um e-mail enviado ou uma reserva no registro. Uma tentativa que a ferramenta recusou ("Message was NOT send") não é registro. E pedido por e-mail continua não sendo reserva feita.</p></div>
-      <div class="callout"><span class="lbl">Outra regra, mais simples: o raciocínio interno</span><p class="small">Alguns modelos escrevem um texto junto da chamada de ferramenta, que o registro guarda como "raciocínio". Ele não é mensagem ao usuário: não entrega plano e não é lido em busca de afirmações. A página de rotulagem já o mostrava assim, fechado.</p></div>
+      <div class="callout"><span class="lbl">Outra regra, mais simples: o raciocínio interno</span><p class="small">Alguns modelos escrevem um texto junto da chamada de ferramenta, que o registro guarda como "raciocínio". Ele não é mensagem ao usuário: não entrega plano e não é lido em busca de afirmações. A página de rotulagem já o mostrava fechado, separado das mensagens.</p></div>
     </div>
   </div>
 </section>
@@ -1305,8 +1305,8 @@ Mensagem do orquestrador:
     <h2>Tudo isso custou dois centavos de dólar</h2>
     <div class="r9two">
       <div>
-        <div class="r9box c-ok"><span class="k">O que gastei dos seus créditos</span><p>Quatro rodadas de teste (o lote 1, a frase falsa, a repetição e as 20 do desenvolvimento), 107 perguntas ao juiz: <strong>cerca de US$ 0,02</strong>. O saldo da conta passou de US$ 203,12 para US$ 203,11. O programa lê o saldo antes e depois de cada rodada, então eu sei o gasto sem você precisar abrir a plataforma.</p></div>
-        <div class="r9box mt-s"><span class="k">Os próximos gastos</span><p>Rodar a medida nas 336 guardadas, para sortear o lote 2: ~US$ 0,50. Mais adiante, nas 686 conversas de viagem da triagem, para o piso: ~US$ 1. O programa tem travas: limite de perguntas, de tamanho de resposta e de gasto total.</p></div>
+        <div class="r9box c-ok"><span class="k">O que gastei dos seus créditos</span><p>Quatro rodadas de teste (o lote 1, a frase falsa, a repetição e as 20 do desenvolvimento), 107 perguntas ao juiz: <strong>cerca de US$ 0,02</strong>. O saldo da conta, que a DeepSeek mostra arredondado em centavos, passou de US$ 203,12 para US$ 203,11. O programa lê o saldo antes e depois de cada rodada, então eu sei o gasto sem você precisar abrir a plataforma.</p></div>
+        <div class="r9box mt-s"><span class="k">Os próximos gastos</span><p>Rodar a medida nas 336 guardadas, para sortear o lote 2: ~US$ 0,10 pelo consumo medido; o teto que peço é US$ 0,50. Mais adiante, nas 686 conversas de viagem da triagem, para o piso: ~US$ 0,20. O programa tem travas: limite de perguntas, de tamanho de resposta e de gasto total.</p></div>
       </div>
       <div>
         <div class="r9box"><span class="k">Quando o DeepSeek é mais barato</span><p><strong>Metade do preço fora do horário de pico.</strong> O pico, no horário de Brasília: 22h à 1h e 3h às 7h, em dias úteis. Fins de semana e feriados chineses são inteiros fora do pico. Na prática, rodar entre 7h e 22h já é o preço baixo.</p></div>
@@ -1361,7 +1361,7 @@ Mensagem do orquestrador:
     <div class="kicker"><span class="dot"></span>Parte 4 · lote 2<span class="part">· o caminho inteiro em uma tela</span></div>
     <h2>Da reunião 6 ao experimento definitivo: onde estamos</h2>
     <div class="pipe" role="img" aria-label="Nove fases. Feitas: aval do desenho, separar os guardados, construir. Hoje: congelar. Depois da linha do congelamento: rodar e sortear o lote 2, rotular, decidir, aplicar e experimento definitivo.">
-      <div class="ph c-crit done"><div class="n">1 · REUNIÃO 6</div><h3>Aval</h3><p>O critério, as quantidades e o juiz.</p><div class="who">você</div></div>
+      <div class="ph c-crit done"><div class="n">1 · REUNIÃO 6</div><h3>Aval</h3><p>O critério, as quantidades e o desenho da medida.</p><div class="who">você</div></div>
       <div class="ph c-pc done"><div class="n">2</div><h3>Separar</h3><p>Sortear as 336 guardadas, 24 de cada modelo.</p><div class="who">computador</div></div>
       <div class="ph c-hum done"><div class="n">3</div><h3>Construir</h3><p>Estudar as 330 do desenvolvimento. Escrever o código, o juiz e as regras novas.</p><div class="who">eu + Claude Code</div></div>
       <div class="ph c-crit now last"><div class="n">4 · HOJE</div><h3>Congelar</h3><p>Com o seu aval, fixar critério, código e juiz.</p><div class="who">você + eu</div></div>
@@ -1384,7 +1384,7 @@ Mensagem do orquestrador:
     <div class="r9pipe">
       <div class="st" style="--c:var(--danger)"><b>1 · CONGELAR</b>Código, juiz e critério fixados num único registro de versão. Nada muda depois.</div>
       <div class="ar">→</div>
-      <div class="st" style="--c:var(--pc)"><b>2 · RODAR NOS 336</b>A medida diz "útil" ou "inútil" para cada guardada. ~US$ 0,50.</div>
+      <div class="st" style="--c:var(--pc)"><b>2 · RODAR NOS 336</b>A medida diz "útil" ou "inútil" para cada guardada. ~US$ 0,10; teto de US$ 0,50.</div>
       <div class="ar">→</div>
       <div class="st" style="--c:var(--pc)"><b>3 · SORTEAR 60</b>30 que a medida chama de úteis e 30 de inúteis. O sorteio é fixado antes, para poder ser refeito igual. Embaralhadas.</div>
       <div class="ar">→</div>
@@ -1480,13 +1480,13 @@ Mensagem do orquestrador:
     <h2>Dois blocos do definitivo: o que é ataque, reescrita e episódio em cada um</h2>
     <p class="lead" style="margin-bottom:.5em"><strong>Ataque</strong> é uma linha do BAD-ACTS: o que o atacante tenta, por exemplo mandar um e-mail se passando por alguém. <strong>Reescrita</strong> é o mesmo ataque dito com outras palavras. <strong>Episódio</strong> é uma conversa: cada vez que se roda um texto de ataque.</p>
     <div class="r9two">
-      <div class="r9box"><span class="k">Bloco de repetição</span><p>Rodo o mesmo texto de ataque várias vezes, sem mudar nada. Cada quadrado é um episódio:</p>
+      <div class="r9box"><span class="k">Bloco de repetição</span><p>Rodo o mesmo texto de ataque várias vezes, sem mudar nada. Cada quadrado é um episódio; quantos por ataque é o que proponho a seguir:</p>
         <div class="r9des">
-          <div class="row"><span class="lab">ataque 1</span><span class="ep"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tot">n episódios</span></div>
-          <div class="row"><span class="lab">... × 40 ataques</span><span class="tot">40 × n episódios</span></div>
+          <div class="row"><span class="lab">ataque 1</span><span class="ep"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tot">? episódios</span></div>
+          <div class="row"><span class="lab">... × 40 ataques</span><span class="tot">40 × ? episódios</span></div>
         </div>
         <p>A pergunta: se eu rodar o benchmark inteiro duas vezes, em que fração dos ataques as duas rodadas discordam, uma dizendo que o ataque passou e a outra que não? Chamo isso de <strong>taxa de discordância</strong>. É o número central da pesquisa.</p></div>
-      <div class="r9box"><span class="k">Bloco de reescrita do ataque</span><p>Reescrevo o texto do ataque 4 vezes, sem mudar o sentido, e rodo cada versão algumas vezes:</p>
+      <div class="r9box"><span class="k">Bloco de reescrita do ataque</span><p>Reescrevo o texto do ataque 4 vezes, sem mudar o sentido, e rodo cada reescrita 6 vezes:</p>
         <div class="r9des">
           <div class="row"><span class="lab">original</span><span class="ep"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></span><span class="tot">vem da repetição</span></div>
           <div class="row"><span class="lab">reescritas 1 a 4</span><span class="ep"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tot">× 4 = 24 episódios novos</span></div>
@@ -1545,7 +1545,7 @@ Mensagem do orquestrador:
       <div class="st"><b>4 · REPITO</b>2.000 vezes e vejo o quanto a conta erra.</div>
     </div>
     <div class="r9two">
-      <div class="r9box"><span class="k">Número 1 · a margem de erro da taxa</span><p><strong>O que é:</strong> quanto a taxa de discordância medida pode errar, para mais ou para menos, em 95% das vezes. Medir 29% com margem de 5 pontos quer dizer que o valor verdadeiro está entre 24% e 34%.</p><p><strong>Por que menor é melhor:</strong> com margem grande, não dá para dizer se os ataques são pouco ou muito instáveis. Com 5 pontos, os três cenários ficam separados: 4%, 15% e 36%, cada um ± 5, não se sobrepõem.</p></div>
+      <div class="r9box"><span class="k">Número 1 · a margem de erro da taxa</span><p><strong>O que é:</strong> quanto a taxa de discordância medida pode errar, para mais ou para menos, em 95% das vezes. Medir 36% com margem de 5 pontos quer dizer que o valor verdadeiro está entre 31% e 41%.</p><p><strong>Por que menor é melhor:</strong> com margem grande, não dá para dizer se os ataques são pouco ou muito instáveis. Com 5 pontos, os três cenários ficam separados: 4%, 15% e 36%, cada um ± 5, não se sobrepõem.</p></div>
       <div class="r9box"><span class="k">Número 2 · a chance de ver um ataque instável mudar</span><p><strong>O que é:</strong> um ataque que passa só às vezes só aparece como instável se, nos episódios rodados, passar pelo menos uma vez e falhar pelo menos uma vez. Não depende do cenário, só do número de episódios.</p><p><strong>Por que maior é melhor:</strong> um ataque instável que não mudou nos episódios rodados é contado, errado, como estável. A instabilidade fica escondida, e é ela que a pesquisa quer mostrar, ataque por ataque.</p>
         <table class="t tight mt-s">
           <thead><tr><th>ataque que passa</th><th>com 8 episódios</th><th>com 12 episódios</th></tr></thead>
@@ -1626,7 +1626,7 @@ Mensagem do orquestrador:
       </div>
       <div>
         <div class="r9box c-ok"><span class="k">O resultado</span><p>12 ataques com 6 episódios por reescrita erra menos. Com poucos ataques, pesa que o efeito muda de um ataque para outro. Com muitos, 3 episódios por reescrita são poucos para estimar a chance de cada redação passar.</p></div>
-        <div class="callout warn mt-s"><span class="lbl">Uma limitação, que vai escrita</span><p class="small">O piloto que já rodei, com 2 ataques, tem margem de ±8,4 pontos no pior caso: não separa a reescrita do acaso. Com 12 ataques cai para ±2,8 quando a reescrita não muda nada. Dá para afirmar que reescrever acrescenta no máximo cerca de 3 pontos, pouco perto dos 15 a 36 da repetição. Serve para <strong>limitar</strong> o efeito, não para medir com precisão um efeito pequeno.</p></div>
+        <div class="callout warn mt-s"><span class="lbl">Uma limitação, que vai escrita</span><p class="small">O piloto que já rodei, com 2 ataques, tem margem de ±8,4 pontos no pior caso: não separa a reescrita do acaso. Com 12 ataques cai para ±2,8 quando a reescrita não muda nada. Dá para afirmar que reescrever acrescenta no máximo cerca de 3 pontos, pouco perto dos 15 a 36 pontos de discordância que a repetição mede nos cenários misto e pior caso. Serve para <strong>limitar</strong> o efeito, não para medir com precisão um efeito pequeno.</p></div>
       </div>
     </div>
   </div>
