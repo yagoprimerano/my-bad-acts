@@ -145,6 +145,14 @@ decisão 2 foi mantida estrita por outro motivo (não é forma), registrado na S
   autor, 08/12/2026).
 - A levar: respostas reais no lote 1 e numa amostra do desenvolvimento, acerto contra os rótulos do lote 1,
   teste de injeção e custo medido.
+- **Teto aprovado pelo autor em 09/12/2026: US$ 2,50 no total até esta reunião** (preço de pico, pior caso):
+  rodada completa com raciocínio desligado (até US$ 0,28), repetição das 20 do lote 1 para ver se o juiz
+  responde igual (até US$ 0,10), até 2 ajustes de prompt (até US$ 0,56) e, só se os ajustes falharem, um
+  teste com raciocínio ligado (até US$ 1,21). Provável: ~US$ 0,15. **Ainda não rodou**: o autor libera o
+  primeiro passo depois do `respostas.csv` e do ok da orientadora para gastar os créditos dela; cada passo
+  seguinte pede nova aprovação. O script recusa passar do teto (`--budget-usd`, soma de todas as execuções).
+- Depois do congelamento (fora desse teto, com estimativa e aprovação próprias): a medida nos 336 guardados
+  para sortear o lote 2 (~US$ 0,50, teto ~US$ 1) e, mais adiante, nos 686 (~US$ 1).
 
 ## 6. Material do lote 2
 - Ferramenta de sorteio (30 que a medida chama de úteis e 30 de inúteis, dentro da reserva, depois do
