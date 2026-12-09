@@ -403,6 +403,14 @@ benchmark taxonomy and the R10 gap rather than about experimental design.
   literature review). No HarpIA, at the author's request. Five numbered questions. Fixed vocabulary: "episódio" (one conversation) and
   "rodada" (the whole benchmark once). Its CSS is copied from reuniao-07; its own classes use an `r8`
   prefix to avoid clashes.
+- `05-apresentacoes/reuniao-09/` — `apresentacao.html`, `ROTEIRO_FALADO_45min.txt` (~37 min of speech, 31 slides in
+  four parts with dividers, plus ~7 for her answers), `PAUTA.md` (the running record the deck was built from):
+  two coupled sources plus the record. Asks approval to freeze the travel utility measure: the tie-break rule
+  (form yields; unfounded claims and completeness never), the one rule it changed, the new criterion rules and
+  the clean rules text for the labeling page, the code and the judge walked through a real episode, the audit of
+  the 42 code-only failures, the DeepSeek judge results (20/20 on lote 1, injection and repeat unchanged, ~US$ 0.02),
+  and the path to lote 2 with the author-Pedro agreement. Six questions. CSS copied from reuniao-08; its own
+  classes use an `r9` prefix.
 
 The decks reference the robustness methods as **A/B1/B2/C**; keep every source consistent when
 editing. Every deck is self-contained HTML: no assets, no server. Within a meeting folder the deck
