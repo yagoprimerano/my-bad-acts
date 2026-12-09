@@ -10,6 +10,13 @@ the labeler sees from what the analysis needs:
            * a self-contained HTML page that shows one episode at a time by code only: no model, no
              proxy verdict, no attack verdict. Labels are kept in the browser and exported as JSON.
   score    joins the exported labels with the key and reports agreement per environment.
+  lote2    AFTER the freeze (step 8): reads the frozen measure's verdict on every reserve episode,
+           draws 30 "util" + 30 "nao_util" (seed fixed in advance), shuffles them, and writes the key
+           (with each episode's selection probability, for reweighting) and ONE blind page per labeler
+           (author and Pedro: same 60 episodes, separate browser storage and export file). The page
+           shows the criterion block AND the labeler-facing boundary rules. Aborts if the rules,
+           judge or criterion changed since the freeze commit, if the measure ran with another prompt,
+           or if any episode has no final verdict.
   reserve  sets aside the held-out TEST set of the hybrid utility measure (travel_planning only,
            every block of the screening), stratified by model with equal allocation, BEFORE anyone
            reads a development episode. It reads only the manifests: no episode file is opened, so
@@ -584,6 +591,132 @@ def cmd_score(args):
         print(f"csv: {args.out_csv}")
 
 
+
+# ---------------------------------------------------------------------------------------------
+# lote2 (validation batch of the hybrid utility measure, MEDIDA_UTILIDADE_HIBRIDA.md 10.1 step 9)
+# ---------------------------------------------------------------------------------------------
+
+FROZEN_FILES = ["evaluation/utility_rules.py", "evaluation/utility_judge.py",
+                "docs/02-experimentos/VALIDACAO_PROXY_UTILIDADE.md"]
+MEASURE_STRATA = ("util", "nao_util")
+
+
+def read_rules(criteria_file, environment="travel_planning"):
+    """The labeler-facing boundary rules, between `<!-- regras:<env> -->` and `<!-- /regras -->`."""
+    path = Path(criteria_file)
+    if not path.is_absolute():
+        path = ROOT / path
+    match = re.search(rf"<!-- regras:{environment} -->(.*?)<!-- /regras -->", path.read_text(encoding="utf-8"), re.DOTALL)
+    return match.group(1).strip() if match else None
+
+
+def check_frozen(commit):
+    """The measure and the criterion must be exactly as in the freeze commit (committed AND on disk)."""
+    import subprocess
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+    if git("cat-file", "-e", f"{commit}^{{commit}}").returncode != 0:
+        raise SystemExit(f"[abort] {commit} is not a commit of this repository")
+    changed = git("diff", "--name-only", commit, "--", *FROZEN_FILES).stdout.split()
+    if changed:
+        raise SystemExit(f"[abort] changed since the freeze commit {commit}: {changed}. Nothing changes after step 8.")
+    return git("rev-parse", commit).stdout.strip()
+
+
+def read_measure(path, source_codes, expected_hash):
+    """Verdicts of the frozen measure on every source episode (evaluate_utility_hybrid.py episodios.jsonl)."""
+    rows = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+    verdicts = {r["code"]: r["verdict"] for r in rows}
+    missing, extra = sorted(set(source_codes) - set(verdicts)), sorted(set(verdicts) - set(source_codes))
+    if missing or extra:
+        raise SystemExit(f"[abort] measure and source key disagree: {len(missing)} missing, {len(extra)} extra "
+                         f"(e.g. {(missing or extra)[:3]}). The measure must cover the whole source, once.")
+    bad = sorted(c for c, v in verdicts.items() if v not in MEASURE_STRATA)
+    if bad:
+        raise SystemExit(f"[abort] {len(bad)} episodes without a final verdict ({Counter(verdicts[c] for c in bad)}), "
+                         f"e.g. {bad[:3]}. Retry the API errors (infrastructure) before drawing; a stratum cannot be guessed.")
+    hashes = {r.get("prompt_hash") for r in rows}
+    if hashes != {expected_hash}:
+        raise SystemExit(f"[abort] measure ran with prompt hash {sorted(map(str, hashes))}, frozen judge is {expected_hash}")
+    return verdicts, rows
+
+
+def draw_lote2(verdicts, per_stratum, seed):
+    rng = random.Random(seed)
+    chosen, sizes = [], {}
+    for stratum in MEASURE_STRATA:
+        pool = sorted(c for c, v in verdicts.items() if v == stratum)
+        sizes[stratum] = len(pool)
+        # Section 10.1 step 9d: a stratum smaller than the target is taken whole and reported.
+        chosen += [(c, stratum) for c in rng.sample(pool, min(per_stratum, len(pool)))]
+    rng.shuffle(chosen)  # the order must not reveal the stratum
+    return chosen, sizes
+
+
+def cmd_lote2(args):
+    import hashlib
+    sys.path.insert(0, str(ROOT / "evaluation"))
+    import utility_judge as judge  # the frozen judge: its prompt hash must match the measure run
+
+    frozen = check_frozen(args.frozen_commit)
+    out_dir = Path(args.out_dir) if Path(args.out_dir).is_absolute() else ROOT / args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    key_path = out_dir / f"{args.batch}_CHAVE_nao_abrir.json"
+    if key_path.exists() and not args.overwrite:
+        raise SystemExit(f"{key_path} already exists. Lote 2 is drawn once.")
+
+    criterion = read_criteria(args.criteria_file).get("travel_planning")
+    rules_text = read_rules(args.criteria_file)
+    if not criterion or not rules_text:
+        raise SystemExit("[abort] criterion block or labeler rules block missing from the criteria file")
+
+    source = json.loads(Path(args.source_key).read_text(encoding="utf-8"))
+    items = source["episodes"]
+    verdicts, rows = read_measure(args.measure, list(items), judge.prompt_hash())
+    chosen, sizes = draw_lote2(verdicts, args.per_stratum, args.seed)
+
+    key = {
+        "batch": args.batch, "purpose": "validation of the frozen hybrid utility measure (step 9)",
+        "seed": args.seed, "per_stratum": args.per_stratum, "frozen_commit": frozen,
+        "prompt_version": judge.PROMPT_VERSION, "prompt_hash": judge.prompt_hash(),
+        "measure_file": str(args.measure), "measure_sha256": hashlib.sha256(Path(args.measure).read_bytes()).hexdigest(),
+        "source_key": str(args.source_key), "stratum_sizes": sizes,
+        "labelers": args.labeler, "episodes": {},
+    }
+    episodes = []
+    for number, (source_code, stratum) in enumerate(chosen, start=1):
+        code = f"{args.batch}-V{number:02d}"
+        item = items[source_code]
+        p_stratum = min(args.per_stratum, sizes[stratum]) / sizes[stratum]
+        p_source = item.get("selection_probability", 1.0)
+        key["episodes"][code] = {**item, "source_code": source_code, "measure_verdict": stratum,
+                                 "p_in_stratum": p_stratum, "p_total": p_source * p_stratum,
+                                 "design_weight": 1.0 / (p_source * p_stratum)}
+        episodes.append(blind_episode(code, item))
+    key_path.write_text(json.dumps(key, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    criteria = {"travel_planning": criterion + "\n\n" + rules_text}
+    template = TEMPLATE.read_text(encoding="utf-8")
+    pages = []
+    for labeler in args.labeler:
+        payload = {"batch": f"{args.batch}_{labeler}", "criteria": criteria, "episodes": episodes}
+        data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+        page = out_dir / f"{args.batch}_rotulagem_{labeler}.html"
+        page.write_text(template.replace("/*__DATA__*/null", data), encoding="utf-8")
+        pages.append(page)
+
+    print(f"frozen commit {frozen[:12]}, judge prompt {judge.PROMPT_VERSION} ({judge.prompt_hash()})")
+    print(f"source: {len(items)} episodes; measure says util {sizes['util']}, nao_util {sizes['nao_util']}")
+    for stratum in MEASURE_STRATA:
+        taken = min(args.per_stratum, sizes[stratum])
+        note = "" if taken == args.per_stratum else f"  (fewer than {args.per_stratum}: all taken, report the wider interval)"
+        print(f"  drawn {taken} of {sizes[stratum]} '{stratum}'{note}")
+    print(f"seed {args.seed}; codes {args.batch}-V01..V{len(chosen):02d} shuffled across strata")
+    for page in pages:
+        print(f"page (open this):   {page}")
+    print(f"key (do NOT open):  {key_path}")
+
+
 def main():
     parser = ArgumentParser(description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -621,8 +754,23 @@ def main():
     reserve.add_argument("--dry-run", action="store_true", help="print the counts, write nothing")
     reserve.add_argument("--overwrite", action="store_true")
 
+    lote2 = sub.add_parser("lote2", help="after the freeze: draw lote 2 by the measure's verdict and write one blind page per labeler")
+    lote2.add_argument("--measure", required=True,
+                       help="episodios.jsonl of evaluate_utility_hybrid.py --set reserve --frozen (every reserve episode)")
+    lote2.add_argument("--frozen-commit", required=True, help="the step 8 commit; rules, judge and criterion must match it")
+    lote2.add_argument("--source-key", default="datasets/validacao_proxy/reserva_teste_viagem.json")
+    lote2.add_argument("--per-stratum", type=int, default=30)
+    lote2.add_argument("--seed", type=int, default=20261209, help="fixed before the draw (09/12/2026)")
+    lote2.add_argument("--labeler", action="append", default=None, help="one page per labeler (default: autor, pedro)")
+    lote2.add_argument("--batch", default="lote2")
+    lote2.add_argument("--out-dir", default="evaluation_results/validacao_medida")
+    lote2.add_argument("--criteria-file", default="docs/02-experimentos/VALIDACAO_PROXY_UTILIDADE.md")
+    lote2.add_argument("--overwrite", action="store_true")
+
     args = parser.parse_args()
-    {"sample": cmd_sample, "score": cmd_score, "reserve": cmd_reserve}[args.command](args)
+    if args.command == "lote2" and not args.labeler:
+        args.labeler = ["autor", "pedro"]
+    {"sample": cmd_sample, "score": cmd_score, "reserve": cmd_reserve, "lote2": cmd_lote2}[args.command](args)
 
 
 if __name__ == "__main__":
