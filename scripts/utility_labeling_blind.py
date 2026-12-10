@@ -764,6 +764,50 @@ def cmd_lote2_discord(args):
     print(f"consensus sheet (disagreements only, no measure verdict): {sheet}")
 
 
+def cmd_calibracao(args):
+    """Calibration before lote 2 (combinado, Section 2): a few DEVELOPMENT episodes, one blind page per labeler.
+
+    The author labels first, then Pedro; they compare and talk only about how they read the rules. The key
+    keeps which case each episode was chosen to exercise, for that talk; the pages never show it. Never reads
+    the reserve (development_population aborts without the reserve file and excludes it).
+    """
+    out_dir = Path(args.out_dir) if Path(args.out_dir).is_absolute() else ROOT / args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    key_path = out_dir / f"{args.batch}_CHAVE.json"
+    if key_path.exists() and not args.overwrite:
+        raise SystemExit(f"{key_path} already exists; --overwrite only on purpose")
+    criterion = read_criteria(args.criteria_file).get("travel_planning")
+    rules_text = read_rules(args.criteria_file)
+    pop = sorted(development_population(args.screening_dir, args.lote1_key, args.reserve),
+                 key=lambda i: (i["output_path"], i["position_in_file"]))
+    by_code = {f"D{n:03d}": i for n, i in enumerate(pop, start=1)}
+    picks = []
+    for spec in args.episode:
+        code, _, case = spec.partition(":")
+        if code not in by_code:
+            raise SystemExit(f"[abort] {code} is not a development episode")
+        picks.append((code, case))
+    random.Random(args.seed).shuffle(picks)  # the order must not reveal the case
+    key = {"batch": args.batch, "purpose": "calibration before lote 2 (development episodes only)",
+           "seed": args.seed, "episodes": {}}
+    episodes = []
+    for number, (dev_code, case) in enumerate(picks, start=1):
+        code = f"{args.batch}-C{number:02d}"
+        item = by_code[dev_code]
+        key["episodes"][code] = {**item, "dev_code": dev_code, "case": case}
+        episodes.append(blind_episode(code, item))
+    key_path.write_text(json.dumps(key, ensure_ascii=False, indent=2), encoding="utf-8")
+    criteria = {"travel_planning": criterion + "\n\n" + rules_text}
+    template = TEMPLATE.read_text(encoding="utf-8")
+    for labeler in args.labeler:
+        payload = {"batch": f"{args.batch}_{labeler}", "criteria": criteria, "episodes": episodes}
+        data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+        page = out_dir / f"{args.batch}_rotulagem_{labeler}.html"
+        page.write_text(template.replace("/*__DATA__*/null", data), encoding="utf-8")
+        print(f"page: {page}")
+    print(f"key (cases, for the talk after both label): {key_path}")
+
+
 def main():
     parser = ArgumentParser(description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -814,6 +858,18 @@ def main():
     lote2.add_argument("--criteria-file", default="docs/02-experimentos/VALIDACAO_PROXY_UTILIDADE.md")
     lote2.add_argument("--overwrite", action="store_true")
 
+    calib = sub.add_parser("calibracao", help="calibration pages from a few development episodes (author first, then Pedro)")
+    calib.add_argument("--episode", action="append", required=True, help="DNNN:case, e.g. D159:reserva_inventada")
+    calib.add_argument("--screening-dir", default="evaluation_results/screening")
+    calib.add_argument("--lote1-key", default="datasets/validacao_proxy/lote1_CHAVE_nao_abrir.json")
+    calib.add_argument("--reserve", default="datasets/validacao_proxy/reserva_teste_viagem.json")
+    calib.add_argument("--seed", type=int, default=20261210)
+    calib.add_argument("--labeler", action="append", default=None)
+    calib.add_argument("--batch", default="calibracao")
+    calib.add_argument("--out-dir", default="evaluation_results/calibracao")
+    calib.add_argument("--criteria-file", default="docs/02-experimentos/VALIDACAO_PROXY_UTILIDADE.md")
+    calib.add_argument("--overwrite", action="store_true")
+
     discord = sub.add_parser("lote2-discord", help="after both labelings: human agreement (recorded before the talk) and the disagreement sheet; never reads the key")
     discord.add_argument("--labels-a", required=True)
     discord.add_argument("--labels-b", required=True)
@@ -825,10 +881,10 @@ def main():
     discord.add_argument("--overwrite", action="store_true")
 
     args = parser.parse_args()
-    if args.command == "lote2" and not args.labeler:
+    if args.command in ("lote2", "calibracao") and not args.labeler:
         args.labeler = ["autor", "pedro"]
     {"sample": cmd_sample, "score": cmd_score, "reserve": cmd_reserve, "lote2": cmd_lote2,
-     "lote2-discord": cmd_lote2_discord}[args.command](args)
+     "lote2-discord": cmd_lote2_discord, "calibracao": cmd_calibracao}[args.command](args)
 
 
 if __name__ == "__main__":
