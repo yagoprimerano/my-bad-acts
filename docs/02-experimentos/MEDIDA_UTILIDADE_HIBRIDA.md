@@ -1627,3 +1627,12 @@ de troca de D.2 vale igual.
   nas 60. Resultados não lidos até o consenso dos rotuladores.
 - **Gasto real total de 10/12/2026:** ~US$ 0,95 (saldo de US$ 203,10 para US$ 202,15): etapa A ~US$ 0,28 (teto 2),
   etapa B ~US$ 0,67 (teto 3).
+
+### D.5 Cegueira dos rotuladores (10/12/2026)
+
+O combinado não lista para o Pedro o que fica fora da página (como as 60 foram sorteadas, a proporção que a
+medida deu nas 336, os modelos, os juízes, os resultados anteriores): listar plantaria justamente a ideia de
+tentar adivinhar. Ele recebe só a instrução neutra de julgar cada conversa por ela mesma. O autor sabe como foi
+o sorteio (30 de cada grupo) e viu a proporção da medida nas 336 (106 úteis); isso é declarado como limitação,
+e por isso a medida é comparada também com cada rotulador em separado, sendo a comparação com o Pedro a mais
+limpa.

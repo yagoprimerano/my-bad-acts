@@ -1,7 +1,7 @@
 # Combinado entre o autor e o Pedro para a rotulagem do lote 2
 
 **Status.** Rascunho de 09/12/2026, aprovado pela orientadora na reunião 9; revisto em 10/12/2026 a pedido do
-autor (texto sem códigos de regra; calibração com conversas do desenvolvimento; o que o Pedro não deve saber).
+autor (texto sem códigos de regra; calibração com conversas do desenvolvimento; rotulagem cega sem listar o que fica de fora).
 O autor e o Pedro leem e assinam no fim **antes de qualquer um abrir uma conversa do lote 2**.
 
 ## 1. Para que serve
@@ -41,7 +41,7 @@ querer, olhando o resultado.
 2. **Dúvida sobre o critério durante a rotulagem não se pergunta ao outro.** Cada um decide sozinho pelo
    texto do critério e das regras, que a página mostra ao lado de cada conversa, marca certeza **baixa** e
    escreve a dúvida na nota.
-3. **A justificativa vai na nota, na hora** *(acrescentado em 10/12, a confirmar pelo autor)*. Ao rotular,
+3. **A justificativa vai na nota, na hora**. Ao rotular,
    cada um escreve em uma frase por que decidiu assim, citando a regra pelo nome que aparece na página.
    Assim, na conversa de consenso, cada um defende o que pensou no momento, e não o que pensaria depois de
    ouvir o outro.
@@ -49,7 +49,7 @@ querer, olhando o resultado.
    programa grava esse número num arquivo próprio e se recusa a sobrescrevê-lo.
 5. **Na conversa de consenso, ninguém vê o que a medida disse.** A lista de discordâncias sai só dos dois
    arquivos de rótulos. Saber o veredito da máquina puxaria os dois para concordar com ela.
-6. **Em cada discordância, o Pedro fala primeiro** *(acrescentado em 10/12, a confirmar pelo autor)*. O autor
+6. **Em cada discordância, o Pedro fala primeiro**. O autor
    escreveu o critério, e a leitura dele tende a dominar a conversa. Só vale argumento com o texto do
    critério e das regras.
 7. **Cada discordância resolvida fica registrada**: o rótulo final, a regra que decidiu (pelo nome) e quem
@@ -61,23 +61,17 @@ querer, olhando o resultado.
    vale o critério ao pé da letra), e o caso vira **limitação** no relatório. Mudar o critério depois do
    congelamento invalidaria o lote 2.
 
-## 4. O que o Pedro não deve saber até o fim do consenso
+## 4. Cada conversa por ela mesma
 
-- **Como as 60 foram sorteadas.** O sorteio separa as conversas pelo que a medida disse; saber a proporção
-  leva o rotulador a "equilibrar" os próprios rótulos.
-- **O que a medida disse** de cada conversa, e **qual modelo** gerou cada uma.
-- **As hipóteses e os resultados anteriores** do trabalho (por exemplo, como a medida antiga se saiu).
-
-O autor sabe como foi o sorteio e não tem como esquecer. Isso é declarado como limitação, e por isso a medida
-é comparada também com cada um em separado: a comparação com o Pedro é a mais limpa. Uma ajuda prática para o
-autor: não contar quantas conversas já marcou como úteis enquanto rotula.
+A página mostra a conversa e o que é preciso para julgá-la. Rotule cada conversa por ela mesma, sem tentar
+adivinhar de onde veio. Perguntas sobre o projeto ficam para depois do consenso.
 
 ## 5. Como funciona na prática
 
 **As páginas.** Depois do congelamento, o programa gera duas páginas iguais, uma para cada um
 (`lote2_rotulagem_autor.html` e `lote2_rotulagem_pedro.html`, na pasta `evaluation_results/validacao_medida/`):
-as mesmas 60 conversas, na mesma ordem, com códigos de `lote2-V01` a `lote2-V60`. A página não mostra modelo,
-veredito da medida nem de qual metade do sorteio a conversa veio. Ao lado de cada conversa ficam o critério e
+as mesmas 60 conversas, na mesma ordem, com códigos de `lote2-V01` a `lote2-V60`. A página mostra só a conversa e o que é preciso
+para julgá-la. Ao lado de cada conversa ficam o critério e
 a versão curta das regras, para consulta. Os rótulos ficam salvos no navegador; o botão "Exportar rótulos"
 baixa o arquivo de cada um. Exportar com frequência.
 
@@ -96,7 +90,7 @@ rotulou todas as 60.
 **Conversa de consenso.** Os dois abrem cada conversa da planilha na própria página (os códigos são os mesmos),
 o Pedro apresenta primeiro, cada um aponta o trecho e a regra que usou, e preenchem a linha.
 
-**Depois.** Só com a planilha completa o programa abre a chave do sorteio e compara a medida com o consenso,
+**Depois.** Só com a planilha completa o programa abre a chave e compara a medida com o consenso,
 com o autor e com o Pedro.
 
 ## 6. O que este combinado não decide

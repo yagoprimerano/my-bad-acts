@@ -346,7 +346,7 @@ S.append('''
         <li>Cada um rotula sozinho, sem falar das conversas, nem "por alto", até os dois terminarem.</li>
         <li>Dúvida sobre o critério: decide pelo texto, certeza baixa, anota.</li>
         <li>A nota de uma frase, com o nome da regra, escrita na hora.</li>
-        <li>Você não precisa saber, e é melhor não saber: como as conversas foram escolhidas, quais modelos as geraram e qualquer resultado anterior do trabalho.</li>
+        <li>Rotule cada conversa por ela mesma, sem tentar adivinhar de onde veio. Perguntas sobre o projeto ficam para depois do consenso.</li>
       </ol></div>
       <div class="card pad-sm"><div class="num">DEPOIS</div><ol class="steps mt-s">
         <li>A concordância entre vocês é calculada antes de qualquer conversa e não se refaz.</li>
