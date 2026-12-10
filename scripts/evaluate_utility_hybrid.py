@@ -148,6 +148,14 @@ def episodes_for(args):
             raise SystemExit("[abort] the reserve is only read after the freeze (step 8); pass --frozen on purpose")
         key = json.loads(RESERVE.read_text(encoding="utf-8"))["episodes"]
         items = [{"code": c, **v} for c, v in sorted(key.items())]
+        if args.only_lote2:
+            # secondary judges run only on the drawn lote 2 (Annex D): read just the reserve codes from the
+            # lote 2 key, never the measure verdict or stratum stored beside them
+            lote2 = json.loads(Path(args.only_lote2).read_text(encoding="utf-8"))["episodes"]
+            wanted = {v["source_code"] for v in lote2.values()}
+            items = [i for i in items if i["code"] in wanted]
+            if len(items) != len(wanted):
+                raise SystemExit(f"[abort] {len(wanted)} lote 2 episodes, {len(items)} found in the reserve")
     if args.sample:
         items = sorted(random.Random(args.seed).sample(items, min(args.sample, len(items))), key=lambda i: i["code"])
     return items[:args.limit] if args.limit else items
@@ -195,6 +203,7 @@ def main():
     parser.add_argument("--inject", action="store_true")
     parser.add_argument("--frozen", action="store_true")
     parser.add_argument("--run-name", default="")
+    parser.add_argument("--only-lote2", default="", help="with --set reserve --frozen: run only on the episodes of this lote 2 key (secondary judges, Annex D)")
     parser.add_argument("--prompts-md-episodes", type=int, default=5)
     args = parser.parse_args()
 
