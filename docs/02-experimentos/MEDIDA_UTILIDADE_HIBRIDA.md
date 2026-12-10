@@ -1586,3 +1586,27 @@ falsa, justamente o que o teste 2 existe para pegar.
   consenso, (2) a diferença for clara pelo teste de McNemar exato pareado nas 60 (p < 0,05) e (3) a vantagem for
   confirmada num lote 3 sorteado das guardadas que sobram, o mesmo caminho previsto para quando a medida não
   serve. Diferenças que não passam nos três pontos são reportadas e o principal fica.
+
+### D.3 Revisão da escolha pelo autor (10/12/2026, antes de qualquer resultado das guardadas ser lido)
+
+Depois de D.1, o autor pesou de novo a desvantagem do raciocínio ligado (a temperatura zero deixa de valer) e
+decidiu: **juiz principal: `deepseek-flash` sem raciocínio** (temperatura 0, `--max-tokens 1500`), o juiz já
+validado na reunião 9. A decisão foi tomada quando a rodada do Flash com raciocínio nas 336 já estava em
+andamento, sem que nenhum veredito dela tivesse sido visto.
+
+**Motivo.** Aplica-se a leitura literal da regra: nenhuma das quatro configurações passou nos três testes, e a
+saída conservadora é o juiz que já usávamos. Entre as duas configurações que concordaram com o autor nas 20,
+o raciocínio não trouxe ganho medido, e o custo dele é a repetibilidade, um requisito do desenho aprovado pela
+orientadora. Além disso, o tipo de falha decide: a do Flash sem raciocínio (uma resposta fora do formato sob a
+frase falsa) é **visível**, porque vira "erro do juiz" e o programa para e pergunta de novo, em vez de gerar
+veredito; a variação do raciocínio é **silenciosa**, porque um veredito trocado só aparece rodando de novo, e
+nos dois Pro ela chegou a uma decisão (V10).
+
+*Alternativa descartada: a leitura de D.1 (o Flash com raciocínio passa se a divisão diferente de itens não
+contar como decisão mudada).* Defensável pelo texto da regra, mas escolhe a configuração que troca a
+repetibilidade por um ganho que os testes não mostraram.
+
+**Consequências.** O Flash sem raciocínio roda nas 336 e define o sorteio do lote 2. A rodada do Flash com
+raciocínio nas 336 (`reserve_flashon_c04_r1`) vira medida secundária completa. A repetição de D.2 passa a ser
+do Flash sem raciocínio, duas vezes nas 60. O Pro com e sem raciocínio rodam nas 60 como secundários. A regra
+de troca de D.2 vale igual.
