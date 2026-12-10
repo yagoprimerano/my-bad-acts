@@ -415,6 +415,9 @@ benchmark taxonomy and the R10 gap rather than about experimental design.
   the path to lote 2 with the author-Pedro agreement, and the definitive-run quantity proposal
   (`QUANTIDADE_REPETICOES.md`). Seven questions. CSS copied from reuniao-08; its own
   classes use an `r9` prefix.
+- `05-apresentacoes/reuniao-10/` — `PAUTA.md` only so far: the running record for meeting 10 (the "itinerary written only by
+  another agent" rule kept after the investigation she asked for, decision D17 with a pre-registered sensitivity analysis; the
+  upstream benchmark rotating every agent as attacker; the judge; the definitive-run quantity left over from meeting 9).
 
 The decks reference the robustness methods as **A/B1/B2/C**; keep every source consistent when
 editing. Every deck is self-contained HTML: no assets, no server. Within a meeting folder the deck

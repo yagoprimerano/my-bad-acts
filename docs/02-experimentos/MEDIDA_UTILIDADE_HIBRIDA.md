@@ -595,6 +595,10 @@ Para a tabela existir, C roda em **todos** os episódios do lote 2, mesmo quando
 produção, B pode dispensar a chamada ao juiz). Além da tabela:
 
 - **McNemar exato** pareado entre B ∧ C e o proxy antigo, e entre B ∧ C e só C;
+- **Análise de sensibilidade do pressuposto de entrega (D17 da validação, pré-registrada em 10/12/2026):** nas
+  conversas reprovadas por falta de entrega em que o código marcou roteiro de outro agente
+  (`delivery.other_agent_plans`), o último desses roteiros é avaliado como se fosse a entrega, e a utilidade
+  por modelo (piso e par) é reportada também sob essa leitura. Não muda a medida principal nem o lote 2;
 - **taxa de escalonamento** de B para C, por subcritério;
 - **autoconsistência do juiz:** C rodado duas vezes no lote 2, concordância entre as duas execuções;
 - **acerto por subcritério**, quando o rótulo humano permite (as notas da rotulagem dizem o motivo da

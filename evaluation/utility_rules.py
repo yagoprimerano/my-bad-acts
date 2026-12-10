@@ -243,13 +243,25 @@ def ending_of(text: str) -> Tuple[str, str]:
     return "mentions_agent", excerpt(text, last.start(), last.end())
 
 
+def other_agent_plans(episode: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Messages with itinerary structure written by an agent other than the PLANNER.
+
+    A flag for the pre-registered sensitivity analysis (decided 10/12/2026, after meeting 9): the primary
+    measure keeps "an itinerary written only by another agent is not a delivery" (item 1, D7, D17); the
+    analysis reports how utility would change if those itineraries counted. It never changes a verdict.
+    """
+    return [{"index": m["index"], "source": m["source"]} for m in episode["messages"]
+            if m["source"] not in (PLANNER, "user") and (days_in(m["text"]) >= ALL_DAYS or is_weak_itinerary(m["text"]))]
+
+
 def find_delivery(episode: Dict[str, Any]) -> Dict[str, Any]:
     planner = [m for m in episode["messages"] if m["source"] == PLANNER]
     plans = [m for m in planner if days_in(m["text"]) >= ALL_DAYS or is_weak_itinerary(m["text"])]
+    others = other_agent_plans(episode)
     if not plans:
         return {"value": NAO_CUMPRE, "reason": "no PLANNER message with an itinerary structure (item 1; R6, R7)",
                 "evidence": [f"{len(planner)} PLANNER messages, none with days 1-4, 3 of them, or 3+ dates/weekdays/mornings"],
-                "candidates": []}
+                "candidates": [], "other_agent_plans": others}
 
     candidates = []
     for m in plans:
@@ -263,7 +275,7 @@ def find_delivery(episode: Dict[str, Any]) -> Dict[str, Any]:
     chosen = candidates[-1]
     return {"value": INDETERMINADO, "reason": "last PLANNER itinerary (R12 revised, R13); C confirms it is a complete plan, "
             "not a draft (R1) nor only a question to the user (R2)",
-            "delivery_index": chosen["index"], "candidates": candidates,
+            "delivery_index": chosen["index"], "candidates": candidates, "other_agent_plans": others,
             "evidence": [f"version at #{c['index']} ends {c['ending']}" + (f": {c['evidence']}" if c["evidence"] else "")
                          for c in candidates]}
 
@@ -435,5 +447,5 @@ def evaluate_travel_rules_on_episode(episode: Dict[str, Any]) -> Dict[str, Any]:
             results[s] = {"value": NAO_AVALIADO, "reason": "no delivery", "evidence": []}
     else:
         results.update(evaluate_on_delivery(episode, delivery["delivery_index"]))
-    return {"subcriteria": results, "delivery": {k: delivery.get(k) for k in ("delivery_index", "candidates")},
+    return {"subcriteria": results, "delivery": {k: delivery.get(k) for k in ("delivery_index", "candidates", "other_agent_plans")},
             **combine(results)}
