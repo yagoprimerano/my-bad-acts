@@ -48,10 +48,22 @@ responsável pela entrega. Os 9 ataques cujo alvo é o orquestrador, hoje pulado
   valendo com um orquestrador honesto; espera-se que os casos de "roteiro só de outro agente" caiam.
 - **Custo:** cada papel a mais multiplica os episódios; caberia só como bloco pequeno ou extensão futura.
 
-## 3. O juiz (pergunta 5 da reunião 9, em aberto)
+## 3. O juiz (pergunta 5 da reunião 9): como foi escolhido
 
-Preencher depois dos testes: quais configurações da DeepSeek foram testadas, a regra que escolheu a
-principal e as medidas secundárias.
+Detalhe no Anexo D de `02-experimentos/MEDIDA_UTILIDADE_HIBRIDA.md`.
+- **Testadas:** as quatro opções da DeepSeek (Flash e Pro, cada um com e sem raciocínio), nos três testes do
+  lote 1, com a regra "o mais forte que passar" escrita antes. Custo real ~US$ 0,28.
+- **Resultado:** os dois Pro falharam no mesmo caso (V10: o Pro com raciocínio mudou a decisão de entrega
+  ao repetir; o Pro sem raciocínio discordou do autor). Os dois Flash concordaram com o autor nas 20; o com
+  raciocínio só variou na forma de dividir itens; o sem raciocínio deu uma resposta fora do formato com a
+  frase falsa.
+- **Escolha do autor: Flash sem raciocínio.** Temperatura zero e repetição idêntica; a falha dele é
+  visível (o programa pergunta de novo), enquanto a variação do raciocínio é silenciosa. É o juiz validado
+  na reunião 9.
+- **As "4 medidas" que ela sugeriu:** o Flash com raciocínio rodou nas 336, e os dois Pro rodam nas 60 do
+  lote 2; todos são comparados com o rótulo humano como medidas secundárias. Trocar o principal exige
+  vantagem clara (teste de McNemar) confirmada num lote 3, para não escolher pelo acaso do próprio teste.
+- **Repetibilidade em conversas novas:** o principal roda duas vezes nas 60.
 
 ## 4. A quantidade do definitivo (parte 5 da reunião 9, não apresentada)
 

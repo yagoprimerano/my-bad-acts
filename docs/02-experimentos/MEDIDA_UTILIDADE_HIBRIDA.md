@@ -1610,3 +1610,16 @@ repetibilidade por um ganho que os testes não mostraram.
 raciocínio nas 336 (`reserve_flashon_c04_r1`) vira medida secundária completa. A repetição de D.2 passa a ser
 do Flash sem raciocínio, duas vezes nas 60. O Pro com e sem raciocínio rodam nas 60 como secundários. A regra
 de troca de D.2 vale igual.
+
+### D.4 Congelamento, etapa B e sorteio do lote 2 (10/12/2026)
+
+- **Congelamento:** commit `6f5753d1a0f47313cc80c716610e6aabedc8f7ee` (critério, versão curta das regras,
+  `utility_rules.py` e `utility_judge.py`, prompt `c-0.4-2026-12-10`, hash `0e1bfc002447ae7f`). O sorteio conferiu
+  que esses arquivos não mudaram desde então.
+- **Rodadas nas 336 guardadas:** `reserve_flashon_c04_r1` (secundária; 537 perguntas; ~US$ 0,21 reais) e
+  `reserve_flashoff_c04_r1` (principal; 535 perguntas; ~US$ 0,10 reais; nenhuma conversa sem veredito).
+- **Sorteio:** `utility_labeling_blind.py lote2`, semente 20261209, 30 por grupo do veredito do principal.
+  Chave em `evaluation_results/validacao_medida/lote2_CHAVE_nao_abrir.json` (não abrir até o consenso).
+  Páginas `lote2_rotulagem_autor.html` e `lote2_rotulagem_pedro.html` na mesma pasta.
+- **Gasto real acumulado da etapa A e B até o sorteio:** ~US$ 0,59 (saldo da DeepSeek de US$ 203,10 para US$ 202,51).
+  As secundárias nas 60 (repetição do principal e os dois Pro) rodam em seguida.
