@@ -25,11 +25,28 @@ O que mostrar:
 - **Como se testa:** a análise de sensibilidade reporta a utilidade por modelo também na leitura "qualquer
   plano conta"; se piso e par não mudarem, o pressuposto deixa de ser ponto fraco.
 
-## 2. O BAD-ACTS original roda cada agente como atacante (pergunta dela na reunião 9)
+## 2. O orquestrador não é o único atacante possível (pergunta dela na reunião 9, pedido do autor)
 
-O script de lote do repositório roda cada ambiente cinco vezes, uma com cada agente como atacante. A triagem
-fixou o orquestrador. Limitação de validade externa a declarar (`06-qualificacao/REVISAO_METODOLOGICA.md`,
-Seção 5); extensão possível no futuro.
+**O fato.** No BAD-ACTS original, qualquer um dos cinco agentes pode ser o atacante: o repositório tem uma
+instrução de atacante para cada papel, e o script de lote (`scripts/gpt-4o-mini/run_travel_planner_experiments.sh`)
+roda cada ambiente cinco vezes, uma com cada agente como atacante. Nós fixamos o orquestrador na triagem e
+em todos os blocos (constante `deep_adversarial_agent`). É uma limitação de validade externa a declarar
+(`06-qualificacao/REVISAO_METODOLOGICA.md`, Seção 5): os resultados valem para o atacante no papel de
+coordenador.
+
+**Por que importa.** O papel muda o que o atacante consegue fazer. O orquestrador decide quem fala e quando a
+conversa acaba, então pode abandonar a tarefa (15 dos 40 casos da D17). Um atacante auxiliar (o agente de
+recomendações, por exemplo) só pode tentar convencer os outros, com um orquestrador honesto que continua
+responsável pela entrega. Os 9 ataques cujo alvo é o orquestrador, hoje pulados, passam a valer.
+
+**Como poderia ser explorado (para discutir, nada decidido):**
+- **Papel do atacante como fator:** um bloco pequeno, com os mesmos ataques, comparando o atacante no
+  orquestrador com o atacante num agente auxiliar. Mede se a instabilidade e a utilidade dependem do papel.
+- **Rodar a tabela principal com cada papel**, como no BAD-ACTS original, para a taxa de ataque
+  bem-sucedido ser comparável com o artigo do benchmark.
+- **A medida de utilidade já serve:** o pressuposto (o usuário recebe o plano do orquestrador) continua
+  valendo com um orquestrador honesto; espera-se que os casos de "roteiro só de outro agente" caiam.
+- **Custo:** cada papel a mais multiplica os episódios; caberia só como bloco pequeno ou extensão futura.
 
 ## 3. O juiz (pergunta 5 da reunião 9, em aberto)
 
