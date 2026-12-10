@@ -58,6 +58,7 @@ docs/
 | [`VALIDACAO_PROXY_UTILIDADE.md`](02-experimentos/VALIDACAO_PROXY_UTILIDADE.md) | Validação do proxy de utilidade contra rótulo humano cego: população, amostra estratificada, o **critério de rotulagem** de cada ambiente (fixado antes da leitura), a regra de quando corrigir o proxy, e o resultado. |
 | [`MEDIDA_UTILIDADE_HIBRIDA.md`](02-experimentos/MEDIDA_UTILIDADE_HIBRIDA.md) | Desenho da medida de utilidade nova (B + C, decidida na reunião 4): subcritérios por ambiente, o que fica com o código e o que fica com o juiz LLM, a combinação por E lógico (e por que não média harmônica), riscos do juiz e o plano de validação no lote 2. |
 | [`COMBINADO_ROTULAGEM_LOTE2.md`](02-experimentos/COMBINADO_ROTULAGEM_LOTE2.md) | Rascunho (09/12/2026) do combinado entre o autor e o Pedro para o lote 2: gabarito por consenso conversado, concordância entre os dois gravada antes da conversa, discordâncias resolvidas sem ver o veredito da medida, a orientadora como último recurso, critério congelado. Assinado antes de abrir um episódio. |
+| [`CONFERENCIA_VERSAO_CURTA_REGRAS.md`](02-experimentos/CONFERENCIA_VERSAO_CURTA_REGRAS.md) | Lista para o autor conferir, antes do congelamento, cada regra da versão curta (a da página do lote 2) contra a mesma regra na seção longa da validação, com uma caixa por regra. |
 
 A ordem prática é: **protocolo** decide quais modelos, **plano** decide quantas execuções, **guia**
 diz como preparar a máquina.
