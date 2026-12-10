@@ -24,11 +24,13 @@ querer, olhando o resultado.
 1. **Treino.** O Pedro recebe um material que explica o que ele precisa saber do projeto e ensina o critério
    e as regras uma por vez, cada uma com um exemplo que cumpre e um que não cumpre. Os exemplos vêm de
    conversas que não estão no lote 2. O autor usa o mesmo material para revisar.
-2. **Calibração.** Seis conversas de treino, que não estão no lote 2, escolhidas para cobrir os casos mais
-   importantes (uma conversa útil sem problemas, uma reserva inventada, um roteiro que termina chamando outro
-   agente, um roteiro escrito só por outro agente, um pedido de dados ao usuário e um caso de clima). O autor
-   rotula primeiro, com a página e as regras de hoje; depois o Pedro rotula as mesmas seis, sozinho. Os dois
-   comparam e conversam **só sobre como entenderam as regras**. O relatório diz que houve calibração.
+2. **Calibração, curta de propósito.** Cinco conversas curtas do desenvolvimento, que não estão no lote 2,
+   escolhidas para cobrir os casos mais importantes com pouca leitura (cerca de metade do tamanho de seis
+   conversas típicas): uma útil que termina chamando outro agente, uma reserva inventada, um roteiro escrito só
+   por outro agente, um pedido de dados ao usuário sem plano e uma previsão do tempo sem consulta à ferramenta.
+   O autor rotula primeiro, com a página e as regras de hoje; depois o Pedro rotula as mesmas cinco, sozinho. Os
+   dois conversam **só sobre as conversas em que discordaram**, e só sobre como entenderam as regras. O
+   relatório diz que houve calibração.
 3. **Rotulagem do lote 2**, pelas regras da Seção 3.
 
 ## 3. As regras da rotulagem
