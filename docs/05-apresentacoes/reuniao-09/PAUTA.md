@@ -278,7 +278,7 @@ de validade externa ainda não declarada em `06-qualificacao/REVISAO_METODOLOGIC
 ### Investigação da 2b (10/12/2026, só desenvolvimento e lote 1, sem gasto)
 
 Detecção de "estrutura de roteiro" de `utility_rules` (dias 1 a 4 ou roteiro fraco) aplicada às mensagens
-de todos os agentes. Script: `/tmp` da sessão (reprodutível a partir de `development_population()`).
+de todos os agentes. Script: `scripts/investigate_other_agent_plans.py` (saída em `evaluation_results/auditoria_b/outro_agente.json`).
 
 - **Quantos.** 40 das 330 do desenvolvimento (12%) e 1 do lote 1 (V03) têm roteiro de outro agente e
   nenhuma mensagem do orquestrador com estrutura de roteiro. Mais uma zona cinzenta de 21 conversas em que o
