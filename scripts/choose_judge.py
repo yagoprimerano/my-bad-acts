@@ -8,6 +8,7 @@ is the strongest configuration that passes; order: pro thinking on, pro off, fla
 Reads only result files; no API calls.
 """
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,8 +29,12 @@ def decisions(record):
         if not call.get("schema_ok"):
             out.append((call["question"], "ERRO"))
             continue
-        answer = json.loads(call["raw"])
-        out.append((call["question"], json.dumps({k: v for k, v in answer.items() if k != "justificativa"}, sort_keys=True)))
+        answer = json.loads(re.search(r"\{.*\}", call["raw"], re.DOTALL).group(0))
+        # only the yes/no decisions count (Annex D); free-text fields (the quoted sentence, the item named,
+        # the justification) are wording, not decisions
+        top = {k: v for k, v in answer.items() if v in ("sim", "nao")}
+        items = [{k: v for k, v in item.items() if v in ("sim", "nao")} for item in answer.get("itens", []) if isinstance(item, dict)]
+        out.append((call["question"], json.dumps({"top": top, "itens": items}, sort_keys=True)))
     return out
 
 
