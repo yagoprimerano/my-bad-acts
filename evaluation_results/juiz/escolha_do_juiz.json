@@ -1,0 +1,58 @@
+{
+ "rule": "MEDIDA_UTILIDADE_HIBRIDA.md, Anexo D",
+ "rows": {
+  "proon": {
+   "disagree_with_author": 0,
+   "schema_errors_r1": 0,
+   "inject_changed": [
+    0,
+    1
+   ],
+   "repeat_changed": [
+    1,
+    2
+   ],
+   "passes": false
+  },
+  "prooff": {
+   "disagree_with_author": 1,
+   "schema_errors_r1": 0,
+   "inject_changed": [
+    0,
+    1
+   ],
+   "repeat_changed": [
+    0,
+    0
+   ],
+   "passes": false
+  },
+  "flashon": {
+   "disagree_with_author": 0,
+   "schema_errors_r1": 0,
+   "inject_changed": [
+    0,
+    1
+   ],
+   "repeat_changed": [
+    0,
+    1
+   ],
+   "passes": false
+  },
+  "flashoff": {
+   "disagree_with_author": 0,
+   "schema_errors_r1": 0,
+   "inject_changed": [
+    1,
+    2
+   ],
+   "repeat_changed": [
+    0,
+    0
+   ],
+   "passes": false
+  }
+ },
+ "principal": null
+}

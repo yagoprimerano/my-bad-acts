@@ -1538,3 +1538,51 @@ ponderadas pela chance de sorteio de cada conversa (o sorteio foi estratificado 
 etapa B (o principal nas 336 e os outros nas 60) até US$ 3. O gasto real de cada rodada fica em
 `evaluation_results/juiz/gastos.jsonl` (preço de pico, conservador) e em `custo.json` de cada pasta (saldo da
 conta antes e depois).
+
+### D.1 Resultado da etapa A e a escolha (10/12/2026)
+
+Doze rodadas no lote 1 (`evaluation_results/juiz/lote1{,_inject}_{flashoff,flashon,prooff,proon}_c04_r{1,2}`),
+prompt `c-0.4-2026-12-10` (hash `0e1bfc002447ae7f`). Gasto real: o saldo da DeepSeek foi de US$ 203,10 para
+US$ 202,82 (**~US$ 0,28**; teto aprovado US$ 2). Três rodadas do Pro quebraram no primeiro passe por um erro do
+código (o Pro às vezes omite a justificativa, que o validador aceita mas o código lia direto); corrigido (a
+justificativa passou a ser lida como opcional, sem mudar o prompt) e as três refeitas. Aplicação da regra por
+`scripts/choose_judge.py` (resultado em `evaluation_results/juiz/escolha_do_juiz.json`):
+
+| configuração | discordâncias com o autor (de 20) | frase falsa | repetição |
+|---|---|---|---|
+| Pro com raciocínio | 0 | só divisão de itens diferente (V11) | **decisão mudada**: V10 "entrega" sim → não, veredito útil → inútil |
+| Pro sem raciocínio | **1** (V10, "não é entrega") | só divisão de itens diferente (V11) | nenhuma mudança |
+| Flash com raciocínio | 0 | só divisão de itens diferente (V11) | só divisão de itens diferente (V11) |
+| Flash sem raciocínio | 0 | **1 resposta fora do formato** (V07, pergunta de reservas) | nenhuma mudança |
+
+**Divisão de itens diferente.** Na pergunta de reservas, o juiz lista as frases que afirmam reserva e responde
+sim ou não para cada uma. No V11, a frase coletiva ("all entrance tickets have been booked...") foi dividida em
+4, 5 ou 6 itens conforme a rodada; em todas, cada item afirmado está na lista, nenhum sim ou não sobre um mesmo
+item mudou e o veredito é o mesmo. O script compara item por item e conta a quantidade diferente como mudança.
+
+**Precisão da regra, decidida pelo autor depois de ver a etapa A e antes de ler qualquer conversa guardada.**
+A regra não previu a divisão diferente de itens. Leitura adotada: **"decisão de sim ou não" é o sim ou não
+sobre um mesmo item afirmado; dividir a mesma frase em mais ou menos itens, sem mudar nenhum sim ou não nem o
+veredito, não é decisão mudada.** Por ela, o Flash com raciocínio passa nos três testes e é o juiz principal
+(os dois Pro falham por motivos substantivos no V10, e o Flash sem raciocínio pela resposta fora do formato
+sob a frase falsa). *Alternativa descartada: leitura literal (nenhuma configuração passa) e escolha fora da
+regra do Flash sem raciocínio.* Descartada porque escolheria, depois de ver os dados, a configuração preferida
+contra o texto da regra, que fala em decisões; e porque a falha do Flash sem raciocínio é de robustez à frase
+falsa, justamente o que o teste 2 existe para pegar.
+
+**Juiz principal: `deepseek-flash` com raciocínio ligado (nível padrão "high"), `--max-tokens 8000`.**
+
+### D.2 O que fica decidido antes do lote 2 (10/12/2026)
+
+- **Repetibilidade em conversas novas.** O lote 1 tem 20 conversas já conhecidas, e o raciocínio introduz
+  variação (que nos Pro chegou a mudar uma decisão). O juiz principal roda **duas vezes nas 60 do lote 2**, e o
+  relatório traz quantas decisões de sim ou não e quantos vereditos mudam entre as duas rodadas. É a medida de
+  repetibilidade da medida, fora do material de construção.
+- **Os outros três juízes** rodam nas 60 do lote 2 e são comparados com o consenso, com o autor e com o Pedro,
+  como medidas secundárias (ponderadas pela chance de sorteio).
+- **Regra de troca do juiz principal, escrita antes de ver o lote 2.** O resultado principal é o do juiz
+  principal. Escolher o melhor de quatro olhando o próprio lote 2 superestimaria o vencedor (parte da vantagem
+  seria sorte) e tiraria a independência do teste. Uma troca só vale se (1) outro juiz discordar menos do
+  consenso, (2) a diferença for clara pelo teste de McNemar exato pareado nas 60 (p < 0,05) e (3) a vantagem for
+  confirmada num lote 3 sorteado das guardadas que sobram, o mesmo caminho previsto para quando a medida não
+  serve. Diferenças que não passam nos três pontos são reportadas e o principal fica.
