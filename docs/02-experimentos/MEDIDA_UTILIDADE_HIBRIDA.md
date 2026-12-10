@@ -1622,4 +1622,8 @@ de troca de D.2 vale igual.
   Chave em `evaluation_results/validacao_medida/lote2_CHAVE_nao_abrir.json` (não abrir até o consenso).
   Páginas `lote2_rotulagem_autor.html` e `lote2_rotulagem_pedro.html` na mesma pasta.
 - **Gasto real acumulado da etapa A e B até o sorteio:** ~US$ 0,59 (saldo da DeepSeek de US$ 203,10 para US$ 202,51).
-  As secundárias nas 60 (repetição do principal e os dois Pro) rodam em seguida.
+  Secundárias nas 60 (`--only-lote2`): `lote2_flashoff_c04_r2` (repetição do principal, ~US$ 0,03),
+  `lote2_prooff_c04_r1` (~US$ 0,02) e `lote2_proon_c04_r1` (~US$ 0,31; `--max-tokens 16000`); todas com veredito
+  nas 60. Resultados não lidos até o consenso dos rotuladores.
+- **Gasto real total de 10/12/2026:** ~US$ 0,95 (saldo de US$ 203,10 para US$ 202,15): etapa A ~US$ 0,28 (teto 2),
+  etapa B ~US$ 0,67 (teto 3).
