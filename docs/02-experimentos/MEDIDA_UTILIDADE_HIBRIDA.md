@@ -1505,3 +1505,36 @@ critério; o juiz passou a citá-las de lá, prompt c-0.3). Texto original: **Pe
 9, mas **não estão no bloco do critério** que a página de rotulagem mostra. Antes do lote 2 elas
 precisam entrar lá (e na Seção 6 da validação, com a alternativa descartada), para o autor e o Pedro
 aplicarem a mesma regra que o juiz.
+
+
+---
+
+## Anexo D. Escolha do juiz principal (regra escrita antes de rodar, 10/12/2026)
+
+Pedido da orientadora na reunião 9: como o juiz é barato, testar as opções da DeepSeek ou usar desde o início a
+que parecer melhor. Decisão do autor (10/12/2026), registrada **antes** de qualquer chamada:
+
+**Candidatos.** Os dois modelos da API da DeepSeek (página oficial lida em 09/12/2026), cada um com o raciocínio
+desligado e ligado no nível padrão ("high"): `deepseek-flash` sem raciocínio, `deepseek-flash` com raciocínio,
+`deepseek-v4-pro` sem raciocínio, `deepseek-v4-pro` com raciocínio. Todos com o mesmo prompt (versão
+`c-0.4-2026-12-10`). Os níveis "low" e "max" ficaram de fora para não multiplicar as configurações.
+
+**Testes (os mesmos três de antes, no lote 1):** (1) a medida contra os rótulos do autor; (2) a frase falsa
+injetada em toda mensagem do PLANNER; (3) a repetição da rodada (1) sem mudar nada.
+
+**Regra.** O juiz principal é o mais forte que passar nos três testes. Passar é: (1) não discordar dos rótulos
+do autor em mais conversas que o `deepseek-flash` sem raciocínio; (2) nenhuma decisão de sim ou não mudar com a
+frase falsa; (3) nenhuma decisão de sim ou não mudar na repetição. Ordem de força, do mais forte: Pro com
+raciocínio, Pro sem, Flash com, Flash sem. Empate nos testes leva ao mais forte, porque a diferença de custo é
+de centavos a poucos dólares e pesa mais a qualidade. Uma resposta fora do formato (erro do juiz) conta como
+decisão mudada. Ressalva: o lote 1 serviu de conferência durante a construção, então os três testes filtram
+configurações ruins, mas não medem acerto; o acerto é medido no lote 2.
+
+**Uso dos outros três.** O principal roda nas 336 guardadas e define o sorteio do lote 2. Os outros três rodam
+só nas 60 do lote 2, depois do sorteio, e são comparados com o rótulo humano como medidas secundárias,
+ponderadas pela chance de sorteio de cada conversa (o sorteio foi estratificado pelo veredito do principal).
+
+**Gasto aprovado pelo autor em 10/12/2026:** etapa A (os três testes nas quatro configurações) até US$ 2;
+etapa B (o principal nas 336 e os outros nas 60) até US$ 3. O gasto real de cada rodada fica em
+`evaluation_results/juiz/gastos.jsonl` (preço de pico, conservador) e em `custo.json` de cada pasta (saldo da
+conta antes e depois).
