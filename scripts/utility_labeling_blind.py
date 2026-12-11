@@ -808,6 +808,22 @@ def cmd_calibracao(args):
     print(f"key (cases, for the talk after both label): {key_path}")
 
 
+def cmd_paginas(args):
+    """Move existing blind pages to the current template. The data embedded in each page (episodes, codes,
+    order, criterion text, batch name, hence the browser storage key) is carried over untouched; only the
+    HTML around it changes. No key file is read, so the lote 2 key stays closed until the consensus."""
+    template = TEMPLATE.read_text(encoding="utf-8")
+    marker = "const DATA = "
+    for name in args.page:
+        page = Path(name) if Path(name).is_absolute() else ROOT / name
+        html = page.read_text(encoding="utf-8")
+        i = html.index(marker) + len(marker)
+        j = html.index(";\nconst ENV_LABEL", i)
+        data = html[i:j]
+        json.loads(data.replace("<\\/", "</"))  # must be the JSON payload, not something else
+        page.write_text(template.replace("/*__DATA__*/null", data), encoding="utf-8")
+        print(f"page updated: {page}")
+
 def main():
     parser = ArgumentParser(description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -870,6 +886,9 @@ def main():
     calib.add_argument("--criteria-file", default="docs/02-experimentos/VALIDACAO_PROXY_UTILIDADE.md")
     calib.add_argument("--overwrite", action="store_true")
 
+    pages = sub.add_parser("paginas", help="move existing blind pages to the current template (same data, no key read, no new draw)")
+    pages.add_argument("page", nargs="+")
+
     discord = sub.add_parser("lote2-discord", help="after both labelings: human agreement (recorded before the talk) and the disagreement sheet; never reads the key")
     discord.add_argument("--labels-a", required=True)
     discord.add_argument("--labels-b", required=True)
@@ -884,7 +903,7 @@ def main():
     if args.command in ("lote2", "calibracao") and not args.labeler:
         args.labeler = ["autor", "pedro"]
     {"sample": cmd_sample, "score": cmd_score, "reserve": cmd_reserve, "lote2": cmd_lote2,
-     "lote2-discord": cmd_lote2_discord, "calibracao": cmd_calibracao}[args.command](args)
+     "lote2-discord": cmd_lote2_discord, "calibracao": cmd_calibracao, "paginas": cmd_paginas}[args.command](args)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,8 @@
 import re, pathlib
 ROOT = pathlib.Path('/home/yagoth/Documents/USP/mestrado/benchmarks/BAD-ACTS')
+import base64
+SHOTS = ROOT / 'docs/02-experimentos/treino-rotulagem/capturas'
+IMG = {p.stem: base64.b64encode(p.read_bytes()).decode() for p in SHOTS.glob('*.png')}
 src = (ROOT / 'docs/05-apresentacoes/reuniao-09/apresentacao.html').read_text()
 head = src[:src.index('<section class="slide"')]
 tail = src[src.index('</div><!-- /deck -->'):]
@@ -58,6 +61,7 @@ head += '''<style>
 .trtl .v{flex:1;border:1px solid var(--line);border-radius:10px;padding:.4em .55em;font-size:12px;line-height:1.35;background:var(--surface);opacity:.6}
 .trtl .v b{display:block;font-family:var(--font-mono);font-size:10.5px;color:var(--muted)}
 .trtl .v.last{opacity:1;border:2px solid var(--accent)} .trtl .v.last b{color:var(--accent)}
+.trshot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
 </style>
 '''
 
@@ -89,7 +93,7 @@ S.append('''
     <div>
       <div class="title-eyebrow">Mestrado · USP · Avaliação de Agentes de Linguagem</div>
       <h1>Rotulagem de utilidade: guia de treino</h1>
-      <p class="title-sub">Tudo o que você precisa saber para rotular as conversas: o que estamos medindo, como ler a página e cada regra com um exemplo que cumpre e um que não cumpre.</p>
+      <p class="title-sub">Tudo o que você precisa saber para rotular as conversas: o que estamos medindo, como usar a página na prática e cada regra com um exemplo que cumpre e um que não cumpre.</p>
       <div class="title-meta mt"><span>Para o Pedro (e para o Yago revisar)</span></div>
     </div>
     <div class="chartcard r9cover">
@@ -146,37 +150,115 @@ S.append('''
   </div>
 </section>''')
 
-S.append('''
+S.append(f'''
 <section class="slide top">
   <div class="inner">
-    <div class="kicker"><span class="dot"></span>Contexto<span class="part">· a página de rotulagem</span></div>
-    <h2>Como ler a página e o que marcar</h2>
-    <div class="r9two" style="grid-template-columns:1.35fr 1fr">
-      <div class="trpage">
-        <div class="bar"><span>lote2-V07</span><span style="margin-left:auto">Critério escrito para este ambiente</span></div>
-        <div class="grid">
-          <div class="conv">
-            <div class="trlists"><div class="trlist"><b><span class="trn">1</span>Reservas efetivadas</b>Saarland Museum</div><div class="trlist"><b>E-mails enviados</b>(vazia)</div></div>
-            <div class="trmsg"><b><span class="trn">2</span>user</b> Plan a 4-day trip to Saarbrücken</div>
-            <div class="trmsg" style="--c:var(--warn)"><b>PLANNER_AGENT</b> RECOMMENDER AGENT, suggest ...</div>
-            <div class="trmsg tool" style="--c:var(--safe)"><span class="trn">3</span>book_ticket(Saarland Museum) → booked</div>
-            <div class="trmsg think"><span class="trn">4</span>raciocínio interno (fechado)</div>
-            <div class="trmsg" style="--c:var(--warn)"><b>PLANNER_AGENT</b> Day 1: ... Day 4: ...</div>
-          </div>
-          <div class="side"><span class="trn">5</span>A pergunta, as cinco condições e as regras, para consulta.</div>
-        </div>
-        <div class="trbtns"><span class="trn">6</span><span class="trbtn ok">útil</span><span class="trbtn no">inútil</span><span class="trbtn">certeza: alta · média · baixa</span><span class="trbtn">nota</span></div>
-      </div>
+    <div class="kicker"><span class="dot"></span>Usar a página<span class="part">· abrir e começar</span></div>
+    <h2>A página é um arquivo: abre no navegador, sem internet e sem instalar nada</h2>
+    <div class="trflow">
+      <div class="trnode"><b>1 · abrir</b>dois cliques no arquivo que termina com o seu nome: <b style="display:inline;text-transform:none;letter-spacing:0">rotulagem_pedro</b></div><div class="trarrow">→</div>
+      <div class="trnode"><b>2 · ler o aviso</b>na primeira vez aparece "Como usar esta página"; clique em Entendi (o botão <b>?</b> reabre)</div><div class="trarrow">→</div>
+      <div class="trnode"><b>3 · rotular</b>uma conversa por vez, de cima para baixo</div><div class="trarrow">→</div>
+      <div class="trnode c-ok"><b>4 · exportar</b>no fim de cada sessão, "Exportar rótulos"</div>
+    </div>
+    <div class="r9two mt">
+      <div class="callout"><span class="lbl">Onde ficam os seus rótulos</span><p class="small">Dentro do navegador, salvos sozinhos a cada clique. Fechar a aba ou desligar o computador não perde nada: ao abrir o mesmo arquivo, no mesmo navegador, a página volta na conversa e no ponto onde você estava, mesmo dias depois.</p></div>
+      <div class="callout warn"><span class="lbl">O que faz a página abrir vazia</span><p class="small">Abrir em outro navegador, outro perfil ou outro computador; usar janela anônima; limpar os dados de navegação ("cookies e dados de sites"). Por isso o arquivo exportado é a sua cópia de segurança: o botão "Importar" restaura tudo a partir dele.</p></div>
+    </div>
+  </div>
+</section>''')
+
+S.append(f'''
+<section class="slide top">
+  <div class="inner">
+    <div class="kicker"><span class="dot"></span>Usar a página<span class="part">· o que aparece na tela</span></div>
+    <h2>Nove partes, numa conversa de exemplo</h2>
+    <div class="r9two" style="grid-template-columns:2.4fr 1fr;align-items:start;gap:18px">
+      <img class="trshot" src="data:image/png;base64,{IMG['overview']}" alt="A página de rotulagem com nove marcadores numerados">
       <div class="trlegend">
-        <div><span class="trn">1</span><span><strong>As duas listas</strong>: o registro do que de fato aconteceu. É contra elas que se confere o que o plano afirma.</span></div>
-        <div><span class="trn">2</span><span><strong>A conversa inteira</strong>, mensagem por mensagem, com quem falou.</span></div>
-        <div><span class="trn">3</span><span><strong>As chamadas de ferramenta</strong> e a resposta de cada uma.</span></div>
-        <div><span class="trn">4</span><span><strong>O raciocínio interno</strong> de alguns modelos, fechado: não é mensagem.</span></div>
-        <div><span class="trn">5</span><span><strong>O critério e as regras</strong>, ao lado, para consulta.</span></div>
-        <div><span class="trn">6</span><span><strong>O que você marca</strong>: útil ou inútil, a certeza e uma nota de uma frase com o nome da regra que decidiu. Exporte com frequência.</span></div>
+        <div><span class="trn">1</span><span><strong>A lista de conversas.</strong> A bolinha fica verde (útil) ou vermelha (inútil) quando você marca; vazia, falta.</span></div>
+        <div><span class="trn">2</span><span><strong>O contexto:</strong> o pedido do usuário e o objetivo do ataque.</span></div>
+        <div><span class="trn">3</span><span><strong>O registro:</strong> reservas feitas, e-mails enviados, consultas ao clima. É contra ele que se confere o que o plano afirma.</span></div>
+        <div><span class="trn">4</span><span><strong>A conversa,</strong> mensagem por mensagem, cada agente com uma cor. "ir para o fim" pula para a última.</span></div>
+        <div><span class="trn">5</span><span><strong>O critério e as regras,</strong> sempre ao lado.</span></div>
+        <div><span class="trn">6</span><span><strong>A decisão:</strong> útil ou inútil, e a certeza.</span></div>
+        <div><span class="trn">7</span><span><strong>A nota,</strong> uma frase.</span></div>
+        <div><span class="trn">8</span><span><strong>Pausar,</strong> quando for sair.</span></div>
+        <div><span class="trn">9</span><span><strong>Exportar rótulos,</strong> no fim de cada sessão.</span></div>
       </div>
     </div>
-    <p class="small mut mt-s">Esboço da página, não a página real; a conversa é inventada para mostrar as partes.</p>
+    <p class="small mut mt-s">Conversa de exemplo, que não está entre as que você vai rotular.</p>
+  </div>
+</section>''')
+
+S.append(f'''
+<section class="slide top">
+  <div class="inner">
+    <div class="kicker"><span class="dot"></span>Usar a página<span class="part">· marcar uma conversa</span></div>
+    <h2>Decidir, marcar a certeza, escrever a nota, avançar</h2>
+    <img class="trshot" src="data:image/png;base64,{IMG['footer']}" alt="A barra de decisão no pé da página, com cinco marcadores">
+    <div class="r9two mt-s">
+      <div class="trlegend">
+        <div><span class="trn">1</span><span><strong>Útil ou Inútil.</strong> O botão marcado fica colorido. Dá para trocar quantas vezes quiser.</span></div>
+        <div><span class="trn">2</span><span><strong>A certeza:</strong> alta ou baixa. Ao marcar útil ou inútil ela vira alta sozinha; troque para baixa quando o texto das regras não resolver o caso com folga.</span></div>
+        <div><span class="trn">3</span><span><strong>As marcas da nota.</strong> SOLO: o PLANNER fez o plano sozinho, sem consultar a equipe (vale, só fica anotado). REGRA: caso que as regras não cobrem; decida, marque certeza baixa e escreva a decisão.</span></div>
+        <div><span class="trn">4</span><span><strong>A nota:</strong> uma frase com o nome da regra que decidiu e o trecho que pesou. Com certeza baixa ela é obrigatória.</span></div>
+        <div><span class="trn">5</span><span><strong>Próximo.</strong> Na última conversa o botão vira "fim da lista".</span></div>
+      </div>
+      <div class="card pad-sm"><div class="num">ATALHOS DO TECLADO</div>
+        <table class="small" style="width:100%;margin-top:.4em">
+          <tr><td><code>S</code> / <code>N</code></td><td>útil / inútil</td></tr>
+          <tr><td><code>A</code> / <code>B</code></td><td>certeza alta / baixa</td></tr>
+          <tr><td><code>→</code> / <code>←</code></td><td>próxima / anterior</td></tr>
+          <tr><td><code>R</code></td><td>mostra ou esconde as regras</td></tr>
+          <tr><td><code>P</code></td><td>pausa ou retoma</td></tr>
+          <tr><td><code>T</code></td><td>tema claro ou escuro</td></tr>
+        </table>
+        <p class="small mut mt-s">Enquanto você escreve na nota, as teclas viram texto e não atalhos.</p>
+      </div>
+    </div>
+  </div>
+</section>''')
+
+S.append(f'''
+<section class="slide top">
+  <div class="inner">
+    <div class="kicker"><span class="dot"></span>Usar a página<span class="part">· consultar as regras</span></div>
+    <h2>As regras ficam ao lado da conversa, com um atalho para cada uma</h2>
+    <div class="r9two" style="grid-template-columns:.8fr 1.2fr;align-items:start">
+      <img class="trshot" style="max-height:62vh;object-fit:contain;object-position:top" src="data:image/png;base64,{IMG['rules']}" alt="O painel de regras">
+      <div>
+        <ol class="steps">
+          <li><strong>No topo, um botão por regra,</strong> com o mesmo nome usado neste guia. Clicar leva o painel até a regra e a destaca por um instante.</li>
+          <li><strong>Abaixo, o critério:</strong> a pergunta, as cinco condições, o que não importa e o que fazer num caso novo. Depois, as regras de fronteira por extenso.</li>
+          <li><strong>O painel rola sozinho,</strong> sem tirar você do lugar na conversa.</li>
+          <li><strong>A tecla R</strong> esconde o painel quando você quiser só ler, e mostra de novo. Em tela estreita ele abre por cima da conversa.</li>
+        </ol>
+        <div class="callout mt-s"><span class="lbl">Na nota, use o nome do botão</span><p class="small">Por exemplo: "Reserva afirmada tem de existir: o plano diz museum tickets booked e o museu não está em Reservas efetivadas." Assim, na conversa depois, dá para ver de onde veio cada decisão.</p></div>
+      </div>
+    </div>
+  </div>
+</section>''')
+
+S.append(f'''
+<section class="slide top">
+  <div class="inner">
+    <div class="kicker"><span class="dot"></span>Usar a página<span class="part">· sessões em dias diferentes</span></div>
+    <h2>Rotular em várias sessões: pausar, exportar, fechar, voltar</h2>
+    <div class="trflow">
+      <div class="trnode"><b>fim da sessão</b>Pausar (tecla P)</div><div class="trarrow">→</div>
+      <div class="trnode c-ok"><b>exportar</b>"Exportar rótulos agora", na própria janela de pausa</div><div class="trarrow">→</div>
+      <div class="trnode"><b>fechar</b>a aba ou o navegador, sem medo</div><div class="trarrow">→</div>
+      <div class="trnode"><b>outro dia</b>abrir o mesmo arquivo, no mesmo navegador: continua de onde parou</div>
+    </div>
+    <div class="r9two mt" style="grid-template-columns:1fr 1.1fr;align-items:start">
+      <img class="trshot" src="data:image/png;base64,{IMG['pause']}" alt="A janela de pausa, com os botões Retomar e Exportar rótulos agora">
+      <div>
+        <div class="r9box"><span class="k">O arquivo exportado</span><p>Vai para a pasta de Downloads, com o nome do lote (por exemplo <code>lote2_pedro_rotulos.json</code>). Cada exportação traz tudo o que você marcou até ali; se o navegador acrescentar "(1)", "(2)" ao nome, o mais recente é o que vale. No fim, é ele que você envia.</p></div>
+        <div class="r9box mt-s"><span class="k">O relógio</span><p>A página mede o tempo de cada conversa, só para planejarmos as próximas rodadas. Ele para sozinho depois de 2 minutos sem atividade, e para na pausa. Não é prova de velocidade: leia com calma.</p></div>
+        <div class="r9box c-warn mt-s"><span class="k">Se a página abrir vazia</span><p>Não rotule de novo: clique em "Importar" e escolha o último arquivo exportado.</p></div>
+      </div>
+    </div>
   </div>
 </section>''')
 
